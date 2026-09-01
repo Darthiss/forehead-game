@@ -209,7 +209,7 @@
     <ul>
       <li>Agree on a secret word out loud, then each type it into your own phone.</li>
       <li>Pick different roles (one Player 1, one Player 2).</li>
-      <li>Tap Reveal. You'll see a short, deliberately vague clue plus a character — but it's not yours, it's the one your partner has to guess.</li>
+      <li>Tap Reveal. You'll see a short, playfully vague clue plus a character — but it's not yours, it's the one your partner has to guess.</li>
       <li><b>Keep your screen private.</b> Don't show it to your partner — that's the character they're trying to figure out.</li>
       <li>Your partner asks you yes/no questions about their own identity, and you answer based on what's on your screen (without saying the name!).</li>
       <li>Meanwhile, they can see your character on their screen, so you ask them yes/no questions to figure out who YOU are.</li>
@@ -237,157 +237,375 @@
 </div>
 
 <script>
-  const PAIRS = [
-    // ---- CLASSIC MIX ----
-    {a:"Harry Potter", b:"Gandalf", clue:"They wave a stick around and something magical happens."},
-    {a:"Ariel", b:"Nemo", clue:"Neither one has ever needed a swimsuit."},
-    {a:"Batman", b:"Iron Man", clue:"Their fortune buys the gadgets; their willpower does the rest."},
-    {a:"Shrek", b:"Hulk", clue:"Their color alone tells you not to make them angry."},
-    {a:"Elsa", b:"Jack Frost", clue:"Everything they touch turns ice-cold in seconds."},
-    {a:"Dracula", b:"Edward Cullen", clue:"They avoid daylight and have a taste for blood."},
-    {a:"Simba", b:"Aslan", clue:"Born to rule, with a mane to prove it."},
-    {a:"Thor", b:"Hercules", clue:"Daddy issues, and also actual super strength."},
-    {a:"Jack Sparrow", b:"Long John Silver", clue:"A peg leg or a parrot wouldn't be surprising here."},
-    {a:"Sherlock Holmes", b:"Scooby-Doo", clue:"They always unmask the culprit by the end."},
-    {a:"Yoda", b:"Dumbledore", clue:"Centuries old, and still speaks entirely in riddles."},
-    {a:"Darth Vader", b:"Voldemort", clue:"Used to have a very different name once."},
-    {a:"Cinderella", b:"Snow White", clue:"A single shoe or a poisoned apple changed everything."},
-    {a:"Aladdin", b:"Robin Hood", clue:"They steal from the rich, but always for a good reason."},
-    {a:"Casper", b:"Beetlejuice", clue:"They can walk through walls, technically speaking."},
-    {a:"Frankenstein's Monster", b:"Godzilla", clue:"Feared by everyone, understood by no one."},
-    {a:"Woody", b:"Pinocchio", clue:"Wishing to be real was basically their whole storyline."},
-    {a:"Pikachu", b:"Totoro", clue:"They've never said a full sentence, and don't need to."},
-    {a:"Mario", b:"Sonic the Hedgehog", clue:"Rings or coins, they're always collecting something."},
-    {a:"King Kong", b:"Godzilla", clue:"Buildings tend to end up as rubble around them."},
-    {a:"Zeus", b:"Poseidon", clue:"Family reunions on Olympus get complicated fast."},
-    {a:"Puss in Boots", b:"Garfield", clue:"Naps and mischief, in roughly equal measure."},
-    {a:"Peter Pan", b:"Dorian Gray", clue:"Growing up, or growing old, was never really part of the deal."},
-    {a:"Captain Hook", b:"Blackbeard", clue:"A ship, a crew, and a reputation nobody wants to test."},
-    {a:"Mickey Mouse", b:"Jerry", clue:"Small, clever, and always one step ahead of someone bigger."},
-    {a:"Tarzan", b:"Mowgli", clue:"Manners were never really part of their upbringing."},
-    {a:"The Genie", b:"Fairy Godmother", clue:"Say the wish out loud, and it's basically done."},
-    {a:"Wonder Woman", b:"Hercules", clue:"One parent was definitely not human."},
-    {a:"Shaggy", b:"The Dude", clue:"Life's problems roll right off them, man."},
-    {a:"Rapunzel", b:"Sleeping Beauty", clue:"Waiting around for someone to break the spell."},
-
-    // ---- QUIRKY / VISUAL JOKES ----
-    {a:"Minion", b:"Swiper", clue:"You'll never see their hands bare."},
-    {a:"Kim Possible", b:"Perry the Platypus", clue:"By day, ordinary. By night, a whole different story."},
-    {a:"Hello Kitty", b:"Puss in Boots", clue:"Whiskers are non-negotiable."},
-    {a:"Grogu", b:"Stitch", clue:"Not from around here, and not sorry about it."},
-    {a:"SpongeBob SquarePants", b:"Waldo", clue:"Laundry day just never seems to happen for them."},
-    {a:"Scooby-Doo", b:"Snoopy", clue:"Man's best friend, minus most of the actual bravery."},
-    {a:"WALL-E", b:"BB-8", clue:"They beep before they speak, if they speak at all."},
-    {a:"Minion", b:"Oompa Loompa", clue:"One very odd boss."},
-
-    // ---- CARTOONS ----
-    {a:"Bob Belcher", b:"Homer Simpson", clue:"Not exactly employee of the month, but the kids still love him."},
-    {a:"SpongeBob SquarePants", b:"Gumball Watterson", clue:"Their neighborhood includes at least one talking household object."},
-    {a:"Bluey Heeler", b:"Snoopy", clue:"Four legs, a wagging tail, and a surprisingly rich inner life."},
-    {a:"Dexter", b:"Jimmy Neutron", clue:"Somewhere in their house is a lab their parents don't know about."},
-    {a:"Courage the Cowardly Dog", b:"Scooby-Doo", clue:"Terrified of everything, yet somehow always first on the scene."},
-    {a:"Tommy Pickles", b:"Bluey Heeler", clue:"The backyard becomes an entire universe when they're playing."},
-    {a:"Aang", b:"Elsa", clue:"One touch, and the whole room changes temperature or terrain."},
-    {a:"Timmy Turner", b:"Jimmy Neutron", clue:"A kid with way more power than any kid should have."},
+  // Each entry is a shared CLUE plus a pool of at least 2 character pairs that fit it.
+  // A pair is a [nameA, nameB] tuple.
+  const GROUPS = [
+    {clue:"Reality bends a little whenever they show up.", pairs:[
+      ["Harry Potter","Gandalf"], ["Doctor Strange","Merlin"]
+    ]},
+    {clue:"Neither one has ever needed a swimsuit.", pairs:[
+      ["Ariel","Nemo"], ["Flounder","Dory"]
+    ]},
+    {clue:"Their money solves problems most people can't even imagine having.", pairs:[
+      ["Batman","Iron Man"], ["Scrooge McDuck","Mr. Burns"]
+    ]},
+    {clue:"Green from head to toe, whether they like it or not.", pairs:[
+      ["Shrek","Hulk"], ["Green M&M","Yoda"]
+    ]},
+    {clue:"Everything they touch turns ice-cold in seconds.", pairs:[
+      ["Elsa","Jack Frost"], ["Mr. Freeze","Iceman"]
+    ]},
+    {clue:"They avoid daylight and have a taste for blood.", pairs:[
+      ["Dracula","Edward Cullen"], ["Blade","Nosferatu"]
+    ]},
+    {clue:"Born to rule, with a mane to prove it.", pairs:[
+      ["Simba","Aslan"], ["Alex the Lion","Leo the MGM Lion"]
+    ]},
+    {clue:"One parent definitely wasn't human, and the strength shows it.", pairs:[
+      ["Thor","Hercules"], ["Perseus","Achilles"], ["Wonder Woman","Hercules"]
+    ]},
+    {clue:"A peg leg, a parrot, or a reputation nobody wants to test.", pairs:[
+      ["Jack Sparrow","Long John Silver"], ["Captain Hook","Blackbeard"]
+    ]},
+    {clue:"They always unmask the culprit by the end.", pairs:[
+      ["Sherlock Holmes","Scooby-Doo"], ["Nancy Drew","Detective Pikachu"]
+    ]},
+    {clue:"Centuries old, and still speaks entirely in riddles.", pairs:[
+      ["Yoda","Dumbledore"], ["Master Shifu","Mr. Miyagi"]
+    ]},
+    {clue:"Used to have a very different name once.", pairs:[
+      ["Darth Vader","Voldemort"], ["Two-Face","Dark Phoenix"]
+    ]},
+    {clue:"One specific object or curse defines their whole story.", pairs:[
+      ["Cinderella","Snow White"], ["Rapunzel","Sleeping Beauty"]
+    ]},
+    {clue:"They steal from the rich, but always for a good reason.", pairs:[
+      ["Aladdin","Robin Hood"], ["Lupin III","Danny Ocean"]
+    ]},
+    {clue:"They can walk through walls, technically speaking.", pairs:[
+      ["Casper","Beetlejuice"], ["Slimer","Danny Phantom"]
+    ]},
+    {clue:"Feared by everyone, understood by no one.", pairs:[
+      ["Frankenstein's Monster","Godzilla"], ["King Kong","The Creature from the Black Lagoon"]
+    ]},
+    {clue:"Wishing to be real (or human) was basically their whole storyline.", pairs:[
+      ["Woody","Pinocchio"], ["Data","Astro Boy"]
+    ]},
+    {clue:"They've never said a full sentence, and don't need to.", pairs:[
+      ["Pikachu","Totoro"], ["Groot","Chewbacca"]
+    ]},
+    {clue:"Rings or coins, they're always collecting something.", pairs:[
+      ["Mario","Sonic the Hedgehog"], ["Crash Bandicoot","Spyro the Dragon"]
+    ]},
+    {clue:"Buildings tend to end up as rubble around them.", pairs:[
+      ["King Kong","Godzilla"], ["The Kraken","Godzilla"]
+    ]},
+    {clue:"Family reunions get complicated when everyone's a god.", pairs:[
+      ["Zeus","Poseidon"], ["Loki","Thor"]
+    ]},
+    {clue:"Naps and mischief, in roughly equal measure.", pairs:[
+      ["Puss in Boots","Garfield"], ["Tom","Azrael"]
+    ]},
+    {clue:"Whiskers are non-negotiable.", pairs:[
+      ["Hello Kitty","Puss in Boots"], ["Felix the Cat","Sylvester"]
+    ]},
+    {clue:"Growing up, or growing old, was never really part of the deal.", pairs:[
+      ["Peter Pan","Dorian Gray"], ["Benjamin Button","Wolverine"]
+    ]},
+    {clue:"Small, clever, and always one step ahead of someone bigger.", pairs:[
+      ["Mickey Mouse","Jerry"], ["Speedy Gonzales","Stuart Little"]
+    ]},
+    {clue:"Manners were never really part of their upbringing.", pairs:[
+      ["Tarzan","Mowgli"], ["George of the Jungle","Romulus and Remus"]
+    ]},
+    {clue:"Say the wish out loud, and it's basically done.", pairs:[
+      ["The Genie","Fairy Godmother"], ["The Blue Fairy","Rumpelstiltskin"]
+    ]},
+    {clue:"Life's problems roll right off them, man.", pairs:[
+      ["Shaggy","The Dude"], ["Jeff Spicoli","Bill S. Preston"]
+    ]},
+    {clue:"You'll never see their hands bare.", pairs:[
+      ["Minion","Swiper"], ["Mickey Mouse","SpongeBob SquarePants"]
+    ]},
+    {clue:"By day, ordinary. By night, a whole different story.", pairs:[
+      ["Kim Possible","Perry the Platypus"], ["Austin Powers","Sterling Archer"]
+    ]},
+    {clue:"Not from around here, and not sorry about it.", pairs:[
+      ["Grogu","Stitch"], ["ALF","Mork"]
+    ]},
+    {clue:"Laundry day just never seems to happen for them.", pairs:[
+      ["SpongeBob SquarePants","Waldo"], ["Charlie Brown","Dora the Explorer"]
+    ]},
+    {clue:"Man's best friend, minus most of the actual bravery.", pairs:[
+      ["Scooby-Doo","Snoopy"], ["Courage the Cowardly Dog","Odie"]
+    ]},
+    {clue:"They beep before they speak, if they speak at all.", pairs:[
+      ["WALL-E","BB-8"], ["R2-D2","Baymax"]
+    ]},
+    {clue:"One very odd boss.", pairs:[
+      ["Minion","Oompa Loompa"], ["Stormtrooper","Foot Soldier"]
+    ]},
+    {clue:"Their neighborhood includes at least one talking household object.", pairs:[
+      ["SpongeBob SquarePants","Gumball Watterson"], ["Jake the Dog","Patrick Star"]
+    ]},
+    {clue:"Somewhere in their house is a lab their parents don't know about.", pairs:[
+      ["Dexter","Jimmy Neutron"], ["Doofenshmirtz","Dexter"]
+    ]},
+    {clue:"The backyard becomes an entire universe when they're playing.", pairs:[
+      ["Tommy Pickles","Bluey Heeler"], ["Calvin","Tommy Pickles"]
+    ]},
+    {clue:"One touch, and the whole room changes temperature or terrain.", pairs:[
+      ["Aang","Elsa"], ["Magneto","Storm"]
+    ]},
+    {clue:"A kid with way more power than any kid should have.", pairs:[
+      ["Timmy Turner","Jimmy Neutron"], ["Danny Phantom","Ben Tennyson"]
+    ]},
 
     // ---- SITCOMS ----
-    {a:"Ross Geller", b:"Sheldon Cooper", clue:"They will correct you, whether you asked or not."},
-    {a:"Joey Tribbiani", b:"Howard Wolowitz", clue:"Confidence with women that the results never really support."},
-    {a:"Monica Geller", b:"Amy Farrah Fowler", clue:"A messy drawer would probably ruin their whole week."},
-    {a:"Chandler Bing", b:"Leonard Hofstadter", clue:"A joke shows up right when the moment gets too real."},
-    {a:"Rachel Green", b:"Penny", clue:"Walked into this friend group as a stranger, never really left."},
-    {a:"Phoebe Buffay", b:"Raj Koothrappali", clue:"Say something a little unhinged, somehow everyone still loves it."},
+    {clue:"They will correct you, whether you asked or not.", pairs:[
+      ["Ross Geller","Sheldon Cooper"], ["Frasier Crane","Data"]
+    ]},
+    {clue:"Confidence with women that the results never really support.", pairs:[
+      ["Joey Tribbiani","Howard Wolowitz"], ["Barney Stinson","Michael Scott"]
+    ]},
+    {clue:"A messy drawer would probably ruin their whole week.", pairs:[
+      ["Monica Geller","Amy Farrah Fowler"], ["Niles Crane","Adrian Monk"]
+    ]},
+    {clue:"A joke shows up right when the moment gets too real.", pairs:[
+      ["Chandler Bing","Leonard Hofstadter"], ["Dr. House","Daria Morgendorffer"]
+    ]},
+    {clue:"Walked into this friend group as a stranger, never really left.", pairs:[
+      ["Rachel Green","Penny"], ["Jess Day","Robin Scherbatsky"]
+    ]},
+    {clue:"Say something a little unhinged, somehow everyone still loves it.", pairs:[
+      ["Phoebe Buffay","Raj Koothrappali"], ["Kramer","Dwight Schrute"]
+    ]},
 
     // ---- VIDEO GAMES ----
-    {a:"Joel Miller", b:"Alan Wake", clue:"Surviving the night is basically the whole job description."},
-    {a:"Ellie Williams", b:"Lara Croft", clue:"Tougher than everyone around them gives them credit for."},
-    {a:"Link", b:"Mario", clue:"A princess needs rescuing. Again."},
-    {a:"Alan Wake", b:"Max Payne", clue:"Their own voice narrates the worst night of their life."},
-    {a:"Master Chief", b:"Solid Snake", clue:"Nobody's ever really seen their actual face."},
-    {a:"Kirby", b:"Pac-Man", clue:"If it fits in their mouth, it's basically already gone."},
-    {a:"Crash Bandicoot", b:"Sonic the Hedgehog", clue:"Running fast is basically their entire personality."},
-    {a:"Nathan Drake", b:"Lara Croft", clue:"Ancient ruins tend to fall apart around them."},
-    {a:"Geralt of Rivia", b:"Master Chief", clue:"Their voice alone could probably win a fight."},
-    {a:"Sam Fisher", b:"Solid Snake", clue:"You'd never even know they were in the room."},
+    {clue:"Surviving the night is basically the whole job description.", pairs:[
+      ["Joel Miller","Alan Wake"], ["Rick Grimes","Frank West"]
+    ]},
+    {clue:"Tougher than everyone around them gives them credit for.", pairs:[
+      ["Ellie Williams","Lara Croft"], ["Aloy","Samus Aran"]
+    ]},
+    {clue:"A princess needs rescuing. Again.", pairs:[
+      ["Link","Mario"], ["Prince of Persia","Simon Belmont"]
+    ]},
+    {clue:"Their own voice narrates the worst night of their life.", pairs:[
+      ["Alan Wake","Max Payne"], ["Booker DeWitt","Arthur Morgan"]
+    ]},
+    {clue:"Nobody's ever really seen their actual face.", pairs:[
+      ["Master Chief","Solid Snake"], ["Doom Guy","Samus Aran"]
+    ]},
+    {clue:"If it fits in their mouth, it's basically already gone.", pairs:[
+      ["Kirby","Pac-Man"], ["Yoshi","The Katamari Prince"]
+    ]},
+    {clue:"Running fast is basically their entire personality.", pairs:[
+      ["Crash Bandicoot","Sonic the Hedgehog"], ["Rayman","Spyro the Dragon"]
+    ]},
+    {clue:"Ancient ruins tend to fall apart around them.", pairs:[
+      ["Nathan Drake","Lara Croft"], ["Indiana Jones","Benjamin Gates"]
+    ]},
+    {clue:"Their voice alone could probably win a fight.", pairs:[
+      ["Geralt of Rivia","Master Chief"], ["Kratos","Solid Snake"]
+    ]},
+    {clue:"You'd never even know they were in the room.", pairs:[
+      ["Sam Fisher","Solid Snake"], ["Corvo Attano","Agent 47"]
+    ]},
 
     // ---- MOVIES ----
-    {a:"Iron Man", b:"Doc Brown", clue:"The smartest person in the room, and they know it."},
-    {a:"Thanos", b:"Darth Vader", clue:"Their own kid ends up on the opposing side."},
-    {a:"Groot", b:"Grogu", clue:"Three words or fewer, tops."},
-    {a:"Po", b:"Luke Skywalker", clue:"An unlikely hero, picked by fate and a very small teacher."},
-    {a:"Master Shifu", b:"Yoda", clue:"Small, old, and allergic to giving a straight answer."},
-    {a:"Gru", b:"The Grinch", clue:"Started out plotting something evil, ended up adopting a kid instead."},
-    {a:"Rey", b:"Katniss Everdeen", clue:"Never asked to lead a rebellion, ended up doing it anyway."},
-    {a:"Neo", b:"Luke Skywalker", clue:"Told their whole reality was basically a lie."},
-    {a:"WALL-E", b:"E.T.", clue:"More heart than half the humans in their own movie."},
-    {a:"Buzz Lightyear", b:"Iron Man", clue:"A suit does most of the flying, and most of the ego too."},
-    {a:"Elastigirl", b:"Wonder Woman", clue:"Saving the world and still making it home in time for dinner."},
+    {clue:"The smartest person in the room, and they know it.", pairs:[
+      ["Iron Man","Doc Brown"], ["Sherlock Holmes","Reed Richards"]
+    ]},
+    {clue:"Their own kid ends up on the opposing side.", pairs:[
+      ["Thanos","Darth Vader"], ["Cronus","Zeus"]
+    ]},
+    {clue:"Three words or fewer, tops.", pairs:[
+      ["Groot","Grogu"], ["Chewbacca","BB-8"]
+    ]},
+    {clue:"An unlikely hero, guided by a mentor nobody saw coming.", pairs:[
+      ["Po","Luke Skywalker"], ["Neo","Rey"]
+    ]},
+    {clue:"Grumpy villains whose plans get ruined by falling for a kid.", pairs:[
+      ["Gru","The Grinch"], ["Megamind","Ebenezer Scrooge"]
+    ]},
+    {clue:"Never asked to lead a rebellion, ended up doing it anyway.", pairs:[
+      ["Rey","Katniss Everdeen"], ["Furiosa","Princess Leia"]
+    ]},
+    {clue:"Told their whole reality was basically a lie.", pairs:[
+      ["Neo","Luke Skywalker"], ["Truman Burbank","Alice"]
+    ]},
+    {clue:"More heart than half the humans in their own movie.", pairs:[
+      ["WALL-E","E.T."], ["The Iron Giant","Baymax"]
+    ]},
+    {clue:"A suit does most of the flying, and most of the ego too.", pairs:[
+      ["Buzz Lightyear","Iron Man"], ["The Rocketeer","Iron Man"]
+    ]},
+    {clue:"Saving the world and still making it home in time for dinner.", pairs:[
+      ["Elastigirl","Wonder Woman"], ["Sue Storm","Wonder Woman"]
+    ]},
 
     // ---- MASCOTS ----
-    {a:"Tony the Tiger", b:"Cap'n Crunch", clue:"Their entire job is convincing kids breakfast should taste like dessert."},
-    {a:"Ronald McDonald", b:"The Burger King", clue:"Their face is on the sign, not just the menu."},
-    {a:"The Kool-Aid Man", b:"The Trix Rabbit", clue:"Getting kids hooked on sugar was basically the whole strategy."},
-    {a:"Chester Cheetah", b:"Toucan Sam", clue:"Bright colors, a snack in hand, zero chill."},
-    {a:"The Michelin Man", b:"Mr. Peanut", clue:"Literally made out of the thing they're selling you."},
-    {a:"Colonel Sanders", b:"Wendy", clue:"The restaurant is named after their actual face."},
-    {a:"Cookie Monster", b:"The Kool-Aid Man", clue:"One specific craving, and absolutely no restraint about it."},
+    {clue:"Their entire job is convincing kids breakfast should taste like dessert.", pairs:[
+      ["Tony the Tiger","Cap'n Crunch"], ["Snap Crackle and Pop","The Trix Rabbit"]
+    ]},
+    {clue:"Their face is on the sign, not just the menu.", pairs:[
+      ["Ronald McDonald","The Burger King"], ["Jack (Jack in the Box)","The Noid"]
+    ]},
+    {clue:"Getting kids hooked on sugar was basically the whole strategy.", pairs:[
+      ["The Kool-Aid Man","The Trix Rabbit"], ["Chip the Cookie Crisp Wolf","Cap'n Crunch"]
+    ]},
+    {clue:"Bright colors, a snack in hand, zero chill.", pairs:[
+      ["Chester Cheetah","Toucan Sam"], ["Sonny the Cuckoo Bird","Lucky the Leprechaun"]
+    ]},
+    {clue:"Literally made out of the thing they're selling you.", pairs:[
+      ["The Michelin Man","Mr. Peanut"], ["Stay Puft Marshmallow Man","The Kool-Aid Man"]
+    ]},
+    {clue:"The restaurant is named after their actual face.", pairs:[
+      ["Colonel Sanders","Wendy"], ["Famous Amos","Orville Redenbacher"]
+    ]},
+    {clue:"One specific craving, and absolutely no restraint about it.", pairs:[
+      ["Cookie Monster","The Kool-Aid Man"], ["Templeton the Rat","Cookie Monster"]
+    ]},
 
     // ---- ANIMALS ----
-    {a:"Octopus", b:"Sea Urchin", clue:"Not a bone in their body, literally."},
-    {a:"Ostrich", b:"Penguin", clue:"Wings, but flying was never really in the cards."},
-    {a:"Bat", b:"Dolphin", clue:"They navigate the dark using sound, not sight."},
-    {a:"Chameleon", b:"Octopus", clue:"Their skin changes color faster than you'd expect."},
-    {a:"Koala", b:"Panda", clue:"Their entire diet is basically one plant, forever."},
-    {a:"Pufferfish", b:"Sea Urchin", clue:"Touching them is a genuinely bad idea."},
-    {a:"Peacock", b:"Chameleon", clue:"Color is basically their whole personality."},
-    {a:"Platypus", b:"Sea Urchin", clue:"Nature was clearly just improvising by the time it made them."},
+    {clue:"Not a bone in their body, literally.", pairs:[
+      ["Octopus","Sea Urchin"], ["Jellyfish","Starfish"]
+    ]},
+    {clue:"Wings, but flying was never really in the cards.", pairs:[
+      ["Ostrich","Penguin"], ["Kiwi","Emu"]
+    ]},
+    {clue:"They navigate the dark using sound, not sight.", pairs:[
+      ["Bat","Dolphin"], ["Whale","Bat"]
+    ]},
+    {clue:"Their skin changes color faster than you'd expect.", pairs:[
+      ["Chameleon","Octopus"], ["Cuttlefish","Chameleon"]
+    ]},
+    {clue:"Their entire diet is basically one plant, forever.", pairs:[
+      ["Koala","Panda"], ["Silkworm","Panda"]
+    ]},
+    {clue:"Touching them is a genuinely bad idea.", pairs:[
+      ["Pufferfish","Sea Urchin"], ["Hedgehog","Porcupine"]
+    ]},
+    {clue:"Color is basically their whole personality.", pairs:[
+      ["Peacock","Chameleon"], ["Toucan","Mandrill"]
+    ]},
+    {clue:"Nature was clearly just improvising by the time it made them.", pairs:[
+      ["Platypus","Sea Urchin"], ["Aardvark","Naked Mole Rat"]
+    ]},
 
     // ---- ACTORS ----
-    {a:"Gary Oldman", b:"Spider-Man", clue:"Their name has 'man' hiding in it somewhere."},
-    {a:"Tom Hanks", b:"Woody", clue:"One of them gave the other their actual voice."},
-    {a:"Robert Downey Jr.", b:"Tony Stark", clue:"It's genuinely hard to tell where the actor ends and the role begins."},
-    {a:"Dwayne Johnson", b:"Maui", clue:"Their nickname involves a very hard, heavy word."},
-    {a:"Zendaya", b:"MJ", clue:"One of them plays the other in a very web-heavy franchise."},
-    {a:"Keanu Reeves", b:"Neo", clue:"They've personally saved humanity from the machines, more than once."},
-    {a:"Scarlett Johansson", b:"Natasha Romanoff", clue:"One of them plays a very deadly spy on screen."},
-    {a:"Tom Holland", b:"Spider-Man", clue:"One does his own stunts; the other one is entirely make-believe."},
+    {clue:"Their name has 'man' hiding in it somewhere.", pairs:[
+      ["Gary Oldman","Spider-Man"], ["Nicole Kidman","Aquaman"]
+    ]},
+    {clue:"One of them gave the other their actual voice.", pairs:[
+      ["Tom Hanks","Woody"], ["Ellen DeGeneres","Dory"]
+    ]},
+    {clue:"It's genuinely hard to tell where the actor ends and the role begins.", pairs:[
+      ["Robert Downey Jr.","Tony Stark"], ["Hugh Jackman","Wolverine"]
+    ]},
+    {clue:"One of them voices the other, and everyone always mentions it.", pairs:[
+      ["Dwayne Johnson","Maui"], ["Vin Diesel","Groot"]
+    ]},
+    {clue:"One of them plays the other in a very web-heavy franchise.", pairs:[
+      ["Zendaya","MJ"], ["Andrew Garfield","Peter Parker"]
+    ]},
+    {clue:"They've personally saved humanity from the machines, more than once.", pairs:[
+      ["Keanu Reeves","Neo"], ["Arnold Schwarzenegger","The Terminator"]
+    ]},
+    {clue:"One of them plays a very deadly spy on screen.", pairs:[
+      ["Scarlett Johansson","Natasha Romanoff"], ["Daniel Craig","James Bond"]
+    ]},
+    {clue:"One does his own stunts; the other one is entirely make-believe.", pairs:[
+      ["Tom Holland","Spider-Man"], ["Robert Pattinson","Batman"]
+    ]},
 
     // ---- MUSICALS ----
-    {a:"The Phantom", b:"Orpheus", clue:"Music is basically their whole love language, for better or worse."},
-    {a:"Christine Daaé", b:"Eurydice", clue:"Caught between two very different men, and neither choice is simple."},
-    {a:"Jean Valjean", b:"Hades", clue:"Their past keeps catching up no matter how far they run."},
-    {a:"Éponine", b:"Kim", clue:"Loved someone who never quite loved them back the same way."},
-    {a:"Tony", b:"Orpheus", clue:"Their love story was never going to end well."},
-    {a:"Hades", b:"The Phantom", clue:"They'd rather keep her somewhere underground than risk losing her."},
-    {a:"Maria", b:"Christine Daaé", clue:"Everyone around them says this romance is a terrible idea."},
-    {a:"Anita", b:"Fantine", clue:"Loving the wrong person cost them almost everything."},
+    {clue:"Music is basically their whole love language, for better or worse.", pairs:[
+      ["The Phantom","Orpheus"], ["Christian (Moulin Rouge!)","Orpheus"]
+    ]},
+    {clue:"Caught between two very different men, and neither choice is simple.", pairs:[
+      ["Christine Daaé","Eurydice"], ["Maria","Eurydice"]
+    ]},
+    {clue:"Their past keeps catching up no matter how far they run.", pairs:[
+      ["Jean Valjean","Hades"], ["Sweeney Todd","Hades"]
+    ]},
+    {clue:"Loved someone who chose someone else, and it cost them everything.", pairs:[
+      ["Éponine","Kim"], ["Anita","Fantine"]
+    ]},
+    {clue:"Their love story was never going to end well.", pairs:[
+      ["Tony","Orpheus"], ["Jack Dawson","Orpheus"]
+    ]},
+    {clue:"They'd rather keep her somewhere underground than risk losing her.", pairs:[
+      ["Hades","The Phantom"], ["Bluebeard","Hades"]
+    ]},
+    {clue:"Everyone around them says this romance is a terrible idea.", pairs:[
+      ["Maria","Christine Daaé"], ["Danny Zuko","Christine Daaé"]
+    ]},
 
     // ---- ARGENTINA ----
-    {a:"Lionel Messi", b:"Diego Maradona", clue:"A World Cup trophy and a whole country's expectations rested on them."},
-    {a:"Gustavo Cerati", b:"Charly García", clue:"Their music was playing at basically every family asado growing up."},
-    {a:"Ricardo Darín", b:"Guillermo Francella", clue:"You've definitely seen their face in half the movies your parents own."},
-    {a:"Susana Giménez", b:"Mirtha Legrand", clue:"They've been on Argentine television longer than some marriages last."},
-    {a:"Lali Espósito", b:"Tini Stoessel", clue:"Started on a kids' show, ended up headlining a stadium."},
-    {a:"Duki", b:"Bizarrap", clue:"Their track has definitely played at a party you've been to."},
-    {a:"Marcelo Tinelli", b:"Ricardo Fort", clue:"Being over-the-top on Argentine TV was basically their whole career."},
-    {a:"Fito Páez", b:"Gustavo Cerati", clue:"Their lyrics get quoted by people who don't even know who wrote them."},
+    {clue:"Their name alone can make an entire stadium erupt.", pairs:[
+      ["Lionel Messi","Diego Maradona"], ["Ángel Di María","Gabriel Batistuta"]
+    ]},
+    {clue:"Their lyrics get quoted by people who don't even know who wrote them.", pairs:[
+      ["Gustavo Cerati","Charly García"], ["Fito Páez","Andrés Calamaro"]
+    ]},
+    {clue:"You've definitely seen their face in half the movies your parents own.", pairs:[
+      ["Ricardo Darín","Guillermo Francella"], ["Diego Peretti","Leonardo Sbaraglia"]
+    ]},
+    {clue:"They've been on Argentine television longer than some marriages last.", pairs:[
+      ["Susana Giménez","Mirtha Legrand"], ["Jorge Rial","Andy Kusnetzoff"]
+    ]},
+    {clue:"Went from a niche teen fanbase to genuinely mainstream pop stardom.", pairs:[
+      ["Lali Espósito","Tini Stoessel"], ["Emilia Mernes","María Becerra"]
+    ]},
+    {clue:"Their track has definitely played at a party you've been to.", pairs:[
+      ["Duki","Bizarrap"], ["Trueno","Nicki Nicole"]
+    ]},
+    {clue:"Being over-the-top on Argentine TV was basically their whole career.", pairs:[
+      ["Marcelo Tinelli","Ricardo Fort"], ["Moria Casán","Jorge Rial"]
+    ]},
 
     // ---- WEIRD INTERNET COMBOS ----
-    {a:"Cookie Monster", b:"Ice King", clue:"Blue from head to toe, no exceptions."},
-    {a:"Peppa Pig", b:"Count von Count", clue:"You've probably seen them on TV before you could even read."},
-    {a:"Edward Scissorhands", b:"Paul Atreides", clue:"They've both ended up as playable skins in the same battle royale game."},
-    {a:"Green M&M", b:"Yoda", clue:"Green from head to toe, and proud of it."},
-    {a:"The Babadook", b:"Slenderman", clue:"The internet decided they were funny, even though they were built to scare you."},
-    {a:"Waldo", b:"Carmen Sandiego", clue:"Finding them is basically the entire point of the game."},
-    {a:"Pennywise", b:"Ronald McDonald", clue:"A cheerful face that some people find deeply unsettling."},
-    {a:"The Michelin Man", b:"Stay Puft Marshmallow Man", clue:"Enormous, round, and somehow still considered friendly-looking."},
-    {a:"Batman", b:"Sherlock Holmes", clue:"Deduction is basically their superpower, no cape required for one of them."},
-    {a:"Deadpool", b:"The Mask", clue:"They break the rules of their own reality just to make a joke."},
-    {a:"Jack Skellington", b:"The Grinch", clue:"A holiday practically exists because of who they are."},
-    {a:"The Terminator", b:"RoboCop", clue:"Part machine, part something that used to be human (or still is)."},
-    {a:"Chucky", b:"Annabelle", clue:"An innocent-looking toy that you really shouldn't trust."},
-    {a:"The Cheshire Cat", b:"The Joker", clue:"Their smile is the unsettling part."},
-    {a:"Among Us Crewmate", b:"Shy Guy", clue:"Nobody has ever actually seen what's underneath."}
+    {clue:"Blue from head to toe, no exceptions.", pairs:[
+      ["Cookie Monster","Ice King"], ["A Smurf","Sulley"]
+    ]},
+    {clue:"You've probably seen them on TV before you could even read.", pairs:[
+      ["Peppa Pig","Count von Count"], ["Bluey Heeler","Elmo"]
+    ]},
+    {clue:"They've both ended up as playable skins in the same battle royale game.", pairs:[
+      ["Edward Scissorhands","Paul Atreides"], ["John Wick","Naruto"]
+    ]},
+    {clue:"The internet decided they were funny, even though they were built to scare you.", pairs:[
+      ["The Babadook","Slenderman"], ["Freddy Fazbear","Momo"]
+    ]},
+    {clue:"Finding them is basically the entire point of the game.", pairs:[
+      ["Waldo","Carmen Sandiego"], ["The Loch Ness Monster","Bigfoot"]
+    ]},
+    {clue:"A cheerful face that some people find deeply unsettling.", pairs:[
+      ["Pennywise","Ronald McDonald"], ["Chuck E. Cheese","The Teletubbies' Sun Baby"]
+    ]},
+    {clue:"Deduction is basically their superpower, no cape required for one of them.", pairs:[
+      ["Batman","Sherlock Holmes"], ["Columbo","Encyclopedia Brown"]
+    ]},
+    {clue:"They break the rules of their own reality just to make a joke.", pairs:[
+      ["Deadpool","The Mask"], ["Bugs Bunny","The Genie"]
+    ]},
+    {clue:"A holiday practically exists because of who they are.", pairs:[
+      ["Jack Skellington","The Grinch"], ["Santa Claus","Cupid"]
+    ]},
+    {clue:"Part machine, part something that used to be human (or still is).", pairs:[
+      ["The Terminator","RoboCop"], ["Darth Vader","Cyborg"]
+    ]},
+    {clue:"An innocent-looking toy that you really shouldn't trust.", pairs:[
+      ["Chucky","Annabelle"], ["M3GAN","Slappy the Dummy"]
+    ]},
+    {clue:"Their smile is the unsettling part.", pairs:[
+      ["The Cheshire Cat","The Joker"], ["Smile Dog","The Joker"]
+    ]},
+    {clue:"Nobody has ever actually seen what's underneath.", pairs:[
+      ["Among Us Crewmate","Shy Guy"], ["Michael Myers","V (V for Vendetta)"]
+    ]}
   ];
 
   let role = 1;
@@ -420,11 +638,13 @@
       return;
     }
     const key = seedInput + '-' + round;
-    const idx = hashCode(key) % PAIRS.length;
-    const pair = PAIRS[idx];
-    const otherCharacter = role === 1 ? pair.b : pair.a;
+    const groupIdx = hashCode(key) % GROUPS.length;
+    const group = GROUPS[groupIdx];
+    const pairIdx = hashCode(key + '-pair') % group.pairs.length;
+    const pair = group.pairs[pairIdx];
+    const otherCharacter = role === 1 ? pair[1] : pair[0];
 
-    document.getElementById('clueText').textContent = pair.clue;
+    document.getElementById('clueText').textContent = group.clue;
     document.getElementById('charName').textContent = otherCharacter;
 
     document.getElementById('setup').classList.add('hidden');
