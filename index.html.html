@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best in Jest — Forehead Game</title>
+<style>
+  :root{
+    --ink: #241536;
+    --paper: #FBF3E7;
+    --bg: #1B1036;
+    --bg2: #2A1B4A;
+    --coral: #FF6B5B;
+    --gold: #FFC857;
+    --muted: #C9BEDD;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: radial-gradient(circle at 50% -10%, var(--bg2), var(--bg) 60%);
+    color: var(--paper);
+    font-family: Georgia, 'Times New Roman', serif;
+    display:flex;
+    justify-content:center;
+    padding: 28px 16px 60px;
+  }
+  .wrap{ width:100%; max-width:440px; }
+  h1{
+    font-size: 1.5rem;
+    line-height:1.2;
+    text-align:center;
+    margin: 4px 0 2px;
+    letter-spacing: 0.3px;
+  }
+  h1 span{ color: var(--gold); }
+  .sub{
+    text-align:center;
+    color: var(--muted);
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    margin: 0 0 24px;
+  }
+  .panel{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  label{
+    display:block;
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  input[type=text]{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.2);
+    color: var(--paper);
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  input[type=text]:focus{ outline: 2px solid var(--gold); }
+
+  .role-row{ display:flex; gap:10px; margin-bottom: 16px; }
+  .role-btn{
+    flex:1;
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.15);
+    color: var(--paper);
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    text-align:center;
+    cursor:pointer;
+  }
+  .role-btn.active{
+    background: var(--coral);
+    border-color: var(--coral);
+    color: var(--ink);
+    font-weight:bold;
+  }
+
+  .round-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+  }
+  .round-row button{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.2);
+    color: var(--paper);
+    font-size: 1.1rem;
+    cursor:pointer;
+  }
+  .round-row .count{ font-size: 1rem; color: var(--muted); min-width: 70px; text-align:center; }
+
+  .cta{
+    width:100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-weight:bold;
+    font-size: 1rem;
+    cursor:pointer;
+  }
+  .cta:active{ transform: scale(0.98); }
+
+  .hidden{ display:none; }
+
+  .clue-note{
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.95rem;
+    text-align:center;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    margin: 6px 0 26px;
+  }
+  .clue-note b{ display:block; font-size:0.68rem; letter-spacing:0.5px; margin-bottom:4px; opacity:0.7; }
+
+  .sticker{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 28px 18px;
+    text-align:center;
+    transform: rotate(1.2deg);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    margin-bottom: 18px;
+  }
+  .sticker .label{
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    color: #7a6a56;
+    margin-bottom: 10px;
+  }
+  .sticker .name{
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: bold;
+  }
+
+  .warning{
+    text-align:center;
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    color: var(--coral);
+    margin-bottom: 20px;
+  }
+
+  .instructions{
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .instructions li{ margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Best in <span>Jest</span></h1>
+  <p class="sub">Forehead guessing game — no card deck needed</p>
+
+  <!-- SETUP SCREEN -->
+  <div id="setup" class="panel">
+    <label for="seed">Secret word (agree on this together, then each type it on your own phone)</label>
+    <input type="text" id="seed" placeholder="e.g. banana, tuesday, anything">
+
+    <label>Round</label>
+    <div class="round-row">
+      <button onclick="changeRound(-1)">−</button>
+      <div class="count" id="roundCount">Round 1</div>
+      <button onclick="changeRound(1)">+</button>
+    </div>
+
+    <label>You are</label>
+    <div class="role-row">
+      <div class="role-btn active" id="roleBtn1" onclick="setRole(1)">Player 1</div>
+      <div class="role-btn" id="roleBtn2" onclick="setRole(2)">Player 2</div>
+    </div>
+
+    <button class="cta" onclick="reveal()">Reveal my screen</button>
+  </div>
+
+  <div id="setupInstructions" class="panel instructions">
+    <b>How it works:</b>
+    <ul>
+      <li>Agree on a secret word out loud, then each type it into your own phone.</li>
+      <li>Pick different roles (one Player 1, one Player 2).</li>
+      <li>Tap Reveal. You'll see a shared clue plus a character — but it's not yours, it's the one your partner has to guess.</li>
+      <li><b>Keep your screen private.</b> Don't show it to your partner — that's the character they're trying to figure out.</li>
+      <li>Your partner asks you yes/no questions about their own identity, and you answer based on what's on your screen (without saying the name!).</li>
+      <li>Meanwhile, they can see your character on their screen, so you ask them yes/no questions to figure out who YOU are.</li>
+      <li>For another round, both bump the round number by the same amount and reveal again.</li>
+    </ul>
+  </div>
+
+  <!-- REVEAL SCREEN -->
+  <div id="revealScreen" class="hidden">
+    <div class="clue-note">
+      <b>Both characters share this</b>
+      <span id="clueText"></span>
+    </div>
+
+    <div class="sticker">
+      <div class="label">THIS IS YOUR PARTNER'S CHARACTER — KEEP IT SECRET</div>
+      <div class="name" id="charName"></div>
+    </div>
+
+    <p class="warning">Don't show this screen to your partner! Answer their yes/no questions using this, and ask them questions to figure out your own.</p>
+
+    <button class="cta" onclick="backToSetup()">Back / New round</button>
+  </div>
+
+</div>
+
+<script>
+  const PAIRS = [
+    // ---- CLASSIC MIX ----
+    {a:"Harry Potter", b:"Gandalf", clue:"Both are wizards."},
+    {a:"Ariel", b:"Nemo", clue:"Both live under the sea."},
+    {a:"Batman", b:"Iron Man", clue:"Both are super-rich crimefighters with no actual superpowers."},
+    {a:"Shrek", b:"Hulk", clue:"Both are big, green, and stronger than they look."},
+    {a:"Elsa", b:"Jack Frost", clue:"Both can freeze anything they touch."},
+    {a:"Dracula", b:"Edward Cullen", clue:"Both are vampires."},
+    {a:"Simba", b:"Aslan", clue:"Both are lion kings."},
+    {a:"Thor", b:"Hercules", clue:"Both are famously strong sons of a god."},
+    {a:"Jack Sparrow", b:"Long John Silver", clue:"Both are pirates."},
+    {a:"Sherlock Holmes", b:"Scooby-Doo", clue:"Both solve mysteries."},
+    {a:"Yoda", b:"Dumbledore", clue:"Both are wise old mentors with magical powers."},
+    {a:"Darth Vader", b:"Voldemort", clue:"Both are iconic villains who used to be someone else."},
+    {a:"Cinderella", b:"Snow White", clue:"Both are Disney princesses."},
+    {a:"Aladdin", b:"Robin Hood", clue:"Both are thieves with hearts of gold."},
+    {a:"Casper", b:"Beetlejuice", clue:"Both are ghosts."},
+    {a:"Frankenstein's Monster", b:"Godzilla", clue:"Both are feared monsters that were never really the villain."},
+    {a:"Woody", b:"Buzz Lightyear", clue:"Both are toys that come to life."},
+    {a:"Pikachu", b:"Totoro", clue:"Both are beloved creatures who barely speak."},
+    {a:"Mario", b:"Sonic the Hedgehog", clue:"Both are classic video game heroes."},
+    {a:"King Kong", b:"Godzilla", clue:"Both are giant monsters that tower over cities."},
+    {a:"Zeus", b:"Poseidon", clue:"Both are Greek gods and brothers."},
+    {a:"Puss in Boots", b:"Garfield", clue:"Both are famous cats."},
+    {a:"Tinker Bell", b:"Peter Pan", clue:"Both can fly and never grow up."},
+    {a:"Captain Hook", b:"Blackbeard", clue:"Both are feared pirate captains."},
+    {a:"Mickey Mouse", b:"Jerry", clue:"Both are famous cartoon mice."},
+    {a:"Tarzan", b:"Mowgli", clue:"Both were raised in the jungle by animals."},
+    {a:"The Genie", b:"Fairy Godmother", clue:"Both grant wishes."},
+    {a:"Wonder Woman", b:"Hercules", clue:"Both have a divine parent and superhuman strength."},
+    {a:"Shaggy", b:"Scooby-Doo", clue:"Both love food more than they fear danger."},
+    {a:"Rapunzel", b:"Sleeping Beauty", clue:"Both are princesses trapped or cursed for years."},
+
+    // ---- QUIRKY / VISUAL JOKES ----
+    {a:"Minion", b:"Swiper", clue:"Both are famous cartoon troublemakers who always wear gloves."},
+    {a:"Kim Possible", b:"Perry the Platypus", clue:"Both live a double life as a secret agent nobody suspects."},
+    {a:"Hello Kitty", b:"Puss in Boots", clue:"Both are extremely famous cats, even though one of them barely looks like one."},
+    {a:"Grogu", b:"Stitch", clue:"Both are tiny alien troublemakers who get away with everything because they're cute."},
+    {a:"SpongeBob SquarePants", b:"Patrick Star", clue:"Both wear the exact same outfit in literally every single episode."},
+    {a:"Scooby-Doo", b:"Snoopy", clue:"Both are cartoon dogs who somehow have a more famous best friend than they do a plot."},
+    {a:"WALL-E", b:"BB-8", clue:"Both are robots who can't really talk, yet communicate better than most humans."},
+    {a:"Minion", b:"Oompa Loompa", clue:"Both work for a slightly unhinged boss and dress identically to hundreds of coworkers."},
+
+    // ---- CARTOONS ----
+    {a:"Bob Belcher", b:"Homer Simpson", clue:"Both are cartoon dads holding down a long-running animated sitcom job they're not that great at."},
+    {a:"SpongeBob SquarePants", b:"Gumball Watterson", clue:"Both live in towns where literally anything, even a talking sandwich, can be a normal neighbor."},
+    {a:"Bluey Heeler", b:"Snoopy", clue:"Both are famous cartoon dogs, but only one of them can actually talk."},
+    {a:"Dexter", b:"Jimmy Neutron", clue:"Both are boy geniuses whose secret lab keeps getting wrecked by their own friends."},
+    {a:"Courage the Cowardly Dog", b:"Scooby-Doo", clue:"Both are cowardly cartoon dogs who end up saving the day anyway."},
+    {a:"Tommy Pickles", b:"Bluey Heeler", clue:"Both are toddlers whose backyard becomes the setting for an epic adventure."},
+    {a:"Aang", b:"Elsa", clue:"Both can control an element most people can only dream of controlling."},
+    {a:"Timmy Turner", b:"Jimmy Neutron", clue:"Both are cartoon kids with the power to fix any problem, and the terrible judgment to make it worse."},
+
+    // ---- SITCOMS ----
+    {a:"Ross Geller", b:"Sheldon Cooper", clue:"Both are academics who can't resist correcting everyone around them."},
+    {a:"Joey Tribbiani", b:"Howard Wolowitz", clue:"Both consider themselves the group's resident ladies' man, whether or not anyone agrees."},
+    {a:"Monica Geller", b:"Amy Farrah Fowler", clue:"Both are famously particular about rules, cleanliness, or both."},
+    {a:"Chandler Bing", b:"Leonard Hofstadter", clue:"Both reach for a joke to dodge an awkward feeling, every single time."},
+    {a:"Rachel Green", b:"Penny", clue:"Both started off as the outsider to a tight-knit friend group and ended up right at the center of it."},
+    {a:"Phoebe Buffay", b:"Raj Koothrappali", clue:"Both are the quirky one of the group who somehow makes total nonsense sound charming."},
+
+    // ---- VIDEO GAMES ----
+    {a:"Joel Miller", b:"Alan Wake", clue:"Both are men trying to survive a nightmare full of things that used to be human."},
+    {a:"Ellie Williams", b:"Lara Croft", clue:"Both are scrappy survivors who are much tougher than the world expects."},
+    {a:"Link", b:"Mario", clue:"Both are iconic, mostly silent Nintendo heroes sent to rescue a princess."},
+    {a:"Alan Wake", b:"Max Payne", clue:"Both narrate their own nightmare in a moody voiceover, one word at a time."},
+    {a:"Master Chief", b:"Solid Snake", clue:"Both spend the entire game in a skin-tight suit, saving the world without showing their face."},
+    {a:"Kirby", b:"Pac-Man", clue:"Both are round and famous mainly for inhaling everything in their path."},
+    {a:"Crash Bandicoot", b:"Sonic the Hedgehog", clue:"Both are fast platforming mascots who spin their way past enemies."},
+    {a:"Nathan Drake", b:"Lara Croft", clue:"Both are treasure hunters whose insurance premiums must be astronomical."},
+    {a:"Geralt of Rivia", b:"Master Chief", clue:"Both are stoic, monster-slaying heroes practically defined by their gravelly voice."},
+    {a:"Sam Fisher", b:"Solid Snake", clue:"Both are stealth legends who'd rather hide in a shadow than fire a single shot."},
+
+    // ---- MOVIES ----
+    {a:"Iron Man", b:"Doctor Strange", clue:"Both are genius know-it-alls who had to learn humility the hard way."},
+    {a:"Thanos", b:"Darth Vader", clue:"Both are galaxy-sized villains whose own child ends up fighting against them."},
+    {a:"Groot", b:"Grogu", clue:"Both are adorable, nearly wordless characters who became merchandise gold."},
+    {a:"Po", b:"Luke Skywalker", clue:"Both are unlikely chosen ones trained by a tiny, ancient master."},
+    {a:"Master Shifu", b:"Yoda", clue:"Both are small, wise masters who speak like every sentence is a riddle."},
+    {a:"Gru", b:"The Grinch", clue:"Both are grouchy villains whose plans get ruined by falling in love with a kid (or several)."},
+    {a:"Rey", b:"Katniss Everdeen", clue:"Both are skilled survivors who become the reluctant face of a rebellion."},
+    {a:"Neo", b:"Luke Skywalker", clue:"Both are told by a mentor that everything they thought was real is actually a lie."},
+    {a:"WALL-E", b:"E.T.", clue:"Both barely speak, yet somehow have more heart than half the humans in their own movie."},
+    {a:"Buzz Lightyear", b:"Iron Man", clue:"Both fly using a high-tech suit they're a little too proud of."},
+    {a:"Elastigirl", b:"Wonder Woman", clue:"Both are moms (or aunts) with actual superpowers and zero patience for nonsense."},
+
+    // ---- MASCOTS ----
+    {a:"Tony the Tiger", b:"Cap'n Crunch", clue:"Both are cereal mascots who'd never actually let a kid eat that much sugar in real life."},
+    {a:"Ronald McDonald", b:"The Burger King", clue:"Both are fast food mascots you probably shouldn't leave alone with children."},
+    {a:"The Kool-Aid Man", b:"The Trix Rabbit", clue:"Both exist purely to make kids want more sugar, and it always works."},
+    {a:"Chester Cheetah", b:"Toucan Sam", clue:"Both are brightly colored animal mascots leading kids toward a very orange snack."},
+    {a:"The Michelin Man", b:"Mr. Peanut", clue:"Both are mascots made entirely out of the product they're selling."},
+    {a:"Colonel Sanders", b:"Wendy", clue:"Both are the human face of a fast food chain that's literally named after them."},
+    {a:"Cookie Monster", b:"The Kool-Aid Man", clue:"Both live for one specific treat and have absolutely zero self-control about it."},
+
+    // ---- ANIMALS ----
+    {a:"Octopus", b:"Sea Urchin", clue:"Both are boneless sea creatures, but only one of them is covered in spikes."},
+    {a:"Ostrich", b:"Penguin", clue:"Both are birds that gave up on flying entirely."},
+    {a:"Bat", b:"Dolphin", clue:"Both 'see' in the dark using sound instead of their eyes."},
+    {a:"Chameleon", b:"Octopus", clue:"Both can change the color of their skin in seconds."},
+    {a:"Koala", b:"Panda", clue:"Both eat basically one specific plant all day and still look adorable doing it."},
+    {a:"Pufferfish", b:"Sea Urchin", clue:"Both are covered in spikes, but only one of them is technically a fish."},
+    {a:"Peacock", b:"Chameleon", clue:"Both use flashy colors to stand out, but only one can also disappear into the background."},
+    {a:"Platypus", b:"Sea Urchin", clue:"Both look like nature just improvised at the last minute."},
+
+    // ---- ACTORS ----
+    {a:"Gary Oldman", b:"Spider-Man", clue:"Both have 'man' in their name, but only one of them fights crime."},
+    {a:"Tom Hanks", b:"Woody", clue:"One of them voices the other, and somehow both feel like America's dad."},
+    {a:"Robert Downey Jr.", b:"Tony Stark", clue:"At this point, it's genuinely unclear where one ends and the other begins."},
+    {a:"Dwayne Johnson", b:"Maui", clue:"One of them voices the other, and both go by a nickname involving actual rock."},
+    {a:"Zendaya", b:"MJ", clue:"One of them plays the other on screen, web-slinging included."},
+    {a:"Keanu Reeves", b:"Neo", clue:"Both have saved humanity from machines, but only one had to learn kung fu instantly to do it."},
+    {a:"Scarlett Johansson", b:"Natasha Romanoff", clue:"One plays the other, spy skills included."},
+    {a:"Tom Holland", b:"Spider-Man", clue:"One of them does his own stunts; the other one is fictional and still somehow gets all the credit."},
+
+    // ---- MUSICALS ----
+    {a:"The Phantom", b:"Orpheus", clue:"Both are musicians who'll go to devastating lengths for the woman they love."},
+    {a:"Christine Daaé", b:"Eurydice", clue:"Both are torn between two men, and neither ending is exactly happy."},
+    {a:"Jean Valjean", b:"Hades", clue:"Both are powerful, guarded men who spend the whole story running from their own past."},
+    {a:"Éponine", b:"Kim", clue:"Both are women who sacrifice everything for a man who ultimately chooses someone else."},
+    {a:"Tony", b:"Orpheus", clue:"Both die, or nearly do, for a love that crosses a line everyone told them not to cross."},
+    {a:"Hades", b:"The Phantom", clue:"Both are powerful men who try to keep the woman they love somewhere underground, one way or another."},
+    {a:"Maria", b:"Christine Daaé", clue:"Both fall for a man everyone around them warns them away from."},
+    {a:"Anita", b:"Fantine", clue:"Both are strong women who lose almost everything trying to protect someone they love."},
+
+    // ---- ARGENTINA ----
+    {a:"Lionel Messi", b:"Diego Maradona", clue:"Both are Argentine soccer legends who won a World Cup and have a statue (or ten) to prove it."},
+    {a:"Gustavo Cerati", b:"Charly García", clue:"Both are legendary Argentine rock frontmen whose songs everyone's parents still blast in the car."},
+    {a:"Ricardo Darín", b:"Guillermo Francella", clue:"Both are Argentine actors who've basically played every dad, cop, or conman in national cinema."},
+    {a:"Susana Giménez", b:"Mirtha Legrand", clue:"Both are iconic Argentine TV hosts who've been on air longer than some countries have existed."},
+    {a:"Lali Espósito", b:"Tini Stoessel", clue:"Both started as teen soap stars and became genuine Argentine pop stars."},
+    {a:"Duki", b:"Bizarrap", clue:"Both are huge names in Argentine trap and urbano, and you've definitely heard one of their tracks at a party."},
+    {a:"Marcelo Tinelli", b:"Ricardo Fort", clue:"Both turned being larger-than-life on Argentine TV into a whole career."},
+    {a:"Fito Páez", b:"Gustavo Cerati", clue:"Both are pillars of Argentine rock that everyone quotes without knowing it's them."}
+  ];
+
+  let role = 1;
+  let round = 1;
+
+  function setRole(r){
+    role = r;
+    document.getElementById('roleBtn1').classList.toggle('active', r===1);
+    document.getElementById('roleBtn2').classList.toggle('active', r===2);
+  }
+
+  function changeRound(delta){
+    round = Math.max(1, round + delta);
+    document.getElementById('roundCount').textContent = 'Round ' + round;
+  }
+
+  function hashCode(str){
+    let h = 0;
+    for(let i=0; i<str.length; i++){
+      h = (h << 5) - h + str.charCodeAt(i);
+      h |= 0;
+    }
+    return Math.abs(h);
+  }
+
+  function reveal(){
+    const seedInput = document.getElementById('seed').value.trim().toLowerCase();
+    if(!seedInput){
+      alert("Type the secret word you both agreed on first.");
+      return;
+    }
+    const key = seedInput + '-' + round;
+    const idx = hashCode(key) % PAIRS.length;
+    const pair = PAIRS[idx];
+    const otherCharacter = role === 1 ? pair.b : pair.a;
+
+    document.getElementById('clueText').textContent = pair.clue;
+    document.getElementById('charName').textContent = otherCharacter;
+
+    document.getElementById('setup').classList.add('hidden');
+    document.getElementById('setupInstructions').classList.add('hidden');
+    document.getElementById('revealScreen').classList.remove('hidden');
+  }
+
+  function backToSetup(){
+    document.getElementById('setup').classList.remove('hidden');
+    document.getElementById('setupInstructions').classList.remove('hidden');
+    document.getElementById('revealScreen').classList.add('hidden');
+  }
+</script>
+</body>
+</html>
