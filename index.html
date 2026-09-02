@@ -159,6 +159,35 @@
     line-height: 1.25;
     font-weight: bold;
   }
+  .sticker .char-img-wrap{
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(36,21,54,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sticker .char-img-wrap img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sticker .char-img-wrap.hidden{ display:none; }
+  .sticker .img-fallback{
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.68rem;
+    color: #a3927a;
+  }
+  .sticker .char-context{
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #8a7a63;
+    margin-top: 4px;
+  }
 
   .warning{
     text-align:center;
@@ -226,7 +255,11 @@
 
     <div class="sticker">
       <div class="label">THIS IS YOUR PARTNER'S CHARACTER — KEEP IT SECRET</div>
+      <div class="char-img-wrap hidden" id="charImgWrap">
+        <img id="charImg" src="" alt="">
+      </div>
       <div class="name" id="charName"></div>
+      <div class="char-context" id="charContext"></div>
     </div>
 
     <p class="warning">Don't show this screen to your partner! Answer their yes/no questions using this, and ask them questions to figure out your own.</p>
@@ -714,7 +747,73 @@
     return Math.abs(h);
   }
 
-  function reveal(){
+  // Short "from ___" labels shown under a character's name when the name
+  // alone is too generic or ambiguous to place (e.g. "Tom", "Rey", "Data").
+  // Characters that are already unambiguous (Harry Potter, Gandalf, etc.)
+  // simply aren't in this map, so no subtitle appears for them.
+  const CONTEXT_LABELS = {
+    "Tom":"Tom and Jerry", "Jerry":"Tom and Jerry",
+    "Alice":"Alice in Wonderland", "Maria":"West Side Story",
+    "Tony":"West Side Story", "Kim":"Miss Saigon",
+    "The Genie":"Aladdin", "Data":"Star Trek",
+    "Backpack":"Dora the Explorer", "Chip the Teacup":"Beauty and the Beast",
+    "The Beast":"Beauty and the Beast", "The Red Bird":"Angry Birds",
+    "The Brown M&M":"M&M's mascots", "Green M&M":"M&M's mascots",
+    "A Smurf":"The Smurfs", "The Eye of Sauron":"The Lord of the Rings",
+    "Stuart the Minion":"Despicable Me", "King Candy":"Wreck-It Ralph",
+    "Foot Soldier":"Teenage Mutant Ninja Turtles", "Storm":"X-Men",
+    "Scar":"The Lion King", "Donkey":"Shrek", "Olaf":"Frozen",
+    "Paul":"a 2011 sci-fi comedy", "Rey":"Star Wars",
+    "Momo":"an internet horror legend", "Cyborg":"Teen Titans / DC Comics",
+    "Cyclops":"X-Men", "Odie":"Garfield", "Neo":"The Matrix"
+  };
+
+  // For a handful of names, appending "(Context)" to the plain name still
+  // wouldn't match how Wikipedia actually titles the article, so we give
+  // those a fully custom search string instead.
+  const SEARCH_OVERRIDES = {
+    "The Eye of Sauron":"Sauron", "Stuart the Minion":"Minions (film)",
+    "Jerry":"Jerry Mouse", "Tom":"Tom Cat (Tom and Jerry)",
+    "Rey":"Rey (Star Wars)", "Storm":"Storm (Marvel Comics)",
+    "Scar":"Scar (The Lion King)", "Donkey":"Donkey (Shrek)",
+    "Olaf":"Olaf (Frozen)", "Cyborg":"Cyborg (DC Comics)",
+    "Cyclops":"Cyclops (Marvel Comics)", "Foot Soldier":"Foot Clan",
+    "Momo":"Momo Challenge", "Backpack":"Backpack (Dora the Explorer)",
+    "The Beast":"Beast (Beauty and the Beast)",
+    "Chip the Teacup":"Chip (Beauty and the Beast)",
+    "The Genie":"Genie (Aladdin)", "Data":"Data (Star Trek)",
+    "Alice":"Alice (Alice's Adventures in Wonderland)",
+    "Maria":"Maria (West Side Story)", "Tony":"Tony (West Side Story)",
+    "Kim":"Kim (Miss Saigon)", "The Red Bird":"Red (Angry Birds)",
+    "Paul":"Paul (2011 film)"
+  };
+
+  async function fetchCharacterImage(name){
+    const imgWrap = document.getElementById('charImgWrap');
+    const img = document.getElementById('charImg');
+    imgWrap.classList.add('hidden');
+    img.src = '';
+
+    const searchTerm = SEARCH_OVERRIDES[name] || name;
+    const query = encodeURIComponent(searchTerm.trim());
+    const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + query;
+
+    try{
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if(!res.ok) return;
+      const data = await res.json();
+      const thumb = data.thumbnail && data.thumbnail.source;
+      if(thumb){
+        img.src = thumb;
+        img.alt = name;
+        imgWrap.classList.remove('hidden');
+      }
+    }catch(e){
+      // Silently fail — the text name (and context label) are still shown.
+    }
+  }
+
+  async function reveal(){
     const seedInput = document.getElementById('seed').value.trim().toLowerCase();
     if(!seedInput){
       alert("Type the secret word you both agreed on first.");
@@ -730,9 +829,15 @@
     document.getElementById('clueText').textContent = group.clue;
     document.getElementById('charName').textContent = otherCharacter;
 
+    const contextEl = document.getElementById('charContext');
+    const label = CONTEXT_LABELS[otherCharacter];
+    contextEl.textContent = label ? ('from ' + label) : '';
+
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('setupInstructions').classList.add('hidden');
     document.getElementById('revealScreen').classList.remove('hidden');
+
+    fetchCharacterImage(otherCharacter);
   }
 
   function backToSetup(){
