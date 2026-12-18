@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.5. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.6. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
 **Live on `main`:** everything through 3.3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **2WGA** (115 categories, 601 characters, 4,754 pairs), merged 2026-12-18 with the user's OK. Checked on the live site: deck code 2WGA, no round stepper, the dice works, a rolled word deals the same as `deal.js`, and the picture loads with no errors.
 
-**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (57%, target 80%); generic clues are at 28% (target ~33%), so 3.5's habits (generic) should help, so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (59%, target 80%); generic clues are at 30% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -223,7 +223,12 @@ Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per bat
   - Left out because they aren't plainly true: Harry Potter and Superman (came back from the dead), Buzz Lightyear (the toy never went to space).
   - Pictures: 612/612 after fixing 1 title (Fred Weasley uses a photo of the Phelps twins).
   - Scoreboard: 124 categories (35 generic = 28%), 612 characters (350 in 2+ = **57%**, up from 52%), 5,131 pairs, 124/124 clues ≤ 8 words. Deck code **QXLD**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
+- [x] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
+  - *Done 2026-12-18:* **clumsy** and **clean a lot**, plus two more plain habits: **talk to animals** and **get scared easily**. All four are generic, so generic clues go from 28% to 30%.
+  - 8 one-category characters got a second one, among them the Cowardly Lion, Piglet, Marlin and Chicken Little (scared easily), Snow White and Dora (talk to animals), Goofy and Bella Swan (clumsy).
+  - 3 new characters: Mr. Bean (also lives in London), Doctor Dolittle (also a healer) and Jar Jar Binks.
+  - Pictures: 615/615, none needed fixing.
+  - Scoreboard: 128 categories (39 generic = 30%), 615 characters (360 in 2+ = **59%**, up from 57%), 5,237 pairs, 128/128 clues ≤ 8 words. Deck code **RSYP**. Dealing tests pass.
 - [ ] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
 
 ## Phase 4: Coverage pass by source

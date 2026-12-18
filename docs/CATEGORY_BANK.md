@@ -137,9 +137,11 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you never talk.`~~ [G]: R2-D2 · WALL-E · Groot · Toothless · Totoro · Maximus · Pascal · Mr. Bean · Gromit · No-Face · the cat from Flow · Dog (Robot Dreams)
 - ~~`Both of you are grumpy.`~~ [G]: Squidward · Anger · Carl Fredricksen · Donald Duck · the Grinch · Ebenezer Scrooge · Dr. House
 - ~~`Both of you are really fast.`~~ [G]: Sonic · Lightning McQueen · Road Runner · Speedy Gonzales · Dash · Usain Bolt · Forrest Gump · a cheetah
-- `Both of you clean a lot.` [G]: Monica Geller · Cinderella · Snow White · WALL-E · Mary Poppins · Chihiro · Filch
+- ~~`Both of you clean a lot.`~~ [G]: Monica Geller · Cinderella · Snow White · WALL-E · Mrs. Doubtfire · Dobby
 - ~~`Both of you are lazy.`~~ [G]: Garfield · Homer · Shaggy · The Dude · Rigby · Patrick Star · Snorlax
-- `Both of you are clumsy.` [G]: Mr. Bean · Goofy · Jar Jar Binks · Sid (Ice Age) · Po · Inspector Gadget · Mia Thermopolis · Bella Swan
+- ~~`Both of you are clumsy.`~~ [G]: Goofy · Mr. Bean · Jar Jar Binks · Po · Inspector Gadget · Mia Thermopolis · Bella Swan
+- ~~`Both of you talk to animals.`~~ [G]: Snow White · Cinderella · Aurora · Mowgli · Tarzan · Harry Potter (snakes) · Dora · Doctor Dolittle
+- ~~`Both of you get scared easily.`~~ [G]: Courage · the Cowardly Lion · Scooby-Doo · Shaggy · Piglet · Rex · Marlin · Chicken Little
 - `Both of you are elves.` [S]: Legolas · Dobby · Elfo (Disenchantment) · Galadriel *(needs more worlds)*
 - ~~`Both of you are greedy.`~~ [G]: Gollum · Scrooge McDuck · Mr. Krabs · Mr. Burns · King Midas · Veruca Salt
 

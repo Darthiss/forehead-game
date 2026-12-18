@@ -665,6 +665,11 @@ const CHARACTERS = {
   "Eleven":           { from: "Stranger Things", wiki: "Eleven (Stranger Things)" },
   "Mewtwo":           { from: "Pokémon" },
 
+  // ---- Added in Phase 3.5 (habits) ----
+  "Mr. Bean":         { from: "Mr. Bean", wiki: "Mr. Bean (character)" },
+  "Jar Jar Binks":    { from: "Star Wars" },
+  "Doctor Dolittle":  { from: "Doctor Dolittle" },
+
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
@@ -681,7 +686,7 @@ const CATEGORIES = [
     members: ["Seahorse", "Sea urchin", "Octopus", "Jellyfish", "Shark", "Dolphin",
               "Nemo", "Dory", "Hank", "Squidward Tentacles", "Patrick Star", "Sebastian", "Pufferfish"] },
   { id: "healers", kind: "specific", clue: "Both of you are healers.",
-    members: ["Jesus", "Dr. Hibbert", "Dr. House", "Baymax", "Katara", "Doctor Strange", "Rapunzel"] },
+    members: ["Jesus", "Dr. Hibbert", "Dr. House", "Baymax", "Katara", "Doctor Strange", "Rapunzel", "Doctor Dolittle"] },
   { id: "giants", kind: "specific", clue: "Both of you are giants.",
     members: ["Polyphemus", "King Kong", "Hagrid", "The Iron Giant", "Godzilla", "Ginormica",
               "Fezzik", "Goliath", "Stay Puft Marshmallow Man"] },
@@ -1006,7 +1011,7 @@ const CATEGORIES = [
               "Fred Weasley", "Hallie Parker", "Tweedledum"] },
   { id: "london", kind: "specific", clue: "Both of you live in London.",
     members: ["Paddington", "Sherlock Holmes", "Sweeney Todd", "Mary Poppins", "Ebenezer Scrooge", "Elizabeth II",
-              "James Bond", "Austin Powers"] },
+              "James Bond", "Austin Powers", "Mr. Bean"] },
   { id: "new-york", kind: "specific", clue: "Both of you live in New York.",
     members: ["Spider-Man", "Daredevil", "Monica Geller", "Ross Geller", "Alex the Lion", "Miranda Priestly",
               "Marshall Eriksen", "Splinter", "Stuart Little", "Jay Gatsby"] },
@@ -1015,6 +1020,15 @@ const CATEGORIES = [
               "Dumbledore", "Joffrey"] },
   { id: "telekinesis", kind: "specific", clue: "Both of you move things with your mind.",
     members: ["Jesse Faden", "Eleven", "Dark Phoenix", "Wanda Maximoff", "Yoda", "Darth Vader", "Mewtwo"] },
+  // Phase 3.5: habits.
+  { id: "clumsy", kind: "generic", clue: "Both of you are clumsy.",
+    members: ["Goofy", "Mr. Bean", "Jar Jar Binks", "Po", "Inspector Gadget", "Mia Thermopolis", "Bella Swan"] },
+  { id: "clean-a-lot", kind: "generic", clue: "Both of you clean a lot.",
+    members: ["Monica Geller", "Cinderella", "Snow White", "WALL-E", "Mrs. Doubtfire", "Dobby"] },
+  { id: "talk-to-animals", kind: "generic", clue: "Both of you talk to animals.",
+    members: ["Snow White", "Cinderella", "Aurora", "Mowgli", "Tarzan", "Harry Potter", "Dora", "Doctor Dolittle"] },
+  { id: "scared-easily", kind: "generic", clue: "Both of you get scared easily.",
+    members: ["Courage", "The Cowardly Lion", "Scooby-Doo", "Shaggy", "Piglet", "Rex", "Marlin", "Chicken Little"] },
 ];
 
 const DECK = { CHARACTERS, CATEGORIES };
