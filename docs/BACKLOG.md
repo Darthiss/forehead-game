@@ -111,7 +111,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 
 **Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.6b no repeats → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
 
-- [ ] **2.6 In-game feedback** (the user's top request). After each round, both phones can rate it in one or two taps, so every playtest tells us which clues and characters work.
+- [x] **2.6 In-game feedback** (the user's top request). After each round, both phones can rate it in one or two taps, so every playtest tells us which clues and characters work.
   - On the reveal screen, under the character, add a small "Rate this round" strip to use once the round is over:
     - **Fun:** 👍 / 😐 / 👎.
     - **Guessing mine was:** too easy / just right / too hard / gave up.
@@ -121,6 +121,12 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Add "Send feedback (N rounds)" to the setup screen. It uses `navigator.share` where available (WhatsApp, Notes…), otherwise the clipboard, otherwise a text box to select. The text has one line per round, written to be pasted into a chat with Claude or into PLAYTEST.md. Add a "Clear" button with a confirm.
   - Add `tools/feedback.js`, which reads pasted feedback, uses `deal()` to work out each player's own character (the phone never shows it), and summarises by category and by character. Examples: "giants: 3 rounds, all fun, 1 too easy", "didn't know: Hondo Ohnaka ×2". The results go into PLAYTEST.md and from there into the deck.
   - Rules: the page must never show a player their own character, and dealing must never read storage (both are hard rules). The deck code doesn't change, because UI code isn't part of it.
+  - *Done 2026-12-18:* the strip, storage, "Send feedback" (share sheet → clipboard → a text box to select from) and `tools/feedback.js` are built as planned, with an optional note field. A headless Edge test passes 18 checks:
+    - Ratings save, restore on a second reveal, survive a reload, and stay separate per round and role.
+    - Un-rating a round removes it, and Clear empties storage.
+    - The export never names the player's own character.
+    - A note with quotes and " · " survives the trip.
+    - `tools/feedback.js` read that export and worked out both players' own characters. CLAUDE.md and PLAYTEST.md describe the workflow.
 - [ ] **2.6b No repeated characters in a session.** Moved up from Phase 5: the more categories a character is in, the more often they come back. When dealing round *r*, re-derive the earlier rounds of the same cycle (`deal` stays a pure function of word + round + deck) and prefer members not dealt yet. Fall back to repeats only when a category runs out. Add a test-game rule for it, and measure with 1,000 secret words: today 18% of sessions repeat someone in the first 10 rounds, and the goal is 0%.
 - [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
 - [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").

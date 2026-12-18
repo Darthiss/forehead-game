@@ -19,11 +19,12 @@ Three files, loaded in order with plain `<script src>`. Both JS files also work 
   - `CONTEXT_LABELS`: the "from ___" subtitle, only for ambiguous names.
   - `SEARCH_OVERRIDES`: the Wikipedia title when it differs from the display name.
 - [game.js](game.js): `deal(seed, round, deck) → {clue, p1, p2}`. A pure, deterministic function. The seed is trimmed and lowercased. Each seed gets a shuffled order of all `CATEGORIES` (mulberry32 PRNG), so no clue repeats until all have been played. The pair is two members from different worlds (`world()`: `u`, else `from`). Player 1 *is* `p1` (their screen shows `p2`); Player 2 *is* `p2`. `deckCode(deck)` is the 4-letter version code shown on the setup screen. It hashes the deck plus the dealing functions' source, so **any new function that affects dealing must be added to its `logic` list**.
-- [index.html](index.html): UI only. `reveal()` calls `deal()` and shows the partner's character. `fetchCharacterImage()` gets a thumbnail from the Wikipedia REST summary API and fails silently.
+- [index.html](index.html): UI only. `reveal()` calls `deal()` and shows the partner's character. `fetchCharacterImage()` gets a thumbnail from the Wikipedia REST summary API and fails silently. Round ratings ("Rate this round" → "Send feedback") live in `localStorage` under `forehead-feedback-v1`; dealing never reads them.
 - [tools/validate.js](tools/validate.js): checks `CHARACTERS` / `CATEGORIES` against the clue rules and prints the scoreboard. Run it after every deck edit; it must show 0 errors.
 - [tools/test-game.js](tools/test-game.js): checks the dealing rules on the real deck (deterministic, no clue repeats within a cycle, no same-world pairs, every allowed pair reachable). Run it after any change to game.js.
 - [tools/check-images.js](tools/check-images.js): checks each character's Wikipedia picture lookup (`wiki`, else the name). Run it for new characters, e.g. `node tools/check-images.js Hiccup "Some Title"`. Answers are cached; Wikipedia rate-limits, so it can be slow.
 - [tools/deal.js](tools/deal.js): prints what a secret word deals, using the same files as the page. Run `node tools/deal.js banana 1-20` to read rounds, `banana 7` for a single round, or add `--json` for scripts.
+- [tools/feedback.js](tools/feedback.js): summarises the text the phones send with "Send feedback". It works out each player's own character with `deal()` and lists the clues that weren't fun, the characters nobody knew, and who was too easy or too hard to guess. Run `node tools/feedback.js pasted.txt` whenever the user pastes feedback, then write the findings into PLAYTEST.md.
 
 ## Hard rules
 

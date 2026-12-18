@@ -218,6 +218,61 @@
     line-height: 1.5;
   }
   .instructions li{ margin-bottom: 6px; }
+
+  /* Round feedback (Backlog 2.6) */
+  .rate{ font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif; }
+  .rate-title{ display:flex; justify-content:space-between; align-items:baseline; font-weight:bold; font-size:0.9rem; }
+  .rate-saved{ font-weight:normal; font-size:0.72rem; color: var(--gold); }
+  .rate-q{ font-size:0.75rem; color: var(--muted); margin: 12px 0 6px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.15);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor:pointer;
+  }
+  .chip.on{ background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight:bold; }
+  .rate input[type=text]{ margin: 14px 0 0; }
+  .feedback-row{
+    display:flex; align-items:center; gap:8px;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .feedback-row .grow{ flex:1; }
+  .small-btn{
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.2);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor:pointer;
+  }
+  .small-btn.primary{ background: var(--coral); border-color: var(--coral); color: var(--ink); font-weight:bold; }
+  .feedback-status{
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+  .feedback-status:empty{ display:none; }
+  #feedbackText{
+    width:100%; height: 150px; margin-top: 10px; padding: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.3);
+    color: var(--paper);
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem;
+  }
 </style>
 </head>
 <body>
@@ -246,6 +301,14 @@
 
     <button class="cta" onclick="reveal()">Reveal my screen</button>
     <p class="deck-code">Deck code <b id="deckCode"></b> · both phones should match</p>
+
+    <div id="feedbackRow" class="feedback-row hidden">
+      <span class="grow" id="feedbackCount"></span>
+      <button class="small-btn primary" onclick="sendFeedback()">Send feedback</button>
+      <button class="small-btn" onclick="clearFeedback()">Clear</button>
+    </div>
+    <div id="feedbackStatus" class="feedback-status"></div>
+    <textarea id="feedbackText" class="hidden" readonly></textarea>
   </div>
 
   <div id="setupInstructions" class="panel instructions">
@@ -259,6 +322,7 @@
       <li><b>Keep your screen private.</b> Don't show it to your partner — that's the character they're trying to figure out.</li>
       <li>Your partner asks you yes/no questions about their own identity, and you answer based on what's on your screen (without saying the name!).</li>
       <li>Meanwhile, they can see your character on their screen, so you ask them yes/no questions to figure out who YOU are.</li>
+      <li>When a round ends, rate it at the bottom of the screen. After a few rounds, tap <b>Send feedback</b> and paste it to Claude, so the clues and characters keep getting better.</li>
       <li>For another round, both bump the round number by the same amount and reveal again.</li>
     </ul>
   </div>
@@ -281,6 +345,29 @@
 
     <p class="warning">Don't show this screen to your partner! Answer their yes/no questions using this, and ask them questions to figure out your own.</p>
 
+    <div id="ratePanel" class="panel rate">
+      <div class="rate-title">Round over? Rate it <span id="rateSaved" class="rate-saved"></span></div>
+      <div class="rate-q">Was it fun?</div>
+      <div class="chips" data-field="fun">
+        <button class="chip" data-v="👍">👍 Fun</button>
+        <button class="chip" data-v="😐">😐 OK</button>
+        <button class="chip" data-v="👎">👎 Boring</button>
+      </div>
+      <div class="rate-q">Guessing my own character was…</div>
+      <div class="chips" data-field="guess">
+        <button class="chip" data-v="too easy">Too easy</button>
+        <button class="chip" data-v="just right">Just right</button>
+        <button class="chip" data-v="too hard">Too hard</button>
+        <button class="chip" data-v="gave up">Gave up</button>
+      </div>
+      <div class="rate-q">About the character on this screen</div>
+      <div class="chips">
+        <button class="chip" data-flag="unknown" id="unknownBtn">I didn't know them</button>
+        <button class="chip" data-flag="clueOff" id="clueOffBtn">The clue doesn't fit them</button>
+      </div>
+      <input type="text" id="rateNote" placeholder="Anything else? (optional)" autocomplete="off">
+    </div>
+
     <button class="cta" onclick="backToSetup()">Back / New round</button>
   </div>
 
@@ -292,8 +379,9 @@
   // UI only. Content lives in deck.js (DECK), dealing logic in game.js (deal).
   let role = 1;
   let round = 1;
+  const DECK_CODE = deckCode(DECK);
 
-  document.getElementById('deckCode').textContent = deckCode(DECK);
+  document.getElementById('deckCode').textContent = DECK_CODE;
 
   function setRole(r){
     role = r;
@@ -350,6 +438,8 @@
     const dealt = deal(seedInput, round, DECK);
     // Show the PARTNER's character, never your own.
     const otherCharacter = role === 1 ? dealt.p2 : dealt.p1;
+    current = { code: DECK_CODE, word: seedInput, round, role, clue: dealt.clue, shown: otherCharacter };
+    showRating();
 
     document.getElementById('clueText').textContent = dealt.clue;
     document.getElementById('charName').textContent = otherCharacter;
@@ -368,7 +458,118 @@
     document.getElementById('setup').classList.remove('hidden');
     document.getElementById('setupInstructions').classList.remove('hidden');
     document.getElementById('revealScreen').classList.add('hidden');
+    refreshFeedbackRow();
   }
+
+  // ---- Round feedback (Backlog 2.6) ----
+  // Ratings stay on this phone until "Send feedback". Dealing never reads them,
+  // and they only ever name the character this phone was shown (never its own).
+  const FEEDBACK_KEY = 'forehead-feedback-v1';
+  let current = null; // the round on screen: { code, word, round, role, clue, shown }
+
+  function loadFeedback(){
+    try{ return JSON.parse(localStorage.getItem(FEEDBACK_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function saveFeedback(all){
+    try{ localStorage.setItem(FEEDBACK_KEY, JSON.stringify(all)); return true; }catch(e){ return false; }
+  }
+  function feedbackKey(c){ return [c.code, c.word, c.round, c.role].join('|'); }
+
+  function showRating(){
+    const entry = loadFeedback()[feedbackKey(current)] || {};
+    document.querySelectorAll('#ratePanel [data-field]').forEach(group => {
+      group.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', entry[group.dataset.field] === b.dataset.v));
+    });
+    document.querySelectorAll('#ratePanel [data-flag]').forEach(b => b.classList.toggle('on', !!entry[b.dataset.flag]));
+    document.getElementById('unknownBtn').textContent = "I didn't know " + current.shown;
+    document.getElementById('clueOffBtn').textContent = "The clue doesn't fit " + current.shown;
+    document.getElementById('rateNote').value = entry.note || '';
+    document.getElementById('rateSaved').textContent = '';
+  }
+
+  function updateRating(change){
+    const all = loadFeedback();
+    const key = feedbackKey(current);
+    const entry = Object.assign({}, current, all[key], change);
+    entry.t = (all[key] && all[key].t) || new Date().toISOString(); // only orders the export
+    if(entry.fun || entry.guess || entry.unknown || entry.clueOff || entry.note) all[key] = entry;
+    else delete all[key];
+    const ok = saveFeedback(all);
+    document.getElementById('rateSaved').textContent = ok ? 'Saved ✓' : "Couldn't save on this phone";
+  }
+
+  document.getElementById('ratePanel').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if(!b || !current) return;
+    const group = b.closest('[data-field]');
+    if(group){
+      const on = !b.classList.contains('on');
+      group.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      b.classList.toggle('on', on);
+      updateRating({ [group.dataset.field]: on ? b.dataset.v : undefined });
+    }else if(b.dataset.flag){
+      const on = b.classList.toggle('on');
+      updateRating({ [b.dataset.flag]: on || undefined });
+    }
+  });
+  document.getElementById('rateNote').addEventListener('input', e => {
+    if(current) updateRating({ note: e.target.value.trim() || undefined });
+  });
+
+  // One line per rated round. tools/feedback.js reads this format back.
+  function feedbackLines(){
+    return Object.values(loadFeedback())
+      .sort((a, b) => String(a.t).localeCompare(String(b.t)))
+      .map(e => {
+        const parts = ['R' + e.round + ' P' + e.role, 'deck ' + e.code, 'word ' + JSON.stringify(e.word),
+                       'clue ' + JSON.stringify(e.clue), 'saw ' + e.shown];
+        if(e.fun) parts.push('fun ' + e.fun);
+        if(e.guess) parts.push('guessing ' + e.guess);
+        if(e.unknown) parts.push("didn't know them");
+        if(e.clueOff) parts.push("clue doesn't fit");
+        if(e.note) parts.push('note ' + JSON.stringify(e.note));
+        return parts.join(' · ');
+      });
+  }
+
+  function refreshFeedbackRow(){
+    const n = Object.keys(loadFeedback()).length;
+    document.getElementById('feedbackRow').classList.toggle('hidden', n === 0);
+    document.getElementById('feedbackCount').textContent = n + (n === 1 ? ' round rated' : ' rounds rated');
+  }
+
+  async function sendFeedback(){
+    const lines = feedbackLines();
+    if(!lines.length) return;
+    const text = 'Forehead game feedback (' + lines.length + ' rated rounds):\n' + lines.join('\n');
+    const box = document.getElementById('feedbackText');
+    const status = document.getElementById('feedbackStatus');
+    box.value = text;
+    box.classList.remove('hidden');
+    status.textContent = '';
+    if(navigator.share){
+      try{ await navigator.share({ text }); status.textContent = 'Sent. Tap Clear once it has arrived.'; return; }
+      catch(e){ if(e && e.name === 'AbortError'){ status.textContent = 'Not sent. You can also copy the text below.'; return; } }
+    }
+    try{
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copied! Paste it into your chat with Claude.';
+    }catch(e){
+      box.focus(); box.select();
+      status.textContent = 'Select the text below and copy it.';
+    }
+  }
+
+  function clearFeedback(){
+    const n = Object.keys(loadFeedback()).length;
+    if(!n || !confirm('Delete the ' + n + ' saved ratings on this phone? Send them first if you haven\'t.')) return;
+    try{ localStorage.removeItem(FEEDBACK_KEY); }catch(e){}
+    document.getElementById('feedbackText').classList.add('hidden');
+    document.getElementById('feedbackStatus').textContent = '';
+    refreshFeedbackRow();
+  }
+
+  refreshFeedbackRow();
 </script>
 </body>
 </html>
