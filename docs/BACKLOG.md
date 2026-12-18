@@ -1,0 +1,135 @@
+# Backlog and roadmap
+
+**Current phase: 0, Foundations** · last updated 2026-12-18
+
+## North star
+
+Every round is **one short, literal clue + two characters from different worlds that the players know**. The fun comes from the mismatch (Jesus and Dr. Hibbert are both healers), and the clue is broad enough that working out your own character takes real questioning.
+
+The two goals, and the lever for each:
+
+| Goal | Lever |
+|---|---|
+| **More fun clues** | Rewrite every clue to the [CLUE_GUIDE](CLUE_GUIDE.md) style; enforce cross-world pairs in code. |
+| **More character diversity** | Switch from hand-written fixed pairs to **categories with member lists**: a category with 10 members gives up to 45 pairs instead of 2. Then grow members and categories in batches drawn from [SOURCES](SOURCES.md). |
+
+## Scoreboard
+
+Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was measured from the inline `GROUPS` on 2026-12-18.
+
+| Metric | Baseline | Target |
+|---|---|---|
+| Clues of 8 words or fewer | 4 / 141 (3%) | 100% |
+| Median clue length | 14 words | ≤ 6 |
+| Clue categories | 141 groups with fixed pairs | 80+ categories |
+| Distinct pairs the game can deal | 285 | 3,000+ |
+| Unique characters | 429 (most appear in a single pair) | 400+, ≥ 80% of them in 2+ categories |
+| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0, enforced by code |
+| Generic clues (`eat a lot`, `four fingers`) | ~0 | about 1/3 |
+
+## The session loop (do this every time)
+
+1. Read this file's current phase and any new notes in [PLAYTEST.md](PLAYTEST.md).
+2. Take the **next unchecked item** and do only that item.
+3. For content work: draft, then `node tools/validate.js`, then `node tools/deal.js <seed> 1-20`, and read each round *as a player*. Would I get my own character in 2 questions? Is the pair funny? Do I know both?
+4. Self-review against the checklist in CLUE_GUIDE §8.
+5. Tick the item, add a line to the decision log, and put "does the player know X?" doubts under Open questions.
+6. Tell the user what changed and how to playtest it. Commits, branches, and pushes happen only when the user asks.
+
+---
+
+## Phase 0: Foundations (no gameplay change)
+
+- [x] **0.1 Docs.** CLAUDE.md, CLUE_GUIDE, BACKLOG, SOURCES (TV screenshots transcribed, movies grouped), CATEGORY_BANK, PLAYTEST. Raw inputs moved to `sources/`.
+- [ ] **0.2 Split index.html** into `index.html` (UI only), `deck.js` (`GROUPS`, `CONTEXT_LABELS`, `SEARCH_OVERRIDES`) and `game.js` (a pure `deal(seed, round, deck) → {clue, p1, p2}`, where Player 1 *is* `p1` and sees `p2`). Load them with plain `<script src>`. End each JS file with `if (typeof module !== 'undefined') module.exports = ...` so Node can load it too.
+  - *Done when:* before splitting, a scratch script that evals the old inline code records 20 seeds × rounds 1–10; after splitting, `deal()` reproduces that exactly. The page also still works when opened from disk.
+- [ ] **0.3 `tools/deal.js`.** `node tools/deal.js <seed> [from-to]` prints `round | clue | Player 1 is | Player 2 is`. This is the main way to judge rounds without two phones.
+- [ ] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version.
+
+## Phase 1: Engine v2 (the new data model)
+
+Ship rule: don't put this live until Phase 2 has at least 40 categories. Build it on a branch (the user decides on branch, commit, and push).
+
+- [ ] **1.1 Data model** in `deck.js`:
+  ```js
+  const CHARACTERS = {
+    "Azula": { from: "Avatar: The Last Airbender" },
+    "Thor":  { from: "Thor", u: "Marvel" },          // u = shared world; defaults to `from`
+    "Tom":   { from: "Tom and Jerry", wiki: "Tom Cat (Tom and Jerry)" },
+    "Sea urchin": { from: "real animal", u: false }, // u: false = no world, pairs with anything
+  };
+  const CATEGORIES = [
+    { id: "princesses", clue: "Both of you are princesses.", kind: "specific",
+      members: ["Azula", "Vanellope von Schweetz", /* ... */] },
+  ];
+  ```
+  `CONTEXT_LABELS` folds into `from`, and `SEARCH_OVERRIDES` into `wiki`. An optional `sameUniverseOk: true` exists for rare franchise-level categories.
+- [ ] **1.2 Selection** in `game.js`. Fully deterministic, no `Math.random`:
+  - `s = seed.trim().toLowerCase()`; PRNG = mulberry32 seeded from `hashCode`.
+  - Category order = seeded shuffle of the category ids, using `hashCode(s + '#' + cycle)`, where `cycle = floor((round - 1) / n)`. **No clue repeats until the deck is exhausted.**
+  - Pair: from `mulberry32(hashCode(s + '|' + round))`, pick `a`, then pick `b` among the members ≠ `a` whose world differs from `a`'s (`u ?? from`, skipped when `u === false`).
+- [ ] **1.3 UI.** Always show "from X" under the partner's character. The answering player must know exactly who it is.
+- [ ] **1.4 `tools/validate.js`.**
+  - Errors: duplicate ids; a member missing from `CHARACTERS`; a character with no `from`; a category with < 6 members or < 4 worlds; a clue that doesn't start "Both of you".
+  - Warnings: a clue over 8 words; banned filler words (CLUE_GUIDE §3); a character in only one category.
+  - Prints the scoreboard metrics.
+- [ ] **1.5 Gold fixtures.** Implement the user's 8 gold categories from the CLUE_GUIDE (≥ 6 members each), so the engine is exercised on real target content.
+- [ ] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only.
+
+## Phase 2: Migrate and rewrite the legacy deck
+
+For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **MERGE** (its characters join another category), or **DROP** (vibes, giveaway, or relationship clue). Log one line per group in `docs/AUDIT.md` (`legacy clue → decision → category id`) so the user can overrule. Well-known characters from dropped groups still go into `CHARACTERS` to be tagged later.
+
+- [ ] **2.1** Audit the unlabelled first block (fantasy, cartoons, mixed: about 40 groups).
+- [ ] **2.2** Audit sitcoms, video games, movies.
+- [ ] **2.3** Audit mascots, animals, actors, musicals.
+- [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
+- [ ] **2.5** Reach ≥ 40 categories that pass `validate.js`. Read 30 rounds with `deal.js`, then ask the user to playtest. Once they're happy, Engine v2 goes live.
+
+## Phase 3: Category expansion (the main content engine)
+
+Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per batch. Strike each one through in the bank when it ships. Keep roughly ⅓ generic.
+
+- [ ] **3.1** Kinds of being: robots, aliens, vampires, ghosts, gods, giants, real people, dogs, cats, bears, birds, rodents, apes, horses, underwater.
+- [ ] **3.2** Titles and jobs: princesses, kings & queens, healers, teachers, lawyers, detectives, cops, cooks, scientists, musicians, soldiers, thieves, bosses, dads, orphans.
+- [ ] **3.3** Body and look: four fingers, bald, blue, green, red hair, glasses, mustache, beard, mask, cape, hat, scar, missing a body part, one eye, extra arms, tail, antennae, pointy ears.
+- [ ] **3.4** Powers and story events: fly, invisible, super strong, magic, turned into an animal, came back from the dead, prison, frozen for years, been to space, twin, London, New York, castle.
+- [ ] **3.5** Habits: eat a lot, disguises, never talk, grumpy, lazy, clumsy.
+- [ ] **3.6** Meta: DreamWorks, Pixar, Ghibli, stop-motion, musicals, video games, "played by" (6–10 actors), Greek myth, Bible, Argentine.
+
+## Phase 4: Coverage pass by source
+
+Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players love, are its main characters in the deck, in at least 2 categories? Fill the gaps by adding members to existing categories first, and new categories second.
+
+- [ ] **4.1** TV: animation and cartoons.
+- [ ] **4.2** TV: sitcoms and live-action dramas.
+- [ ] **4.3** TV: Marvel and Star Wars series (watch the same-world rule).
+- [ ] **4.4** Movies: Pixar, Disney, DreamWorks, Illumination, Sony, Ghibli, stop-motion.
+- [ ] **4.5** Movies: franchises, musicals, horror, comedies, classics.
+- [ ] **4.6** Beyond the lists: childhood TV, video games, mascots, myth, religion, real animals.
+- [ ] **4.7** Argentina and LatAm (confirm the candidates with the user first; see Open questions).
+
+## Phase 5: Gameplay and fun features (ideas; prioritise with the user)
+
+- [ ] Don't deal the same character twice in a session (deterministically re-derive the earlier rounds and skip their characters).
+- [ ] Difficulty toggle: generic / specific / mixed.
+- [ ] "Reveal mine" button after giving up (with a confirm tap).
+- [ ] Quick in-game feedback (👍 / too easy / too hard / didn't know them) saved to localStorage, plus a "copy feedback" button that pastes into PLAYTEST.md. This closes the loop on fun.
+- [ ] Better image fallback (initials or emoji) plus a manual `img` override.
+- [ ] Spanish UI and clues, if wanted.
+- [ ] Offline / PWA so it works with no signal.
+- [ ] 3+ players (everyone sees everyone else's character; one shared clue). This is a bigger redesign.
+
+---
+
+## Open questions (for the user)
+
+- Keep the game in English, or switch to Spanish?
+- Is it OK to mix real people (Messi, Susana Giménez, actors) with fictional characters in the same category?
+- Show "from X" under every character? (Recommended: it helps the answering player.)
+- Is it always the same two players? If friends join, SOURCES should lean more on universal picks.
+- Argentine / LatAm childhood picks: are Mafalda, El Chavo del 8, El Chapulín Colorado, Patoruzú, Manuelita, and Topo Gigio known and wanted?
+
+## Decision log
+
+- **2026-12-18:** Clue style = short, literal categories following the user's 8 gold examples (see CLUE_GUIDE). Pairs must come from different worlds. The data model moves from fixed pairs to category membership. Work proceeds one backlog item per session.

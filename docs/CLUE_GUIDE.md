@@ -1,0 +1,95 @@
+# Clue guide
+
+How to write a category (one clue plus the characters it fits) that makes a round fun. Check every new or rewritten clue against this guide.
+
+## 1. Why the current clues are too easy
+
+Each player sees **the clue + their partner's character**. Their own character is whatever fits the clue *and* goes with the partner's. That gives two ways to leak the answer:
+
+| Leak | Example from the current deck | Why it's easy |
+|---|---|---|
+| **Clue too narrow** | "Both of your characters turn everything ice-cold the moment they touch it." (Elsa / Jack Frost) | Only 2–3 famous characters fit. The first guess is right. |
+| **Pair too related** | "...family reunions that get complicated when everyone's a god." (Zeus / Poseidon, Loki / Thor) | Seeing Thor points straight at Loki. |
+| **Relationship, not a shared trait** | "Both of your characters gave the other their actual voice." (Tom Hanks / Woody) | Your partner's card *is* your answer. |
+| **Vibes instead of facts** | "...let life's problems just roll right off them, man." | The partner can't answer yes/no consistently, and the long wording gives away a specific character. |
+
+The fix: **a broad, literal clue + two characters from different worlds.** The clue sets a large pool of candidates, the partner's character shows how differently the clue can apply, and the questions do the rest.
+
+## 2. The target style (from the user)
+
+| Clue | Example pair | Category type |
+|---|---|---|
+| Both of you are animals that live underwater. | Seahorse · Sea urchin | Kind of being |
+| Both of you are healers. | Jesus · Dr. Hibbert (The Simpsons) | Job / role |
+| Both of you are giants. | Polyphemus the Cyclops (The Odyssey) · King Kong | Body / size |
+| Both of you eat a lot. | — | Habit (generic) |
+| Both of you are princesses. | Azula (Avatar: TLA) · Vanellope von Schweetz (Wreck-It Ralph) | Title / status |
+| Both of you wear disguises. | Team Rocket (Pokémon) · Robbie Rotten (LazyTown) | Gimmick |
+| Both of you are from DreamWorks movies. | B.O.B. (Monsters vs Aliens) · Hiccup (How to Train Your Dragon) | Meta / production |
+| Both of you have four fingers. | Bob the Builder · E.T. | Anatomy (generic) |
+
+What they share:
+
+1. **One concrete property.** No metaphor, pun, or flourish.
+2. **Short.** 3–7 words after "Both of you".
+3. **Broad.** Dozens of characters fit.
+4. **A wildly mismatched pair.** A messiah and a cartoon doctor; a Greek monster and a movie ape. The fun is in the mismatch.
+5. **Anything can be a "character":** real animals (sea urchin), groups (Team Rocket), deities (Jesus), mythological figures, mascots, real people.
+
+## 3. Format
+
+- Template: **`Both of you [are / have / can / wear / eat / live / were] ___.`**
+- 8 words max in total. Aim for 4–6.
+- Sentence case, ending with a period.
+- Plural nouns: "are princesses", not "are a princess".
+- Don't mention a franchise, genre, or medium unless that *is* the category (`are from DreamWorks movies`, `were played by Johnny Depp`).
+- Banned filler: *basically, literally, somehow, whole, entire, always* (unless literal), *whether they like it or not*, exclamation marks, "man".
+
+## 4. Two kinds of clue (mix them)
+
+| Kind | Examples | Feel | Target share |
+|---|---|---|---|
+| **Specific**: clear membership | are princesses · are from DreamWorks · were played by Robin Williams · are lawyers | Structured: the guesser can narrow down methodically | ~2/3 |
+| **Generic**: a property lots of characters have | eat a lot · have four fingers · wear glasses · are bald · never talk | Chaotic and surprising; harder | ~1/3 |
+
+The user asked for clues that are "sometimes more generic", so don't let the deck become all-specific.
+
+## 5. Pairing rules (enforced in code from Phase 1)
+
+1. **Different universe.** Each character has a `from` (and optionally a `u` universe override). Shared universes: all Marvel = `Marvel`, all Star Wars = `Star Wars`, Harry Potter + Fantastic Beasts = `Wizarding World`, Shrek + Puss in Boots = `Shrek`, Mario/Zelda/etc. = `Nintendo`, and so on.
+2. **No duos, rivals, family, or actor-and-role**, even across universes.
+3. **Meta categories** (studio, actor, author, mythology) still pick members from *different films or shows*.
+4. **No single "canonical" answer.** If the clue makes everyone think of one character first, either drop that character from the category or broaden the clue.
+5. **Mix types where possible:** animal + cartoon, real person + fictional, god + sitcom character, video game + musical.
+6. **Both characters must be known to the players** ([SOURCES.md](SOURCES.md)). The partner has to answer questions about them confidently.
+
+## 6. Membership rules
+
+- **At least 6 members across at least 4 universes** per category. More is better: each extra member multiplies the possible pairs.
+- Membership must be **plainly true**. "Does Buzz Lightyear fly?" starts an argument, so leave him out of `can fly`.
+- A character can (and should) be in **many categories**. Shrek: green, from DreamWorks, lives in a swamp, a dad (Shrek the Third), played by Mike Myers. Aim for every character in at least 2.
+- Groups are fine as a single character (`Team Rocket`, `The Minions`, `The Teletubbies`).
+
+## 7. Rewrite examples from the current deck
+
+| Current clue (pairs) | Verdict | Becomes |
+|---|---|---|
+| "Both of your characters are green from head to toe, whether they like it or not." (Shrek/Hulk, Green M&M/Yoda) | KEEP, shorten | `Both of you are green.` Add She-Hulk, the Grinch, Mike Wazowski, Disgust, Rex, Plankton... |
+| "Both of your characters are man's best friend, minus most of the actual bravery." (Scooby-Doo/Snoopy) | KEEP, de-joke | `Both of you are dogs.` Add Bluey, Krypto, Dug, Bolt, Goofy, Slinky... |
+| "Both of your characters have a parent who definitely wasn't human, and the strength shows it." | REWRITE | `Both of you are super strong.` (Hercules, Luke Cage, Popeye, Mr. Incredible...) |
+| "Both of your characters gave the other their actual voice." (Tom Hanks/Woody) | REWRITE as meta | `Both of you were played by Tom Hanks.` (Woody, Forrest Gump, Chuck Noland...) |
+| "...family reunions that get complicated when everyone's a god." (Zeus/Poseidon) | MERGE | Into `Both of you are gods.` with cross-universe members (Zeus, Thor, Khonshu, Maui...) |
+| "Both of your characters turn everything ice-cold the moment they touch it." | DROP | Too narrow. Elsa moves to `are kings or queens`, `can do magic`. |
+| "Both of your characters let life's problems just roll right off them, man." | DROP | Vibes. The Dude / Shaggy go elsewhere (`are lazy`?). |
+| "Both of your characters have the word 'man' in their name." | KEEP, shorten | `Both of you have "man" in your name.` |
+| "Both of your characters wear glasses." | KEEP | Already right. Grow it to 10+ members. |
+
+## 8. Checklist (run before adding a category)
+
+- [ ] Starts with "Both of you", is 8 words or fewer, is literal, ends with a period.
+- [ ] I can name **10+** fitting characters the players know; the deck has **≥ 6 members in ≥ 4 universes**.
+- [ ] No member is *the* obvious answer everyone guesses first.
+- [ ] For each member, a yes/no question about the trait gets a confident answer.
+- [ ] Each member is known to the players (from SOURCES, or universally famous). If unsure, list them under "Open questions" in the backlog.
+- [ ] Tagged `kind: 'specific'` or `kind: 'generic'`.
+- [ ] Not just a reworded legacy clue that still points to one character.
