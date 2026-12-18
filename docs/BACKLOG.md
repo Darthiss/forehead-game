@@ -3,10 +3,9 @@
 **Current phase: 2 done → 3 next** (branch `engine-v2`; merges to `main` need the user's OK) · last updated 2026-12-18
 
 > **Resume here (session stopped for usage limits):**
-> 1. Run `node tools/check-images.js`; it should say 520/520. Fix any title it flags.
-> 2. Small cleanup commit: `GROUPS` is empty, so delete `GROUPS`, `CONTEXT_LABELS` and `SEARCH_OVERRIDES` from deck.js (and from the `DECK` export), drop the "Legacy groups left" row in tools/validate.js, and update CLAUDE.md's code map.
-> 3. Ask the user to OK merging `engine-v2` into `main`: 2.2–2.4b (87 categories) aren't live yet. Also ask the Open questions below.
-> 4. Then Phase 3 from CATEGORY_BANK.md (many 3.x clues already shipped in Phase 2: check the strikethroughs first).
+> 1. Small cleanup commit: `GROUPS` is empty, so delete `GROUPS`, `CONTEXT_LABELS` and `SEARCH_OVERRIDES` from deck.js (and from the `DECK` export), drop the "Legacy groups left" row in tools/validate.js, and update CLAUDE.md's code map.
+> 2. Ask the user to OK merging `engine-v2` into `main`: 2.2–2.4b (87 categories) aren't live yet. Also ask the Open questions below.
+> 3. Then Phase 3 from CATEGORY_BANK.md (many 3.x clues already shipped in Phase 2: check the strikethroughs first).
 
 ## North star
 
@@ -185,7 +184,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 - [x] **2.4b** Audit the rest: new batch, Bob's Burgers, more from the film list, more shows and worlds (28 groups).
   - *Done 2026-12-18:* all 28 groups have a row in [AUDIT.md](AUDIT.md). 14 new categories: round, wear glasses, talking objects, were cursed, dinosaurs, can see the future, in high school, writers, kings, have only one eye, dragons, pets, wear a hat, greedy. Héctor joins play the guitar and Jafar joins magic.
   - Left out rather than guessed: Smaug (The Hobbit isn't in the watched list), the Angry Birds, Dino (The Flintstones), Napoleon Dynamite. Cops, pilots, servants, horses and elves went to the bank with what they still need.
-  - Pictures: 9 titles fixed (King Julien, Aragorn, Odin, Drogon and others); the final full check-images run was still going when the session stopped, so rerun it first.
+  - Pictures: 520/520 after fixing 9 titles. Aragorn and Odin use photos of their actors; King Julien uses the Madagascar poster; Drogon uses the Daenerys photo with a dragon.
   - Scoreboard: 87 categories (24 generic = 28%), 520 characters (161 in 2+ = 31%), 3,081 pairs, 87/87 clues ≤ 8 words, **0 legacy groups left**. Deck code **YZ63**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 
 ## Phase 3: Category expansion (the main content engine)
