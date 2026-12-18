@@ -20,6 +20,7 @@ Three files, loaded in order with plain `<script src>`. Both JS files also work 
   - `SEARCH_OVERRIDES`: the Wikipedia title when it differs from the display name.
 - [game.js](game.js): `deal(seed, round, deck) → {clue, p1, p2}`. A pure, deterministic function. The seed is trimmed and lowercased; `hashCode(seed + '-' + round)` picks the group, and `hashCode(key + '-pair')` picks the pair. Player 1 *is* `p1` (their screen shows `p2`); Player 2 *is* `p2`.
 - [index.html](index.html): UI only. `reveal()` calls `deal()` and shows the partner's character. `fetchCharacterImage()` gets a thumbnail from the Wikipedia REST summary API and fails silently.
+- [tools/deal.js](tools/deal.js): prints what a secret word deals, using the same files as the page. Run `node tools/deal.js banana 1-20` to read rounds, `banana 7` for a single round, or add `--json` for scripts.
 
 ## Hard rules
 
