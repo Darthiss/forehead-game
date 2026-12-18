@@ -33,7 +33,7 @@ Three files, loaded in order with plain `<script src>`. Both JS files also work 
 
 ## Clue rules (full guide: [docs/CLUE_GUIDE.md](docs/CLUE_GUIDE.md))
 
-The user's verdict on the current deck: **clues are too easy and too long.** Target style:
+The user's verdict on the original deck: **clues are too easy and too long.** On v2.0 (first playtest): much better and more varied, but **some rounds are a little obvious and need mischief**. Target style:
 
 - **Short and literal:** `Both of you are princesses.` 8 words max, ideally 4–6. No riddles, jokes, or vibes.
 - **Broad:** you should be able to name 10+ characters the players know that fit. If one character comes to mind instantly, the clue is too narrow.
@@ -41,6 +41,7 @@ The user's verdict on the current deck: **clues are too easy and too long.** Tar
 - **Plainly true for both**, so the partner can answer yes/no without hesitating.
 - **Known to the players.** For now the players are the user and Cande; see [docs/SOURCES.md](docs/SOURCES.md). The game stays in English. Real people and fictional characters can share a category.
 - Mix **specific** clues (`are from DreamWorks`) with **generic** ones (`eat a lot`, `have four fingers`).
+- **Tricky, not obvious:** the clue should be a side fact about each member, not what they're famous for. Leave out headliners (Stitch under adopted) and add curveballs (Woody has no bones, Superman was adopted): at most ⅓ headliners, at least ⅓ curveballs. See CLUE_GUIDE §9.
 
 The user's gold examples:
 

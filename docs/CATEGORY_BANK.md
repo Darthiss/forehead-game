@@ -25,7 +25,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are bears.`~~ [S]: Winnie the Pooh · Paddington · Baloo · Grizz / Panda / Ice Bear · Kenai (Brother Bear) · Boog (Open Season) · Po · Lotso
 - ~~`Both of you are birds.`~~ [S]: Mordecai · Heihei · Kevin (Up) · Zazu · Iago · Hedwig · Red (Angry Birds) · Mumble (Happy Feet) · Chicken Little · Tuca · Piper · the Grey Heron
 - ~~`Both of you are rodents.`~~ *(shipped as `are mice or rats`)* [S]: Remy · Mickey Mouse · Jerry · Stuart Little · Scrat · Alvin · Hammy (Over the Hedge) · Speedy Gonzales
-- ~~`Both of you are monkeys or apes.`~~ [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong
+- ~~`Both of you are monkeys or apes.`~~ [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong. **Retired in 6.1** (2026-12-18): both phones rated it 😐, because a species clue names what you are (CLUE_GUIDE §9).
 - ~~`Both of you are horses.`~~ [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
 - ~~`Both of you are insects.`~~ [S]: Barry B. Benson · Flik · Jiminy Cricket · Mantis · the Caterpillar · Ray (The Princess and the Frog)
 - ~~`Both of you are pigs.`~~ [S]: Miss Piggy · Pumbaa · Hamm · Porky Pig · Piglet · Spider-Pig
@@ -84,7 +84,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you wear glasses.`~~ [G]: Harry Potter · Velma · Clark Kent · Edna Mode · Carl Fredricksen · Tina Belcher · Dwight Schrute · Wally · Milhouse · Leonard Hofstadter · Dumbledore
 - ~~`Both of you have a mustache.`~~ [G]: Mario · Bob Belcher · Tony Stark · Colonel Sanders · Mr. Potato Head · Teddy Roosevelt · Aldo Raine · Jafar · Captain Hook · Charly García
 - ~~`Both of you have a beard.`~~ [G]: Gandalf · Dumbledore · Hagrid · Santa Claus · Jesus · Moses · Zeus · Poseidon · The Dude · Papa Smurf · Abraham Lincoln · Merlin · Odin · Leonardo da Vinci *(not Blackbeard: the clue word is in his name)*
-- ~~`Both of you wear a mask.`~~ [G]: Darth Vader · Batman · Spider-Man · Deadpool · the Mandalorian · Ghostface · the Phantom of the Opera · Bane · Moon Knight · Boba Fett
+- ~~`Both of you wear a mask.`~~ [G]: Darth Vader · Batman · Spider-Man · Deadpool · the Mandalorian · Ghostface · the Phantom of the Opera · Bane · Moon Knight · Boba Fett. *Since 6.1:* fewer superheroes (Batman, Spider-Man and Mr. Incredible were guessed too fast); curveballs Hannibal Lecter, Catwoman, Tokyo (Money Heist), the Foot Soldiers.
 - ~~`Both of you wear a cape.`~~ [G]: Superman · Batman · Dracula · Doctor Strange · Thor · Megamind · Darth Vader · Kylo Ren · the Phantom · Little Red Riding Hood
 - ~~`Both of you always wear a hat.`~~ *(shipped as `wear a hat`)* [G]: Indiana Jones · Perry the Platypus · Dipper Pines · Woody · Ash Ketchum · Mario · Wally · Freddy Krueger · Willy Wonka
 - ~~`Both of you have a scar.`~~ [G]: Harry Potter · Zuko · Two-Face · Kylo Ren · Frankenstein's monster · Dr. Evil · Freddy Krueger *(not Scar: the clue word is his name)*
@@ -98,7 +98,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you lay eggs.` [S]: Platypus · Chicken · Sea turtle · Crocodile · Snake · Ostrich *(needs fictional members)*
 - `Both of you can change color.` [G]: Chameleon · Octopus · Cuttlefish · Pascal · Randall · Hank · Rango *(too many chameleons and octopuses: find more variety first)*
 - ~~`Both of you have spikes.`~~ [G]: Sea urchin · Porcupine · Pufferfish · Stegosaurus · Sonic · Bowser · Godzilla *(no real hedgehog, so Sonic never meets one)*
-- ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber
+- ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber. *Since 6.1:* without the earthworm and sea urchin; curveballs Olaf, Slimer, Woody.
 - ~~`Both of you have pointy ears.`~~ [G]: Yoda · Grogu · Legolas · Dobby · Batman · Catwoman · Tinker Bell · Link *(no Spock: the players don't watch Star Trek)*
 - ~~`Both of you have horns.`~~ [G]: Maleficent · the Minotaur · the Beast · Bowser · Sulley · Mike Wazowski
 

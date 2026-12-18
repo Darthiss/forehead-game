@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 4, Coverage pass by source** (Phase 3 finished 2026-12-18; the user wants Phase 4 later). The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Phase 3 is finished; next: Phase 4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 6, Trickier rounds** (from the first v2.0 playtest, 2026-12-18). Phase 3 is finished, and Phase 4 waits until the user picks it up again. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
-**Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
+**Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
 **Live on `main`:** release **v2.0** (2026-12-18): everything through Phase 3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **HTJX** (135 categories, 629 characters, 5,583 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors).
 
-**Start of the next session:** take the next unchecked item in the order above. For content batches, the weakest number is characters in 2+ categories (62%, target 80%); generic clues are at 29% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -299,6 +299,43 @@ The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order 
 - [ ] Offline / PWA so it works with no signal.
 - [ ] 3+ players (everyone sees everyone else's character; one shared clue). This is a bigger redesign.
 
+## Phase 6: Trickier rounds (from the first v2.0 playtest)
+
+The first v2.0 playtest ([PLAYTEST](PLAYTEST.md), 2026-12-18) liked the short clues and the variety, but found some rounds "a little obvious", without "mischief or trickiness". Every character rated too easy was famous *for* the clue (Stitch under adopted, Marcel under monkeys, Mr. Incredible under mask). [CLUE_GUIDE §9](CLUE_GUIDE.md) now sorts members into **headliners** (the clue is what they're famous for), **fair** members and **curveballs** (famous characters for whom the clue is true but unexpected: Superman was adopted, Woody has no bones). This phase walks the whole deck with that rule, in the same groups as Phase 3.
+
+For every batch:
+- Each category ends with at most ⅓ headliners and at least ⅓ curveballs, and still ≥ 6 members in ≥ 4 worlds. Prefer curveballs already in the deck (that's how the 2+ categories number grows). Retire a clue whose pool can't hold curveballs.
+- Every curveball must be plainly true (CLUE_GUIDE §6). If the partner would say "wait, really?", leave it out.
+- The done note gets a short table: category, headliners out, curveballs in.
+- validate shows 0 errors, test-game passes, and the changed clues are read in `deal.js` rounds.
+- Split a batch if it would touch more than about 30 characters.
+
+- [x] **6.1 Playtest fixes and the rule.** The four clues the players rated, plus CLUE_GUIDE §9 and its checklist line.
+  - *Done 2026-12-18:*
+
+    | Clue | Out (headliners) | In (curveballs) |
+    |---|---|---|
+    | were adopted | Stitch, Stuart Little (adoption is their whole story), Luke (Leia is the better-known adoption, and both are Star Wars) | Princess Leia, Eleven (Hopper adopts her), Kristoff (raised by the trolls) |
+    | wear a mask | Batman, Spider-Man, Mr. Incredible (a mask pointed straight at superheroes) | Hannibal Lecter, Catwoman, Tokyo (Money Heist), the Foot Soldiers |
+    | have no bones | Earthworm, Sea urchin (a biology quiz; and an urchin's shell makes "no bones" debatable) | Olaf, Slimer, Woody |
+    | are monkeys or apes | **retired** (😐 from both phones) | Abu joins thieves, the Flying Monkeys join can fly. Rafiki fitted nothing else and is out for now; Marcel stays a pet, King Louie a king, King Kong a giant. |
+
+  - Kristoff also talks to animals (Sven), and Tokyo is also a thief, so the new characters all but Olaf start in 2 categories.
+  - Pictures: 631/631 (Olaf, Kristoff and Tokyo use their own Wikipedia pages).
+  - Scoreboard: 134 categories (39 generic = 29%), 631 characters (390 in 2+ = 62%), 5,629 pairs, 134/134 clues ≤ 8 words. Deck code **CZ52**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
+- [ ] **6.2 Animals** (15): underwater animals, live underwater, big cats, cats, dogs, mice or rats, bears, birds, birds that can't fly, horses, insects, pigs, dinosaurs, dragons, pets. Species clues are all headliners by nature (§9), so start with the three smallest (pigs, horses, insects: 6 members each) and retire any that can't hold curveballs. Keep the same-animal rule (no real animal next to a cartoon of the same animal).
+- [ ] **6.3 Other kinds of being** (14): vampires, ghosts, monsters, robots, aliens, gods, giants, toys, puppets, mythical creatures, talking objects, babies, real people, mascots.
+- [ ] **6.4 Titles and roles** (14): princesses, princes, queens, kings, presidents, bosses, servants, henchmen, orphans, dads, moms, the chosen one, in high school, rich. Orphans is the clearest case: Harry Potter and Batman are its headliners.
+- [ ] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
+- [ ] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns. Generic clues already lean towards curveballs (four fingers is the model), so this batch is mostly a check.
+- [ ] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
+- [ ] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues (studios, "played by", Argentine, Christmas, Greek myth, Bible, "man" in your name), whose members are curveballs by nature.
+- [ ] **6.9 A game twist for mischief** (needs the user's pick; UI or engine work, so its own session). Ideas:
+  - **Mystery round:** about one round in five shows no clue ("Mystery round: no clue this time"), picked from word + round so both phones agree. You work from the partner's card and your questions alone. A small change in game.js (and the deck code).
+  - **One lie each:** once per game, each player may answer one question with a lie, and must own up when the round ends. A rule in "How it works" plus an "I used my lie" tap; dealing doesn't change.
+  - **Question count:** a tap counter for the questions you ask and a "got it in N" result per round, lower is better, like golf. A competitive edge, and the ratings could record it.
+  - **Two clues, one true:** the card shows two clues and only one is true for both of you, so you also have to work out which. The hardest to get right: the false clue must be plainly false for both characters, and the deck only records who *is* in a category, not who isn't.
+
 ---
 
 ## Open questions (for the user)
@@ -309,6 +346,7 @@ Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** First playtest of v2.0 (4 rounds): "way better than before, more diversity", but some rounds were "a little obvious" and lacked "mischief or trickiness". The cause: the too-easy characters are famous *for* the clue. New **Phase 6, Trickier rounds**, goes ahead of Phase 4: CLUE_GUIDE §9 (headliners, fair, curveballs), 6.1 fixes the four rated clues and retires monkeys or apes, and 6.2–6.8 walk the rest of the deck. A game twist (6.9) waits for the user to pick one.
 - **2026-12-18:** The user OK'd putting 3.5 and 3.6 live and asked for a release: `main` is tagged **v2.0** (deck HTJX). Phase 4 waits until the user picks it up again.
 - **2026-12-18:** The user OK'd merging 3.4 into `main` (deck QXLD, checked live) and asked for 3.5 and 3.6. Phase 3 is finished on `engine-v2`.
 - **2026-12-18:** The user asked to **remove Star Trek**: Data (robots) and Spock (aliens, pointy ears) are out, and Star Trek is under "Not known" in SOURCES. Then they OK'd merging `engine-v2` (3.1–3.3, 5.1, 5.2) into `main`.
