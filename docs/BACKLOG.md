@@ -109,7 +109,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 - [x] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
   - *Done 2026-12-18:* the Reveal step now says the clue is "true for both characters (like 'Both of you are giants.')", and a new step says the two characters always come from different movies, shows or games, so players don't waste questions on the partner's franchise. Checked in headless Edge: the text renders and there are no errors.
 
-**Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.6b no repeats → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
+**Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.6b no repeats → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4a → 2.4b. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
 
 - [x] **2.6 In-game feedback** (the user's top request). After each round, both phones can rate it in one or two taps, so every playtest tells us which clues and characters work.
   - On the reveal screen, under the character, add a small "Rate this round" strip to use once the round is over:
@@ -170,7 +170,13 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Real animals never meet a cartoon of the same animal: there's no real hedgehog next to Sonic, no real penguin next to Mumble and Skipper, no real starfish next to Patrick. "Change color" went to the bank for the same reason (too many chameleons).
   - Pictures: 420/420 after fixing 5 titles. Andy Dufresne and the Elephant Man use their film's poster.
   - Scoreboard: 65 categories (18 generic = 28%), 420 characters (118 in 2+ = 28%), 2,478 pairs, 65/65 clues ≤ 8 words, 48 legacy groups left. Deck code **XQP7**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
+- [x] **2.4a** Audit Argentina and weird internet combos (2.4 was split like 2.1: 48 groups is two batches).
+  - *Done 2026-12-18:* all 20 groups have a row in [AUDIT.md](AUDIT.md). 8 new categories: Argentine, play the piano, host a TV show, pop stars, rappers, blue, mythical creatures, from Christmas stories. The Among Us crewmate joins video games.
+  - Argentine names are added sparingly, as the user asked: one "Argentine" category, plus two or three Argentines inside broader categories next to international names (Charly and Fito next to Beethoven; Susana and Mirtha next to Krusty and Kermit; Duki next to Eminem).
+  - People from the same scene share a world so they never pair: Messi and Maradona, Susana and Mirtha, Lali and Tini, Duki and Trueno, Cerati and Charly. Seeing one would point straight at the other.
+  - Pictures: 464/464 after fixing 1 title. Caesar Flickerman uses a photo of Stanley Tucci, who plays him.
+  - Scoreboard: 73 categories (19 generic = 26%), 464 characters (132 in 2+ = 28%), 2,740 pairs, 73/73 clues ≤ 8 words, 28 legacy groups left. Deck code **FRNS**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
+- [ ] **2.4b** Audit the rest: new batch, Bob's Burgers, more from the film list, more shows and worlds (28 groups).
 
 ## Phase 3: Category expansion (the main content engine)
 

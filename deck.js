@@ -19,69 +19,7 @@ const GROUPS = [
 
 
 
-  // ---- ARGENTINA ----
-  {clue:"Both of your characters have a name that alone can make an entire stadium erupt.", pairs:[
-    ["Lionel Messi","Diego Maradona"], ["Ángel Di María","Gabriel Batistuta"]
-  ]},
-  {clue:"Both of your characters have lyrics that get quoted by people who don't even know who wrote them.", pairs:[
-    ["Gustavo Cerati","Charly García"], ["Fito Páez","Andrés Calamaro"]
-  ]},
-  {clue:"Both of your characters have a face you've definitely seen in half the movies your parents own.", pairs:[
-    ["Ricardo Darín","Guillermo Francella"], ["Diego Peretti","Leonardo Sbaraglia"]
-  ]},
-  {clue:"Both of your characters have been on Argentine television longer than some marriages last.", pairs:[
-    ["Susana Giménez","Mirtha Legrand"], ["Jorge Rial","Andy Kusnetzoff"]
-  ]},
-  {clue:"Both of your characters went from a niche teen fanbase to genuinely mainstream pop stardom.", pairs:[
-    ["Lali Espósito","Tini Stoessel"], ["Emilia Mernes","María Becerra"]
-  ]},
-  {clue:"Both of your characters have a track that's definitely played at a party you've been to.", pairs:[
-    ["Duki","Bizarrap"], ["Trueno","Nicki Nicole"]
-  ]},
-  {clue:"Both of your characters made being over-the-top on Argentine TV basically their whole career.", pairs:[
-    ["Marcelo Tinelli","Ricardo Fort"], ["Moria Casán","Jorge Rial"]
-  ]},
 
-  // ---- WEIRD INTERNET COMBOS ----
-  {clue:"Both of your characters are blue from head to toe, no exceptions.", pairs:[
-    ["Cookie Monster","Ice King"], ["A Smurf","Sulley"]
-  ]},
-  {clue:"Both of your characters are people you've probably seen on TV before you could even read.", pairs:[
-    ["Peppa Pig","Count von Count"], ["Bluey Heeler","Elmo"]
-  ]},
-  {clue:"Both of your characters have ended up as playable skins in the same battle royale game.", pairs:[
-    ["Edward Scissorhands","Paul Atreides"], ["John Wick","Naruto"]
-  ]},
-  {clue:"Both of your characters were built to scare you, but the internet decided they were funny.", pairs:[
-    ["The Babadook","Slenderman"], ["Freddy Fazbear","Momo"]
-  ]},
-  {clue:"Both of your characters are hidden somewhere, and finding them is basically the entire point of the game.", pairs:[
-    ["Waldo","Carmen Sandiego"], ["The Loch Ness Monster","Bigfoot"]
-  ]},
-  {clue:"Both of your characters have a cheerful face that some people find deeply unsettling.", pairs:[
-    ["Pennywise","Ronald McDonald"], ["Barney the Dinosaur","The Teletubbies' Sun Baby"]
-  ]},
-  {clue:"Both of your characters treat deduction as basically their superpower, no cape required for one of them.", pairs:[
-    ["Batman","Sherlock Holmes"], ["Inspector Gadget","Scooby-Doo"]
-  ]},
-  {clue:"Both of your characters break the rules of their own reality just to make a joke.", pairs:[
-    ["Deadpool","The Mask"], ["Bugs Bunny","The Genie"]
-  ]},
-  {clue:"Both of your characters have a holiday that practically exists because of who they are.", pairs:[
-    ["Jack Skellington","The Grinch"], ["Santa Claus","Cupid"]
-  ]},
-  {clue:"Both of your characters are part machine, part something that used to be human, or still is.", pairs:[
-    ["The Terminator","RoboCop"], ["Darth Vader","Cyborg"]
-  ]},
-  {clue:"Both of your characters are an innocent-looking toy that you really shouldn't trust.", pairs:[
-    ["Chucky","Annabelle"], ["M3GAN","Slappy the Dummy"]
-  ]},
-  {clue:"Both of your characters have a smile that's the unsettling part.", pairs:[
-    ["The Cheshire Cat","The Joker"], ["The Mask","The Joker"]
-  ]},
-  {clue:"Both of your characters have never had anyone actually see what's underneath.", pairs:[
-    ["Among Us Crewmate","Shy Guy"], ["Michael Myers","V (V for Vendetta)"]
-  ]},
 
   // ---- NEW BATCH ----
   {clue:"Both of your characters are perfectly round.", pairs:[
@@ -477,7 +415,7 @@ const CHARACTERS = {
   "Anubis":         { from: "Egyptian mythology" },
   "God":            { from: "Evan Almighty", wiki: "Evan Almighty" },
   "Moses":          { from: "the Bible" },
-  "Michael Jackson": { from: "pop music" },
+  "Michael Jackson": { from: "pop music", u: false },
   "Wally":          { from: "Where's Wally?", wiki: "Where's Wally?" },
   "Charlie Brown":  { from: "Peanuts" },
   "Jack Skellington": { from: "The Nightmare Before Christmas", wiki: "The Nightmare Before Christmas" },
@@ -624,7 +562,7 @@ const CHARACTERS = {
   "Christopher Columbus": { from: "history" },
   "Elvis Presley":  { from: "rock and roll" },
   "Jimi Hendrix":   { from: "rock music" },
-  "Gustavo Cerati": { from: "Soda Stereo" },
+  "Gustavo Cerati": { from: "Soda Stereo", u: "rock nacional" },
   "Usain Bolt":     { from: "athletics" },
   "Cheetah":        { from: "the animal kingdom", u: false },
 
@@ -673,6 +611,52 @@ const CHARACTERS = {
   "Teddy Roosevelt": { from: "Night at the Museum", wiki: "Night at the Museum" },
   "Alan Parrish":   { from: "Jumanji", wiki: "Jumanji" },
   "Fender":         { from: "Robots", wiki: "Robots (2005 film)" },
+
+  // ---- Added in Phase 2.4a (Argentina, weird internet combos) ----
+  "Lionel Messi":   { from: "football", u: "Argentine football" },
+  "Diego Maradona": { from: "football", u: "Argentine football" },
+  "Charly García":  { from: "rock nacional" },
+  "Fito Páez":      { from: "rock nacional" },
+  "Ricardo Darín":  { from: "Argentine cinema" },
+  "Guillermo Francella": { from: "Argentine cinema" },
+  "Susana Giménez": { from: "Argentine TV" },
+  "Mirtha Legrand": { from: "Argentine TV" },
+  "Marcelo Tinelli": { from: "Argentine TV" },
+  "Lali":           { from: "Argentine pop", wiki: "Lali Espósito" },
+  "Tini":           { from: "Argentine pop", wiki: "Tini (singer)" },
+  "Duki":           { from: "Argentine trap", wiki: "Duki (rapper)" },
+  "Trueno":         { from: "Argentine trap", wiki: "Trueno (rapper)" },
+  "Nicki Nicole":   { from: "Argentine trap" },
+  "Mafalda":        { from: "the Mafalda comics" },
+  "Pope Francis":   { from: "the Vatican" },
+  "Evita":          { from: "Argentine history", wiki: "Eva Perón" },
+  "Schroeder":      { from: "Peanuts", wiki: "Schroeder (Peanuts)" },
+  "Sebastian Wilder": { from: "La La Land", wiki: "La La Land" },
+  "Joe Gardner":    { from: "Soul", wiki: "Soul (2020 film)" },
+  "Ludwig van Beethoven": { from: "classical music", u: false },
+  "Mozart":         { from: "classical music", u: false, wiki: "Wolfgang Amadeus Mozart" },
+  "Krusty the Clown": { from: "The Simpsons" },
+  "Caesar Flickerman": { from: "The Hunger Games", wiki: "Stanley Tucci" },
+  "Taylor Swift":   { from: "pop music", u: false },
+  "Lady Gaga":      { from: "pop music", u: false },
+  "Robbie Williams": { from: "Better Man" },
+  "Rumi":           { from: "KPop Demon Hunters", wiki: "KPop Demon Hunters" },
+  "Eminem":         { from: "hip hop", u: false },
+  "Snoop Dogg":     { from: "hip hop", u: false },
+  "Residente":      { from: "Calle 13" },
+  "Alexander Hamilton": { from: "Hamilton", wiki: "Hamilton (musical)" },
+  "Papa Smurf":     { from: "The Smurfs" },
+  "Sadness":        { from: "Inside Out", wiki: "Inside Out" },
+  "Loch Ness Monster": { from: "Scottish legends" },
+  "Bigfoot":        { from: "American legends" },
+  "El Lobizón":     { from: "Argentine folklore", wiki: "Luison" },
+  "Medusa":         { from: "Greek mythology" },
+  "Minotaur":       { from: "Greek mythology" },
+  "Santa Claus":    { from: "Christmas" },
+  "Rudolph":        { from: "Rudolph the Red-Nosed Reindeer", wiki: "Rudolph the Red-Nosed Reindeer" },
+  "Kevin McCallister": { from: "Home Alone", wiki: "Home Alone" },
+  "The Nutcracker": { from: "The Nutcracker" },
+  "Among Us Crewmate": { from: "Among Us", wiki: "Among Us" },
 
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
@@ -765,7 +749,7 @@ const CATEGORIES = [
   { id: "video-games", kind: "specific", clue: "Both of you are from video games.",
     members: ["Mario", "Princess Peach", "Kirby", "Link", "Sonic", "Pac-Man", "Crash Bandicoot", "Spyro",
               "Lara Croft", "Cuphead", "Jinx", "Wreck-It Ralph", "Master Chief",
-              "Ellie", "Kratos", "Alan Wake", "Jesse Faden", "GLaDOS"] },
+              "Ellie", "Kratos", "Alan Wake", "Jesse Faden", "GLaDOS", "Among Us Crewmate"] },
   // Phase 2.1b: rewritten or merged from legacy groups 21-40 (see docs/AUDIT.md).
   { id: "gods", kind: "specific", clue: "Both of you are gods.",
     members: ["Zeus", "Poseidon", "Hades", "Thor", "Loki", "Khonshu", "Anubis", "Kratos", "God"] },
@@ -871,6 +855,28 @@ const CATEGORIES = [
     members: ["Jack Sparrow", "Willy Wonka", "Edward Scissorhands", "Sweeney Todd", "Victor Van Dort", "Rango"] },
   { id: "played-by-williams", kind: "specific", clue: "Both of you were played by Robin Williams.",
     members: ["The Genie", "Mrs. Doubtfire", "John Keating", "Teddy Roosevelt", "Alan Parrish", "Fender"] },
+  // Phase 2.4a: rewritten or merged from the Argentina and weird internet groups (see docs/AUDIT.md).
+  { id: "argentine", kind: "specific", clue: "Both of you are Argentine.",
+    members: ["Lionel Messi", "Diego Maradona", "Gustavo Cerati", "Charly García", "Ricardo Darín", "Guillermo Francella",
+              "Susana Giménez", "Mirtha Legrand", "Lali", "Duki", "Mafalda", "Pope Francis", "Evita"] },
+  { id: "play-piano", kind: "specific", clue: "Both of you play the piano.",
+    members: ["Charly García", "Fito Páez", "Schroeder", "Sebastian Wilder", "Joe Gardner", "Ludwig van Beethoven",
+              "Mozart"] },
+  { id: "tv-hosts", kind: "specific", clue: "Both of you host a TV show.",
+    members: ["Susana Giménez", "Mirtha Legrand", "Marcelo Tinelli", "Krusty the Clown", "Kermit the Frog", "Bob Ross",
+              "Caesar Flickerman"] },
+  { id: "pop-stars", kind: "specific", clue: "Both of you are pop stars.",
+    members: ["Lali", "Tini", "Michael Jackson", "Taylor Swift", "Lady Gaga", "Robbie Williams", "Rumi"] },
+  { id: "rappers", kind: "specific", clue: "Both of you are rappers.",
+    members: ["Duki", "Trueno", "Nicki Nicole", "Eminem", "Snoop Dogg", "Residente", "Alexander Hamilton"] },
+  { id: "blue", kind: "generic", clue: "Both of you are blue.",
+    members: ["Papa Smurf", "Sulley", "Stitch", "The Genie", "Megamind", "B.O.B.", "Gumball", "Sadness", "Bluey",
+              "Dory", "Sonic"] },
+  { id: "mythical-creatures", kind: "specific", clue: "Both of you are mythical creatures.",
+    members: ["Loch Ness Monster", "Bigfoot", "El Lobizón", "Pegasus", "Medusa", "Minotaur", "The Kraken"] },
+  { id: "christmas", kind: "specific", clue: "Both of you are from Christmas stories.",
+    members: ["Santa Claus", "The Grinch", "Jack Skellington", "Rudolph", "Ebenezer Scrooge", "Kevin McCallister",
+              "The Nutcracker"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
