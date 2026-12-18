@@ -157,7 +157,13 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - Room for the iPhone notch, `theme-color`, a favicon (`favicon.svg`) and a home-screen icon (`apple-touch-icon.png`).
     - Tests: the new headless Edge check passes 12/12 (fold, animation, uncropped photo, a portrait photo fitting the card, no failed requests), the feedback test passes 18/18, and the browser and Node still deal the same 42/42 rounds. The deck code is unchanged (AVFB), because only the UI changed.
   - *Live 2026-12-18* with the user's OK: `main` fast-forwarded to abe6700. Checked on the real site: the new look, deck code AVFB, a picture loads, and no failed requests (the favicon 404 is gone).
-- [ ] **2.2** Audit sitcoms, video games, movies.
+- [x] **2.2** Audit sitcoms, video games, movies.
+  - *Done 2026-12-18:* all 26 groups have a row in [AUDIT.md](AUDIT.md). 13 new categories, each one a plain fact: dads, moms, wear a mask, can fly, grumpy, really fast, the chosen one, rescue a princess, explorers, can turn invisible, survive the apocalypse, work in a restaurant, play the guitar. Hermione joins magic, Chewbacca never talks, Reed Richards is a scientist.
+  - Video-game picks stay with what the players know (the SOURCES list plus the games the user added). Aloy, Samus, Geralt, Solid Snake, Nathan Drake, Ezio, Agent 47, Arthur Morgan, Max Payne and the rest are out; the best-known ones are under Open questions. Furiosa, Deadpool and Truman wait for later.
+  - Six of the new categories are generic, so generic clues go from 21% to 27% (target ~33%).
+  - Pictures: 376/376 after fixing 14 titles. Molly Weasley, Phil and Gloria use photos of the actors who play them; Randall, Frodo, Indiana Jones and Ghostface use their film's poster.
+  - Scoreboard: 55 categories (15 generic = 27%), 376 characters (98 in 2+ = 26%), 2,220 pairs, 55/55 clues ≤ 8 words, 75 legacy groups left. Deck code **E6GH**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
+  - Not live yet: these categories reach the phones when the user OKs the next merge to `main`.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
 
@@ -200,10 +206,13 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Open questions (for the user)
 
-*None open.* Add "does the player know X?" doubts here as they come up.
+Add "does the player know X?" doubts here as they come up.
+
+- **Video games (from 2.2):** do you know any of these? Yoshi (Mario) · Nathan Drake (Uncharted) · Geralt (The Witcher) · Solid Snake (Metal Gear) · Ezio (Assassin's Creed) · Agent 47 (Hitman) · Arthur Morgan (Red Dead Redemption 2) · Samus Aran (Metroid). Each one you know can go back in (eat a lot, explorers, wear a mask...).
 
 ## Decision log
 
+- **2026-12-18:** 2.2: video-game characters outside SOURCES (the user's list plus the six games they added) are left out rather than guessed; the famous ones are under Open questions. The players' sitcoms (Friends, The Big Bang Theory, Modern Family) now feed literal categories like moms, dads and work in a restaurant.
 - **2026-12-18:** Look: direction A, **always dark**, whole uncropped photos, and the **"game show" palette (charcoal, cream, red)**. The user dislikes busy palettes ("too many colours"), so new UI keeps to those three plus black outlines.
 - **2026-12-18:** The user answered:
   - **Go live:** yes, merge `engine-v2` into `main` (2.7).

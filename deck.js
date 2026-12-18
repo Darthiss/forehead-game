@@ -12,89 +12,8 @@
 // A pair is a [nameA, nameB] tuple.
 const GROUPS = [
 
-  // ---- SITCOMS ----
-  {clue:"Both of your characters will correct you, whether you asked or not.", pairs:[
-    ["Ross Geller","Sheldon Cooper"], ["Hermione Granger","Data"]
-  ]},
-  {clue:"Both of your characters have a confidence with women that the results never really support.", pairs:[
-    ["Joey Tribbiani","Howard Wolowitz"], ["Barney Stinson","Michael Scott"]
-  ]},
-  {clue:"Both of your characters would have their whole week ruined by one messy drawer.", pairs:[
-    ["Monica Geller","Amy Farrah Fowler"], ["Mary Poppins","Cinderella"]
-  ]},
-  {clue:"Both of your characters have a joke ready right when the moment gets too real.", pairs:[
-    ["Chandler Bing","Leonard Hofstadter"], ["Dr. House","Deadpool"]
-  ]},
-  {clue:"Both of your characters walked into their friend group as a stranger and never really left.", pairs:[
-    ["Rachel Green","Penny"], ["Mia Thermopolis","Robin Scherbatsky"]
-  ]},
-  {clue:"Both of your characters can say something a little unhinged and somehow still have everyone love them.", pairs:[
-    ["Phoebe Buffay","Raj Koothrappali"], ["Luna Lovegood","Michael Scott"]
-  ]},
 
-  // ---- VIDEO GAMES ----
-  {clue:"Both of your characters consider surviving the night to be basically the whole job description.", pairs:[
-    ["Joel Miller","Alan Wake"], ["Rick Grimes","Frank West"]
-  ]},
-  {clue:"Both of your characters are tougher than everyone around them gives them credit for.", pairs:[
-    ["Ellie Williams","Lara Croft"], ["Aloy","Samus Aran"]
-  ]},
-  {clue:"Both of your characters are on their way to rescue a princess. Again.", pairs:[
-    ["Link","Mario"], ["Prince of Persia","Simon Belmont"]
-  ]},
-  {clue:"Both of your characters narrate the worst night of their life in their own voice.", pairs:[
-    ["Alan Wake","Max Payne"], ["Booker DeWitt","Arthur Morgan"]
-  ]},
-  {clue:"Both of your characters have never really had their actual face seen by anyone.", pairs:[
-    ["Master Chief","Solid Snake"], ["Doom Guy","Samus Aran"]
-  ]},
-  {clue:"Both of your characters will make anything that fits in their mouth basically disappear.", pairs:[
-    ["Kirby","Pac-Man"], ["Yoshi","Homer Simpson"]
-  ]},
-  {clue:"Both of your characters have running fast as basically their entire personality.", pairs:[
-    ["Crash Bandicoot","Sonic the Hedgehog"], ["Rayman","Spyro the Dragon"]
-  ]},
-  {clue:"Both of your characters tend to leave ancient ruins falling apart behind them.", pairs:[
-    ["Nathan Drake","Lara Croft"], ["Indiana Jones","Carmen Sandiego"]
-  ]},
-  {clue:"Both of your characters have a voice alone that could probably win a fight.", pairs:[
-    ["Geralt of Rivia","Master Chief"], ["Kratos","Solid Snake"]
-  ]},
-  {clue:"Both of your characters could be in the room and you'd never even know it.", pairs:[
-    ["Sam Fisher","Solid Snake"], ["Ezio Auditore","Agent 47"]
-  ]},
 
-  // ---- MOVIES ----
-  {clue:"Both of your characters are the smartest person in the room, and they know it.", pairs:[
-    ["Iron Man","Doc Brown"], ["Sherlock Holmes","Reed Richards"]
-  ]},
-  {clue:"Both of your characters end up with their own kid on the opposing side.", pairs:[
-    ["Thanos","Darth Vader"], ["Cronus","Zeus"]
-  ]},
-  {clue:"Both of your characters communicate in three words or fewer, tops.", pairs:[
-    ["Groot","Grogu"], ["Chewbacca","BB-8"]
-  ]},
-  {clue:"Both of your characters are an unlikely hero guided by a mentor nobody saw coming.", pairs:[
-    ["Po","Luke Skywalker"], ["Neo","Rey"]
-  ]},
-  {clue:"Both of your characters are grumpy villains whose plans get ruined by falling for a kid.", pairs:[
-    ["Gru","The Grinch"], ["Megamind","Ebenezer Scrooge"]
-  ]},
-  {clue:"Both of your characters never asked to lead a rebellion and ended up doing it anyway.", pairs:[
-    ["Rey","Katniss Everdeen"], ["Furiosa","Princess Leia"]
-  ]},
-  {clue:"Both of your characters were told their whole reality was basically a lie.", pairs:[
-    ["Neo","Luke Skywalker"], ["Truman Burbank","Alice"]
-  ]},
-  {clue:"Both of your characters have more heart than half the humans in their own movie.", pairs:[
-    ["WALL-E","E.T."], ["The Iron Giant","Baymax"]
-  ]},
-  {clue:"Both of your characters have a suit that does most of the flying, and most of the ego too.", pairs:[
-    ["Buzz Lightyear","Iron Man"], ["Baymax","Iron Man"]
-  ]},
-  {clue:"Both of your characters manage to save the world and still make it home in time for dinner.", pairs:[
-    ["Elastigirl","Wonder Woman"], ["Sue Storm","Wonder Woman"]
-  ]},
 
   // ---- MASCOTS ----
   {clue:"Both of your characters have one job: convincing kids that breakfast should taste like dessert.", pairs:[
@@ -726,6 +645,74 @@ const CHARACTERS = {
   "Rocky":          { from: "Project Hail Mary", wiki: "Project Hail Mary (film)" },
   "Ryland Grace":   { from: "Project Hail Mary", wiki: "Project Hail Mary (film)" },
 
+  // ---- Added in Phase 2.2 (sitcoms, video games, movies) ----
+  "Hermione Granger": { from: "Harry Potter", u: "Wizarding World" },
+  "Molly Weasley":  { from: "Harry Potter", u: "Wizarding World", wiki: "Julie Walters" },
+  "Chewbacca":      { from: "Star Wars" },
+  "Kylo Ren":       { from: "Star Wars" },
+  "Reed Richards":  { from: "Fantastic Four", u: "Marvel", wiki: "Mister Fantastic" },
+  "Sue Storm":      { from: "Fantastic Four", u: "Marvel", wiki: "Invisible Woman" },
+  "Spider-Man":     { from: "Spider-Man", u: "Marvel" },
+  "Daredevil":      { from: "Daredevil", u: "Marvel", wiki: "Daredevil (Marvel Comics character)" },
+  "Bane":           { from: "The Dark Knight Rises", u: "DC", wiki: "Bane (DC Comics)" },
+  "Rachel Green":   { from: "Friends" },
+  "Monica Geller":  { from: "Friends" },
+  "Phoebe Buffay":  { from: "Friends" },
+  "Penny":          { from: "The Big Bang Theory", wiki: "Penny (The Big Bang Theory)" },
+  "Phil Dunphy":    { from: "Modern Family", wiki: "Ty Burrell" },
+  "Gloria Pritchett": { from: "Modern Family", wiki: "Sofía Vergara" },
+  "Marge Simpson":  { from: "The Simpsons", wiki: "Simpson family" },
+  "Bob Belcher":    { from: "Bob's Burgers" },
+  "Linda Belcher":  { from: "Bob's Burgers", wiki: "List of Bob's Burgers characters" },
+  "Bandit":         { from: "Bluey", wiki: "Bluey (TV series)" },
+  "Mr. Krabs":      { from: "SpongeBob SquarePants" },
+  "Joyce Byers":    { from: "Stranger Things" },
+  "Cersei Lannister": { from: "Game of Thrones" },
+  "Rick Grimes":    { from: "The Walking Dead" },
+  "Joel":           { from: "The Last of Us", wiki: "Joel (The Last of Us)" },
+  "Marlin":         { from: "Finding Nemo", wiki: "Finding Nemo" },
+  "Mufasa":         { from: "The Lion King" },
+  "King Triton":    { from: "The Little Mermaid", wiki: "List of The Little Mermaid characters" },
+  "Elastigirl":     { from: "The Incredibles" },
+  "Violet Parr":    { from: "The Incredibles" },
+  "Dash":           { from: "The Incredibles", wiki: "The Incredibles" },
+  "Randall":        { from: "Monsters, Inc.", wiki: "Monsters, Inc." },
+  "Carl Fredricksen": { from: "Up" },
+  "Russell":        { from: "Up", wiki: "Up (2009 film)" },
+  "Charles Muntz":  { from: "Up", wiki: "Up (2009 film)" },
+  "Anger":          { from: "Inside Out", wiki: "Inside Out" },
+  "Lightning McQueen": { from: "Cars" },
+  "Miguel":         { from: "Coco", wiki: "Coco (2017 film)" },
+  "Queen Elinor":   { from: "Brave", wiki: "Brave (2012 film)" },
+  "Mrs. Potts":     { from: "Beauty and the Beast", wiki: "Beauty and the Beast (1991 film)" },
+  "Grumpy":         { from: "Snow White and the Seven Dwarfs", wiki: "Seven Dwarfs" },
+  "Dumbo":          { from: "Dumbo" },
+  "Mary Poppins":   { from: "Mary Poppins", wiki: "Mary Poppins (film)" },
+  "Tinker Bell":    { from: "Peter Pan" },
+  "Donald Duck":    { from: "Disney cartoons" },
+  "Moana":          { from: "Moana", wiki: "Moana (character)" },
+  "Milo Thatch":    { from: "Atlantis: The Lost Empire", wiki: "Atlantis: The Lost Empire" },
+  "Morticia Addams": { from: "The Addams Family" },
+  "Sarah Connor":   { from: "The Terminator", wiki: "Sarah Connor (Terminator)" },
+  "Ghostface":      { from: "Scream", wiki: "Scream (1996 film)" },
+  "The Phantom":    { from: "The Phantom of the Opera", wiki: "Erik (The Phantom of the Opera)" },
+  "Neo":            { from: "The Matrix", wiki: "Neo (The Matrix)" },
+  "Paul Atreides":  { from: "Dune" },
+  "Frodo":          { from: "The Lord of the Rings", wiki: "The Lord of the Rings: The Fellowship of the Ring" },
+  "Indiana Jones":  { from: "Raiders of the Lost Ark", wiki: "Raiders of the Lost Ark" },
+  "Marty McFly":    { from: "Back to the Future" },
+  "Forrest Gump":   { from: "Forrest Gump" },
+  "Dora":           { from: "Dora the Explorer", wiki: "Dora the Explorer" },
+  "Road Runner":    { from: "Looney Tunes", wiki: "Wile E. Coyote and the Road Runner" },
+  "Pegasus":        { from: "Greek mythology" },
+  "Noah":           { from: "the Bible" },
+  "Christopher Columbus": { from: "history" },
+  "Elvis Presley":  { from: "rock and roll" },
+  "Jimi Hendrix":   { from: "rock music" },
+  "Gustavo Cerati": { from: "Soda Stereo" },
+  "Usain Bolt":     { from: "athletics" },
+  "Cheetah":        { from: "the animal kingdom", u: false },
+
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
@@ -767,7 +754,7 @@ const CATEGORIES = [
   { id: "magic", kind: "specific", clue: "Both of you can do magic.",
     members: ["Harry Potter", "Gandalf", "Doctor Strange", "Merlin", "Wanda Maximoff", "Winifred Sanderson",
               "Howl", "Ursula", "Maleficent", "Elsa", "John Constantine", "The Genie", "The Fairy Godmother",
-              "The Blue Fairy"] },
+              "The Blue Fairy", "Hermione Granger"] },
   { id: "live-underwater", kind: "specific", clue: "Both of you live underwater.",
     members: ["Ariel", "Flounder", "Sebastian", "Nemo", "Dory", "SpongeBob SquarePants", "Patrick Star",
               "Squidward Tentacles", "Aquaman", "Ponyo", "Luca", "Oscar"] },
@@ -813,7 +800,7 @@ const CATEGORIES = [
     members: ["WALL-E", "BB-8", "R2-D2", "Baymax", "Roz", "The Iron Giant", "The Terminator",
               "Rodney Copperbottom", "Data", "Ultron", "Robot", "GLaDOS"] },
   { id: "never-talk", kind: "generic", clue: "Both of you never talk.",
-    members: ["Totoro", "Toothless", "Maximus", "Pascal", "Gromit", "The Cat", "Dog", "Grogu", "Hedwig", "Chell", "Link"] },
+    members: ["Totoro", "Toothless", "Maximus", "Pascal", "Gromit", "The Cat", "Dog", "Grogu", "Hedwig", "Chell", "Link", "Chewbacca"] },
   { id: "video-games", kind: "specific", clue: "Both of you are from video games.",
     members: ["Mario", "Princess Peach", "Kirby", "Link", "Sonic", "Pac-Man", "Crash Bandicoot", "Spyro",
               "Lara Croft", "Cuphead", "Jinx", "Wreck-It Ralph", "Master Chief",
@@ -854,13 +841,49 @@ const CATEGORIES = [
   { id: "scientists", kind: "specific", clue: "Both of you are scientists.",
     members: ["Dexter", "Jimmy Neutron", "Doofenshmirtz", "Rick Sanchez", "Doc Brown", "Flint Lockwood",
               "Sheldon Cooper", "Ross Geller", "Oppenheimer", "Ryland Grace", "Hiro Hamada",
-              "Victor Frankenstein"] },
+              "Victor Frankenstein", "Reed Richards"] },
   { id: "babies", kind: "specific", clue: "Both of you are babies.",
     members: ["Tommy Pickles", "Stewie Griffin", "Maggie Simpson", "Jack-Jack", "The Boss Baby", "Grogu",
               "Boo", "Baby Herman"] },
   { id: "bald", kind: "generic", clue: "Both of you are bald.",
     members: ["Aang", "Professor X", "Voldemort", "Gru", "Megamind", "Kratos", "Thanos", "Dr. Evil",
               "Lex Luthor", "The Ancient One", "Mr. Potato Head"] },
+  // Phase 2.2: rewritten or merged from the sitcom, video game and movie groups (see docs/AUDIT.md).
+  { id: "dads", kind: "generic", clue: "Both of you are dads.",
+    members: ["Homer Simpson", "Darth Vader", "Marlin", "Mufasa", "Mr. Incredible", "Joel", "Kratos", "Gru",
+              "Bob Belcher", "Zeus", "King Triton", "Bandit", "Phil Dunphy"] },
+  { id: "moms", kind: "generic", clue: "Both of you are moms.",
+    members: ["Elastigirl", "Marge Simpson", "Molly Weasley", "Linda Belcher", "Morticia Addams", "Sarah Connor",
+              "Joyce Byers", "Cersei Lannister", "Gloria Pritchett", "Mrs. Potts", "Queen Elinor"] },
+  { id: "wear-mask", kind: "generic", clue: "Both of you wear a mask.",
+    members: ["Batman", "Bane", "Spider-Man", "Daredevil", "Darth Vader", "Kylo Ren", "Ghostface", "The Phantom",
+              "Mr. Incredible"] },
+  { id: "fly", kind: "generic", clue: "Both of you can fly.",
+    members: ["Superman", "Iron Man", "Peter Pan", "Dumbo", "Toothless", "Mary Poppins", "Tinker Bell", "Hedwig",
+              "The Iron Giant", "Pegasus", "Baymax", "Aang"] },
+  { id: "grumpy", kind: "generic", clue: "Both of you are grumpy.",
+    members: ["The Grinch", "Ebenezer Scrooge", "Squidward Tentacles", "Grumpy", "Carl Fredricksen", "Dr. House",
+              "Shrek", "Donald Duck", "Anger"] },
+  { id: "really-fast", kind: "generic", clue: "Both of you are really fast.",
+    members: ["Sonic", "Lightning McQueen", "Road Runner", "Speedy Gonzales", "Dash", "Usain Bolt", "Forrest Gump",
+              "Cheetah"] },
+  { id: "chosen-one", kind: "specific", clue: "Both of you are the chosen one.",
+    members: ["Neo", "Harry Potter", "Po", "Aang", "Moana", "Emmet", "Paul Atreides"] },
+  { id: "rescue-princess", kind: "specific", clue: "Both of you rescue a princess.",
+    members: ["Mario", "Link", "Shrek", "The Dread Pirate Roberts", "Luke Skywalker", "Aladdin", "Wreck-It Ralph"] },
+  { id: "explorers", kind: "specific", clue: "Both of you are explorers.",
+    members: ["Lara Croft", "Indiana Jones", "Dora", "Russell", "Charles Muntz", "Milo Thatch", "Christopher Columbus",
+              "Moana"] },
+  { id: "invisible", kind: "specific", clue: "Both of you can turn invisible.",
+    members: ["Sue Storm", "Violet Parr", "Frodo", "Harry Potter", "The Cheshire Cat", "Danny Phantom", "Randall"] },
+  { id: "survive-apocalypse", kind: "specific", clue: "Both of you survive the apocalypse.",
+    members: ["Joel", "Ellie", "Rick Grimes", "WALL-E", "Neo", "Noah"] },
+  { id: "work-in-restaurant", kind: "specific", clue: "Both of you work in a restaurant.",
+    members: ["Rachel Green", "Monica Geller", "Penny", "Tiana", "SpongeBob SquarePants", "Mr. Krabs", "Remy",
+              "Bob Belcher"] },
+  { id: "play-guitar", kind: "specific", clue: "Both of you play the guitar.",
+    members: ["Phoebe Buffay", "Dewey Finn", "Miguel", "Marty McFly", "Elvis Presley", "Gustavo Cerati",
+              "Jimi Hendrix"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
