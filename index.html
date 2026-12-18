@@ -77,6 +77,28 @@
   input[type=text]::placeholder{ color: var(--muted); opacity: 0.7; font-weight: 600; }
   input[type=text]:focus{ outline:none; box-shadow: 4px 4px 0 var(--red); }
 
+  /* Secret word + dice (Backlog 5.2) */
+  .word-row{ display:flex; gap:10px; margin-bottom: 18px; }
+  .word-row input[type=text]{ flex:1; min-width:0; margin-bottom: 0; }
+  .dice-btn{
+    flex: 0 0 auto;
+    width: 56px;
+    padding: 0;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .dice-btn svg{ width: 30px; height: 30px; display:block; }
+  .dice-btn.rolling svg{ animation: roll 0.45s ease-out; }
+  @keyframes roll{ from{ transform: rotate(-270deg) scale(0.6); } to{ transform: none; } }
+  @media (prefers-reduced-motion: reduce){ .dice-btn.rolling svg{ animation: none; } }
+  .word-extra{ display:flex; flex-direction:column; align-items:flex-start; gap: 8px; margin: -8px 0 18px; }
+  .word-hint{ margin: 0; color: var(--cream); font-weight: 700; font-size: 0.8rem; line-height: 1.35; }
+  .word-hint:empty{ display:none; }
+
   .role-row{ display:flex; gap:10px; margin-bottom: 18px; }
   .role-btn{
     flex:1;
@@ -104,7 +126,7 @@
     font-size: 1.2rem;
     cursor:pointer;
   }
-  .cta:active, .chip:active, .small-btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .cta:active, .chip:active, .small-btn:active, .dice-btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
   .deck-code{ margin: 14px 0 0; text-align:center; color: var(--muted); font-weight: 700; font-size: 0.75rem; }
   .deck-code b{ color: var(--cream); font-family: ui-monospace, "SF Mono", "Courier New", monospace; font-size: 0.95rem; letter-spacing: 2px; }
@@ -266,7 +288,16 @@
   <!-- SETUP SCREEN -->
   <div id="setup" class="panel">
     <label for="seed">Secret word</label>
-    <input type="text" id="seed" placeholder="Agree on one together, e.g. banana" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="word-row">
+      <input type="text" id="seed" placeholder="Type one, or roll the dice" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button class="dice-btn" id="diceBtn" onclick="rollWord()" aria-label="Suggest a secret word">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#000" stroke-width="3"/><circle cx="10.5" cy="10.5" r="2.6"/><circle cx="21.5" cy="10.5" r="2.6"/><circle cx="16" cy="16" r="2.6"/><circle cx="10.5" cy="21.5" r="2.6"/><circle cx="21.5" cy="21.5" r="2.6"/></svg>
+      </button>
+    </div>
+    <div class="word-extra hidden" id="wordExtra">
+      <button class="small-btn" id="shareWordBtn" onclick="shareWord()">Send it to your partner</button>
+      <p class="word-hint" id="wordHint"></p>
+    </div>
 
     <label>You are</label>
     <div class="role-row">
@@ -289,7 +320,7 @@
   <details id="setupInstructions" class="panel instructions" open>
     <summary>How it works</summary>
     <ul>
-      <li>Agree on a secret word out loud, then each type it into your own phone.</li>
+      <li>Agree on a secret word, or tap the dice for one. Say it out loud or tap <b>Send it to your partner</b>, so both phones have the same word. Each new word is a new game.</li>
       <li>Pick different roles (one Player 1, one Player 2).</li>
       <li>Check that both phones show the same deck code under the button. If they don't, reload the page on both.</li>
       <li>Tap <b>Start game</b>. You'll see a short clue that's true for both characters (like "Both of you are giants.") plus a character — but it's not yours, it's the one your partner has to guess.</li>
@@ -429,7 +460,7 @@
   }
 
   function startGame(){
-    const w = document.getElementById('seed').value.trim().toLowerCase();
+    const w = normWord(document.getElementById('seed').value);
     if(!w){
       alert("Type the secret word you both agreed on first.");
       return;
@@ -474,6 +505,7 @@
     if(!quiet && navigator.vibrate) navigator.vibrate(25);
     try{ localStorage.setItem(HOWTO_KEY, '1'); }catch(e){}
     saveGame();
+    rememberPlayed(word, round);
 
     fetchCharacterImage(otherCharacter);
   }
@@ -505,12 +537,112 @@
     round = 1;
     imageTicket++; // a picture still loading must not appear later
     document.getElementById('seed').value = ''; // the next game needs a new word
+    updateWordTools();
     document.getElementById('setup').classList.remove('hidden');
     document.getElementById('setupInstructions').classList.remove('hidden');
     document.getElementById('setupInstructions').removeAttribute('open');
     document.getElementById('revealScreen').classList.add('hidden');
     window.scrollTo(0, 0);
     refreshFeedbackRow();
+  }
+
+  // ---- Secret word dice (Backlog 5.2) ----
+  // Math.random only suggests a word. Dealing depends on nothing but the word on
+  // each phone (typed, rolled or from a link), so both phones still match.
+  // The lists leave out words that appear in the deck's clues or names.
+  const WORDS_A = [
+    'purple', 'sleepy', 'fuzzy', 'tiny', 'silly', 'spicy', 'crunchy', 'sneaky', 'shiny', 'bouncy',
+    'lucky', 'fancy', 'salty', 'sticky', 'wobbly', 'cosmic', 'golden', 'rusty', 'dizzy', 'jolly',
+    'noisy', 'quiet', 'sunny', 'stormy', 'windy', 'cozy', 'crispy', 'soggy', 'fluffy', 'chunky',
+    'curly', 'dusty', 'mighty', 'polite', 'proud', 'secret', 'smelly', 'spooky', 'wise', 'zesty',
+    'funky', 'groovy', 'nervous', 'clever', 'cheeky', 'chilly', 'cranky', 'muddy', 'velvet',
+    'orange', 'pink', 'yellow', 'spotted', 'huge', 'loud', 'sweet', 'tidy', 'hairy', 'bumpy',
+    'sparkly', 'squishy', 'gentle', 'sassy', 'sour', 'frosty', 'rainy', 'bubbly', 'giggly', 'tasty',
+    'toasty', 'jumpy'
+  ];
+  const WORDS_B = [
+    'taco', 'pizza', 'mango', 'banana', 'lemon', 'cookie', 'waffle', 'noodle', 'muffin', 'donut',
+    'pretzel', 'nacho', 'burrito', 'tomato', 'coconut', 'cherry', 'popcorn', 'pancake', 'avocado',
+    'broccoli', 'carrot', 'olive', 'melon', 'onion', 'cupcake', 'bagel', 'toast', 'cheese',
+    'butter', 'sock', 'umbrella', 'sofa', 'lamp', 'kettle', 'balloon', 'trumpet', 'drum', 'kazoo',
+    'banjo', 'yoyo', 'kite', 'sandal', 'slipper', 'teapot', 'bucket', 'button', 'pencil', 'crayon',
+    'marble', 'pebble', 'cactus', 'tulip', 'mushroom', 'pumpkin', 'volcano', 'iceberg', 'comet',
+    'dumpling', 'churro', 'alfajor', 'empanada', 'pudding', 'spoon', 'sandwich', 'pepper', 'turnip',
+    'walnut', 'pillow', 'mitten', 'teacup', 'biscuit', 'lollipop', 'radish', 'puddle', 'candle',
+    'ladder'
+  ];
+  const PLAYED_KEY = 'forehead-words-v1'; // words played on this phone: { word: { r: last round, t } }
+  const PLAYED_MAX = 300;
+  let wordNote = '';
+
+  // Lowercase, trimmed, single spaces: "  Purple   Taco " plays the same game as "purple taco".
+  function normWord(s){ return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+  function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
+
+  function loadPlayed(){
+    try{ return JSON.parse(localStorage.getItem(PLAYED_KEY)) || {}; }catch(e){ return {}; }
+  }
+  function rememberPlayed(w, r){
+    const all = loadPlayed();
+    all[w] = { r: Math.max(r, (all[w] && all[w].r) || 0), t: Date.now() };
+    const keys = Object.keys(all);
+    if(keys.length > PLAYED_MAX){
+      keys.sort((a, b) => all[a].t - all[b].t).slice(0, keys.length - PLAYED_MAX).forEach(k => delete all[k]);
+    }
+    try{ localStorage.setItem(PLAYED_KEY, JSON.stringify(all)); }catch(e){}
+  }
+
+  function rollWord(){
+    const seedEl = document.getElementById('seed');
+    const played = loadPlayed();
+    const now = normWord(seedEl.value);
+    let w = '';
+    for(let i = 0; i < 50; i++){
+      w = pick(WORDS_A) + ' ' + pick(WORDS_B);
+      if(w !== now && !played[w]) break;
+    }
+    seedEl.value = w;
+    const dice = document.getElementById('diceBtn');
+    dice.classList.remove('rolling');
+    void dice.offsetWidth;
+    dice.classList.add('rolling');
+    if(navigator.vibrate) navigator.vibrate(15);
+    wordNote = '';
+    updateWordTools();
+  }
+
+  // Show "Send it to your partner" once there's a word, and say so if this phone
+  // has played that word before (it would deal the same rounds again).
+  function updateWordTools(){
+    const w = normWord(document.getElementById('seed').value);
+    document.getElementById('wordExtra').classList.toggle('hidden', !w);
+    const played = w && loadPlayed()[w];
+    const parts = [];
+    if(wordNote) parts.push(wordNote);
+    if(played) parts.push('You\'ve played "' + w + '" before (up to round ' + played.r + '), so it would deal the same rounds. Roll the dice for a new word.');
+    document.getElementById('wordHint').textContent = parts.join(' ');
+  }
+  document.getElementById('seed').addEventListener('input', () => { wordNote = ''; updateWordTools(); });
+
+  function wordLink(w){
+    return location.href.split(/[?#]/)[0] + '?w=' + encodeURIComponent(w).replace(/%20/g, '+');
+  }
+
+  async function shareWord(){
+    const w = normWord(document.getElementById('seed').value);
+    if(!w) return;
+    const text = 'Forehead game. Secret word: ' + w + '\n' + wordLink(w);
+    if(navigator.share){
+      try{ await navigator.share({ text }); return; }
+      catch(e){ if(e && e.name === 'AbortError') return; }
+    }
+    try{
+      await navigator.clipboard.writeText(text);
+      wordNote = 'Copied! Paste it in your chat with your partner.';
+    }catch(e){
+      wordNote = 'Couldn\'t copy. Tell your partner the word: ' + w;
+    }
+    updateWordTools();
   }
 
   // ---- Round feedback (Backlog 2.6) ----
@@ -622,6 +754,21 @@
   }
 
   refreshFeedbackRow();
+
+  // A link from "Send it to your partner" (?w=purple+taco) fills in the word.
+  // A different word from the one of a saved game means a new game.
+  (function wordFromLink(){
+    let w = '';
+    try{ w = normWord(new URLSearchParams(location.search).get('w')); }catch(e){}
+    if(!w || w.length > 60) return;
+    try{ history.replaceState(null, '', location.href.split(/[?#]/)[0]); }catch(e){}
+    let g = null;
+    try{ g = JSON.parse(localStorage.getItem(GAME_KEY)); }catch(e){}
+    if(g && g.word !== w) clearGame();
+    document.getElementById('seed').value = w;
+    wordNote = 'Filled in from your partner\'s link. Pick your role and start.';
+  })();
+  updateWordTools();
 
   // Back into a game that was running when the page reloaded.
   (function resumeGame(){

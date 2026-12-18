@@ -1,10 +1,10 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion**, with the user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) moved ahead of 3.2. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1 (deck **SPLJ**).
+**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1 (deck **SPLJ**), 5.1 and 5.2, waiting for the user's OK to merge.
 
 **Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (38%, target 80%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -237,15 +237,22 @@ The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order 
     - A saved game resumes after a reload for up to 12 hours; an older or broken one is dropped.
     - "How it works" now explains Next round and Exit.
     - A headless Edge check passes 27/27: the round sequence and every deal match `deal()` in Node; reload resumes round 4 with its word, role and rating; Exit's two taps and 3-second reset work; old, broken and invalid saved games are dropped; there are no page errors. Deck code unchanged (**SPLJ**), and the dealing tests still pass.
-- [ ] **5.2 Secret-word dice** (the user's request).
+- [x] **5.2 Secret-word dice** (the user's request).
   - A 🎲 button next to the secret-word field fills in a random word that is easy to say aloud and type on a phone. Two short, plain words (`purple taco`, `brave llama`) from fixed lists of about 60 each give about 3,600 different words. Players can still type their own word or roll again.
   - `Math.random` is fine here. It only picks the word, and both phones then deal from the word they typed, so dealing stays deterministic.
   - Easy to pass to the other phone:
-    - A **Share** button sends "Secret word: purple taco" plus a link to the game with the word filled in (`?w=purple-taco`), using the share sheet (WhatsApp) where there is one and the clipboard otherwise.
+    - A **Share** button sends "Secret word: purple taco" plus a link to the game with the word filled in (`?w=purple+taco`), using the share sheet (WhatsApp) where there is one and the clipboard otherwise.
     - Opening that link fills the secret word on the other phone. Each player still picks their own role.
   - Fresh games: the setup screen remembers the words already played on this phone and says "You've played this word before" next to a reused one, as a hint to roll a new one.
   - Rules: UI only, same as 5.1. The word lists avoid words that could look like clues or characters ("princess", "dragon").
   - *Done when:* in headless Edge, the dice fills the field and gives different words on repeated rolls; a `?w=` link fills it in on a fresh profile; Share produces the right text; the "played before" hint appears only for a used word; and there are no page errors.
+  - *Done 2026-12-18:* a cream dice button (drawn in the three colours, no emoji) sits next to the secret-word field and spins when tapped. It picks from 71 adjectives × 76 nouns (5,396 words such as "dizzy mitten" or "spicy taco"), never the word already in the field, and avoids words played on this phone.
+    - Thirteen first-draft words were dropped because they appear in the deck's clues or names (peach, peanut, rocket, boot, brave, little…).
+    - **Send it to your partner** appears once there's a word. It shares "Forehead game. Secret word: spicy taco" plus a `?w=spicy+taco` link (the share sheet, else the clipboard, else the word to say).
+    - Opening the link fills in the word, says "Filled in from your partner's link", and removes `?w=` from the address. If a saved game has the same word it resumes; a different word drops the old game.
+    - The word is now normalised to lowercase, trimmed, with single spaces, so "  Spicy   Taco " plays the same game as "spicy taco". This only matters for words with double spaces, and only in the page, so the deck code stays **SPLJ**.
+    - Words played on this phone (up to 300) trigger "You've played "…" before (up to round N), so it would deal the same rounds."
+    - A headless Edge check passes 22/22: the dice's word shapes and variety, deals matching `deal()` for rolled, messy and linked words, the played-before warning, all three share paths, the link cases (new word, same word resumes, an overlong `?w=` ignored), the 300-word cap, and no page errors. The 5.1 check still passes 27/27.
 - [x] ~~Don't deal the same character twice in a session~~: moved up to **2.6b** (2026-12-18), after reading 2.1b rounds.
 - [ ] Difficulty toggle: generic / specific / mixed.
 - [ ] "Reveal mine" button after giving up (with a confirm tap).
