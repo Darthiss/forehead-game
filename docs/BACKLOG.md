@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.6. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 4, Coverage pass by source** (Phase 3 finished 2026-12-18). The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Phase 3 is finished; next: Phase 4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through 3.3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **2WGA** (115 categories, 601 characters, 4,754 pairs), merged 2026-12-18 with the user's OK. Checked on the live site: deck code 2WGA, no round stepper, the dice works, a rolled word deals the same as `deal.js`, and the picture loads with no errors.
+**Live on `main`:** everything through 3.4 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **QXLD** (124 categories, 612 characters, 5,131 pairs), merged 2026-12-18 with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). `engine-v2` is ahead with 3.5 and 3.6 (deck **HTJX**), waiting for the user's OK to merge.
 
-**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (59%, target 80%); generic clues are at 30% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in the order above. For content batches, the weakest number is characters in 2+ categories (62%, target 80%); generic clues are at 29% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -23,15 +23,15 @@ The two goals, and the lever for each:
 
 Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was measured from the inline `GROUPS` on 2026-12-18.
 
-| Metric | Baseline | End of Phase 2 | Target |
-|---|---|---|---|
-| Clues of 8 words or fewer | 4 / 141 (3%) | 87 / 87 (100%) | 100% |
-| Median clue length | 14 words | 5 words | ≤ 6 |
-| Clue categories | 141 groups with fixed pairs | 87 categories | 80+ categories |
-| Distinct pairs the game can deal | 285 | 3,081 | 3,000+ |
-| Unique characters | 429 (most appear in a single pair) | 520, 31% in 2+ categories | 400+, ≥ 80% of them in 2+ categories |
-| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0 | 0, enforced by code |
-| Generic clues (`eat a lot`, `four fingers`) | ~0 | 24 / 87 (28%) | about 1/3 |
+| Metric | Baseline | End of Phase 2 | End of Phase 3 | Target |
+|---|---|---|---|---|
+| Clues of 8 words or fewer | 4 / 141 (3%) | 87 / 87 (100%) | 135 / 135 (100%) | 100% |
+| Median clue length | 14 words | 5 words | 5 words | ≤ 6 |
+| Clue categories | 141 groups with fixed pairs | 87 categories | 135 categories | 80+ categories |
+| Distinct pairs the game can deal | 285 | 3,081 | 5,583 | 3,000+ |
+| Unique characters | 429 (most appear in a single pair) | 520, 31% in 2+ categories | 629, 62% in 2+ categories | 400+, ≥ 80% of them in 2+ categories |
+| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0 | 0 (Greek myth and the Bible deal within their world on purpose) | 0, enforced by code |
+| Generic clues (`eat a lot`, `four fingers`) | ~0 | 24 / 87 (28%) | 39 / 135 (29%) | about 1/3 |
 
 ## The session loop (do this every time)
 
@@ -229,7 +229,16 @@ Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per bat
   - 3 new characters: Mr. Bean (also lives in London), Doctor Dolittle (also a healer) and Jar Jar Binks.
   - Pictures: 615/615, none needed fixing.
   - Scoreboard: 128 categories (39 generic = 30%), 615 characters (360 in 2+ = **59%**, up from 57%), 5,237 pairs, 128/128 clues ≤ 8 words. Deck code **RSYP**. Dealing tests pass.
-- [ ] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
+- [x] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
+  - *Done 2026-12-18:* **Pixar, Studio Ghibli, stop-motion, Greek mythology, the Bible, played by Steve Carell, played by Morgan Freeman.**
+  - Greek mythology and the Bible are a single world each, so they use `sameUniverseOk` (the first categories to need it). Pairs that would give each other away are left out: no David next to Goliath, no Adam next to Eve.
+  - "Played by": only actors with **6+ roles in the players' own Letterboxd list** qualify. Steve Carell (Gru, Michael Scott, Evan Baxter, Cal Weaver, Frank, Hammy) and Morgan Freeman (God, Red, Lucius Fox, Somerset, Vitruvius, Thaddeus Bradley) do. Tom Hanks, DiCaprio and Ryan Gosling stop at 5, so they wait in the bank.
+  - Musicals are left out: most Disney films are musicals too, so "from a musical" can't be answered with confidence.
+  - 21 one-category characters got a second one (Totoro, San, Ponyo, Haku, Kamaji, Sophie, Lightning McQueen, Miguel, Joe Gardner, Russell, Anger, Mr. Fox, Victor Van Dort, Goliath, Samson, Noah, King Midas, Michael Scott, God...). 14 new characters, 9 of them in a second category too: Chihiro (changed name), Coraline (blue), Kubo (one eye), Evan Baxter and Vitruvius (beard), Cal Weaver (dads), Hammy (really fast), Red (prison), Detective Somerset (detectives).
+  - Pictures: 629/629 after fixing 1 title.
+  - Repeats: with 135 categories a cycle is 135 rounds. No session repeats a character in its first 60 rounds; the first repeat comes around round 120, as before.
+  - Scoreboard: 135 categories (39 generic = 29%), 629 characters (390 in 2+ = **62%**, up from 59%), 5,583 pairs, 135/135 clues ≤ 8 words. Deck code **HTJX**. Dealing tests pass.
+  - **Phase 3 is done.** Next is Phase 4 (coverage pass by source), whose first job is the same weak number: characters in 2+ categories, 62% against a target of 80%.
 
 ## Phase 4: Coverage pass by source
 
@@ -294,10 +303,13 @@ The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order 
 
 ## Open questions (for the user)
 
-*None open.* Add "does the player know X?" doubts here as they come up.
+- **"Played by" roles (3.6):** do you remember that **Morgan Freeman** is Thaddeus Bradley in *Now You See Me* and Vitruvius in *The Lego Movie*, and that **Steve Carell** is Frank in *Little Miss Sunshine* and Hammy in *Over the Hedge*? Voice roles count, but if you watch them dubbed you may not know. Any you don't know can be swapped or dropped.
+
+Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user OK'd merging 3.4 into `main` (deck QXLD, checked live) and asked for 3.5 and 3.6. Phase 3 is finished on `engine-v2`.
 - **2026-12-18:** The user asked to **remove Star Trek**: Data (robots) and Spock (aliens, pointy ears) are out, and Star Trek is under "Not known" in SOURCES. Then they OK'd merging `engine-v2` (3.1–3.3, 5.1, 5.2) into `main`.
 - **2026-12-18:** The user asked for in-game **EXIT / NEXT ROUND** buttons with a round counter (removing the round stepper from setup) and a **secret-word dice** that is easy to share with the other phone. Both are in Phase 5 as 5.1 and 5.2, ahead of 3.2, because they change every game and touch only the UI.
 - **2026-12-18:** The user answered the open questions. **Not known:** Geralt, Arthur Morgan, Samus, Coco the Monkey (now under "Not known" in SOURCES). The rest of both lists counts as known, so Yoshi (eat a lot, dinosaurs), Nathan Drake (explorers), Solid Snake (spies), Ezio, Agent 47 (bald), Colonel Sanders (glasses), the Burger King (kings), Wendy and Chester Cheetah (big cats) joined the deck, all of them in video games or mascots too. Then the user OK'd merging `engine-v2` into `main`.

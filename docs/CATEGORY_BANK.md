@@ -148,25 +148,25 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 ## Meta / production
 
 - ★ ~~`Both of you are from DreamWorks movies.`~~ [S]: B.O.B. · Hiccup · Shrek · Po · Megamind · Alex the Lion · Mr. Wolf · Moses (Prince of Egypt) · Barry B. Benson · Oscar (Shark Tale) · RJ (Over the Hedge) · Roz
-- `Both of you are from Pixar movies.` [S]: Woody · WALL-E · Remy · Carl · Sulley · Mr. Incredible · Joy · Miguel · Joe Gardner · Luca · Lightning McQueen · Merida · Flik
-- `Both of you are from Studio Ghibli movies.` [S]: Totoro · Chihiro · No-Face · Howl · Calcifer · Ponyo · San · the Grey Heron
-- `Both of you are from stop-motion films.` [S]: Coraline · Jack Skellington · Mr. Fox · Norman · Kubo · Sparky · Emily (Corpse Bride) · Mr. Link · Bob the Builder
-- `Both of you are from a musical.` [S]: the Phantom · Jean Valjean · Maria · Orpheus · Hamilton · P.T. Barnum · Satine · Sweeney Todd · Frank-N-Furter · Troy Bolton · Mia (La La Land)
+- ~~`Both of you are from Pixar movies.`~~ [S]: Woody · Lightning McQueen · Miguel · Joe Gardner · Luca · Flik · Merida · Mei Lee · Russell · Sadness · Anger · Remy · WALL-E · Sulley · Mr. Incredible · Dory
+- ~~`Both of you are from Studio Ghibli movies.`~~ [S]: Totoro · Howl · Sophie · San · Ponyo · Haku · Kamaji · Chihiro
+- ~~`Both of you are from stop-motion films.`~~ [S]: Jack Skellington · Victor Van Dort · Mr. Fox · Sparky · Gromit · Coraline · Kubo
+- `Both of you are from a musical.` *(not shipped in 3.6: most Disney films are musicals too, so the partner can't answer it with confidence. Would need a tighter wording, e.g. stage musicals only)* [S]: the Phantom · Jean Valjean · Maria · Orpheus · Hamilton · P.T. Barnum · Satine · Sweeney Todd
 - ~~`Both of you are from a video game.`~~ *(shipped as `are from video games`)* [S]: Mario · Sonic · Link · Pac-Man · Kirby · Cuphead · Jinx (Arcane) · Lara Croft · Wreck-It Ralph · Ellie (The Last of Us) · Kratos · Alan Wake · Jesse Faden (Control) · GLaDOS · Crash Bandicoot
 - ~~`Both of you were played by Johnny Depp.`~~ [S]: Jack Sparrow · Edward Scissorhands · Willy Wonka · Sweeney Todd · the Mad Hatter · Victor (Corpse Bride) · Rango
 - ~~`Both of you were played by Robin Williams.`~~ [S]: the Genie · Mrs. Doubtfire · John Keating · Alan Parrish (Jumanji) · Teddy Roosevelt (Night at the Museum) · Fender (Robots) · Ramón (Happy Feet)
-- `Both of you were played by Tom Hanks.` [S]: Woody · Forrest Gump · Chuck Noland · Carl Hanratty · the Conductor (Polar Express)
-- `Both of you were played by Morgan Freeman.` [S]: God (Evan Almighty) · Red (Shawshank) · Lucius Fox · Detective Somerset (Se7en)
+- `Both of you were played by Tom Hanks.` *(only 5 roles in the players' films; needs a 6th)* [S]: Woody · Forrest Gump · Chuck Noland · Carl Hanratty · the Conductor (Polar Express)
+- ~~`Both of you were played by Morgan Freeman.`~~ [S]: God (Evan Almighty) · Red (Shawshank) · Lucius Fox · Detective Somerset (Se7en) · Vitruvius (The Lego Movie) · Thaddeus Bradley (Now You See Me)
 - `Both of you were played by Robert Pattinson.` [S]: Edward Cullen · Batman (The Batman) · Cedric Diggory · the Grey Heron
 - `Both of you were played by Scarlett Johansson.` [S]: Black Widow · Samantha (Her) · Ash (Sing) · Kaa (The Jungle Book 2016)
-- `Both of you were played by Steve Carell.` [S]: Gru · Michael Scott · Evan Baxter · Cal Weaver · Frank (Little Miss Sunshine)
+- ~~`Both of you were played by Steve Carell.`~~ [S]: Gru · Michael Scott · Evan Baxter · Cal Weaver · Frank (Little Miss Sunshine) · Hammy (Over the Hedge)
 - `Both of you were played by Jack Black.` [S]: Po · Dewey Finn · Bowser
 - `Both of you were played by Leonardo DiCaprio.` [S]: Jack Dawson · Frank Abagnale · Cobb · Jay Gatsby · Bob Ferguson (One Battle After Another)
 - `Both of you were played by Keanu Reeves.` [S]: Neo · John Constantine · Duke Caboom · John Wick
 - `Both of you were played by Hugh Jackman.` [S]: Wolverine · P.T. Barnum · Jean Valjean
 - `Both of you were played by Zendaya.` [S]: MJ · Chani · Anne Wheeler (The Greatest Showman)
-- `Both of you are from Greek mythology.` [S]: Zeus · Hades · Medusa · Polyphemus · Pegasus · the Minotaur · Odysseus · Hercules · Orpheus
-- `Both of you are from the Bible.` [S]: Jesus · Moses · Noah · Goliath · Adam · Eve · Samson · Jonah
+- ~~`Both of you are from Greek mythology.`~~ *(sameUniverseOk)* [S]: Zeus · Hades · Poseidon · Medusa · Polyphemus · Pegasus · the Minotaur · Hercules · King Midas · Odysseus
+- ~~`Both of you are from the Bible.`~~ *(sameUniverseOk; no David next to Goliath, no Adam next to Eve)* [S]: Jesus · Moses · Noah · Goliath · Samson · Jonah
 - ~~`Both of you are Argentine.`~~ [S]: Messi · Maradona · Ricardo Darín · Lali · Bizarrap · Gustavo Cerati · Marcos (Nine Queens) · Mafalda · Pope Francis · Evita · Patoruzú · El Lobizón
 - ~~`Both of you are mythical creatures.`~~ [S]: Nessie · Bigfoot · El Lobizón · Pegasus · Medusa · the Minotaur · the Kraken *(no Yeti or unicorn: Bigfoot and Pegasus would give them away)*
 - ~~`Both of you are from Christmas stories.`~~ [S]: Santa Claus · the Grinch · Jack Skellington · Rudolph · Ebenezer Scrooge · Kevin McCallister · the Nutcracker
