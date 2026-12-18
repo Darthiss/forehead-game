@@ -21,6 +21,14 @@ function deal(seed, round, deck){
   return { clue: group.clue, p1: pair[0], p2: pair[1] };
 }
 
+// The world a character belongs to, for keeping pairs apart: `u`, else `from`.
+// u: false means no world (real animals), so every such character is its own world.
+function world(name, deck){
+  const c = deck.CHARACTERS[name];
+  if(c.u === false) return '\u0000' + name;
+  return c.u || c.from;
+}
+
 // Short code for this exact deck + dealing logic, shown on the setup screen so both
 // players can check their phones run the same version (a phone may still be on a
 // cached copy). Keep every function that affects dealing in the `logic` list.
@@ -37,5 +45,5 @@ function deckCode(deck){
   return code;
 }
 
-const GAME = { hashCode, deal, deckCode };
+const GAME = { hashCode, deal, deckCode, world };
 if (typeof module !== 'undefined') module.exports = GAME;

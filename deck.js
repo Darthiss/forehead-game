@@ -567,7 +567,7 @@ const CHARACTERS = {
   "Dr. Hibbert":    { from: "The Simpsons" },
   "Homer Simpson":  { from: "The Simpsons" },
   "Katara":         { from: "Avatar: The Last Airbender", wiki: "Katara (Avatar: The Last Airbender)" },
-  "Azula":          { from: "Avatar: The Last Airbender", wiki: "Azula" },
+  "Azula":          { from: "Avatar: The Last Airbender" },
   "Bean":           { from: "Disenchantment", wiki: "Disenchantment (TV series)" },
   "Rick Sanchez":   { from: "Rick and Morty" },
   "Team Rocket":    { from: "Pokémon" },

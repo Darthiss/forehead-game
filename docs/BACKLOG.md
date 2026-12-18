@@ -76,11 +76,13 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   - Category order = seeded shuffle of the category ids, using `hashCode(s + '#' + cycle)`, where `cycle = floor((round - 1) / n)`. **No clue repeats until the deck is exhausted.**
   - Pair: from `mulberry32(hashCode(s + '|' + round))`, pick `a`, then pick `b` among the members ≠ `a` whose world differs from `a`'s (`u ?? from`, skipped when `u === false`).
 - [ ] **1.3 UI.** Always show "from X" under the partner's character. The answering player must know exactly who it is. (Confirmed by the user, 2026-12-18.)
-- [ ] **1.4 `tools/validate.js`.**
+- [x] **1.4 `tools/validate.js`.**
   - Errors: duplicate ids; a member missing from `CHARACTERS`; a character with no `from`; a category with < 6 members or < 4 worlds; a clue that doesn't start "Both of you".
   - Warnings: a clue over 8 words; banned filler words (CLUE_GUIDE §3); a character in only one category.
   - Prints the scoreboard metrics.
-- [ ] **1.5 Gold fixtures.** Implement the user's 8 gold categories from the CLUE_GUIDE (≥ 6 members each), so the engine is exercised on real target content.
+  - *Done 2026-12-18:* also catches typo'd field names, duplicate clues, and stray spaces. Every rule was checked by running it against a deliberately broken copy of the deck (15 errors and 6 warnings, all correct). `world()` lives in game.js so the validator and the dealer share one rule. `--verbose` lists the characters that are in only one category.
+- [x] **1.5 Gold fixtures.** Implement the user's 8 gold categories from the CLUE_GUIDE (≥ 6 members each), so the engine is exercised on real target content.
+  - *Done 2026-12-18:* 8 categories with 7–12 members each, 73 characters, 325 dealable pairs, 0 errors. Members left out on purpose because their fit isn't plainly true: SpongeBob (is a sponge an animal?) and anyone whose finger count is uncertain. "Four fingers" should be double-checked against the pictures once 1.6 exists.
 - [ ] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only. Known miss: "Iceman" lands on a disambiguation page and needs `wiki: "Iceman (Marvel Comics)"`. Treat `type: "disambiguation"` as a miss.
 
 ## Phase 2: Migrate and rewrite the legacy deck
