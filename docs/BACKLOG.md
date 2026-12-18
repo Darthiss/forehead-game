@@ -1,10 +1,10 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1–3.3 (deck **MCD8**), 5.1 and 5.2, waiting for the user's OK to merge.
+**Live on `main`:** everything through 3.3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **2WGA** (115 categories, 601 characters, 4,754 pairs), merged 2026-12-18 with the user's OK. Checked on the live site: deck code 2WGA, no round stepper, the dice works, a rolled word deals the same as `deal.js`, and the picture loads with no errors.
 
 **Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (52%, target 80%); generic clues are at 30% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
