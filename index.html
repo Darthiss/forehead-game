@@ -317,7 +317,7 @@
     imgWrap.classList.add('hidden');
     img.removeAttribute('src');
 
-    const searchTerm = DECK.SEARCH_OVERRIDES[name] || name;
+    const searchTerm = wikiTitle(name, DECK);
     const query = encodeURIComponent(searchTerm.trim());
     const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + query;
 
@@ -350,9 +350,8 @@
     document.getElementById('clueText').textContent = dealt.clue;
     document.getElementById('charName').textContent = otherCharacter;
 
-    const contextEl = document.getElementById('charContext');
-    const label = DECK.CONTEXT_LABELS[otherCharacter];
-    contextEl.textContent = label ? ('from ' + label) : '';
+    // "from X" helps the answering player know exactly who this is.
+    document.getElementById('charContext').textContent = fromLabel(otherCharacter, DECK);
 
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('setupInstructions').classList.add('hidden');

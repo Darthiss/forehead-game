@@ -65,6 +65,23 @@ function deal(seed, round, deck){
   return { clue: cat.clue, p1: a, p2: b };
 }
 
+// ---- Display helpers (shared by the page and the tools; they don't affect dealing) ----
+
+// The "from X" line under a character, or '' when it would only repeat the name
+// ("Shrek from Shrek", "The Iron Giant from The Iron Giant").
+function fromLabel(name, deck){
+  const c = deck.CHARACTERS[name];
+  if(!c || !c.from) return '';
+  const norm = s => s.toLowerCase().replace(/^the\s+/, '').trim();
+  return norm(c.from) === norm(name) ? '' : 'from ' + c.from;
+}
+
+// The Wikipedia article title used to find the character's picture.
+function wikiTitle(name, deck){
+  const c = deck.CHARACTERS[name];
+  return (c && c.wiki) || name;
+}
+
 // Short code for this exact deck + dealing logic, shown on the setup screen so both
 // players can check their phones run the same version (a phone may still be on a
 // cached copy). Keep every function that affects dealing in the `logic` list.
@@ -81,5 +98,5 @@ function deckCode(deck){
   return code;
 }
 
-const GAME = { hashCode, deal, deckCode, world };
+const GAME = { hashCode, deal, deckCode, world, fromLabel, wikiTitle };
 if (typeof module !== 'undefined') module.exports = GAME;

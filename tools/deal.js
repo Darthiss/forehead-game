@@ -10,7 +10,7 @@
 //   node tools/deal.js banana 1-5 --json   machine-readable, for scripts and checks
 
 const DECK = require('../deck.js');
-const { deal, deckCode } = require('../game.js');
+const { deal, deckCode, fromLabel } = require('../game.js');
 
 const args = process.argv.slice(2);
 const json = args.includes('--json');
@@ -36,8 +36,8 @@ if (json) {
   console.log(JSON.stringify(rounds, null, 2));
 } else {
   const label = name => {
-    const ctx = DECK.CONTEXT_LABELS[name];
-    return ctx ? `${name} (from ${ctx})` : name;
+    const from = fromLabel(name, DECK);
+    return from ? `${name} (${from})` : name;
   };
   const which = from === to ? `round ${from}` : `rounds ${from}-${to}`;
   console.log(`Secret word "${seed.trim().toLowerCase()}" · ${which} · deck code ${deckCode(DECK)} (${DECK.CATEGORIES.length} categories)\n`);
