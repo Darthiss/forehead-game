@@ -1,10 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion** (work on branch `engine-v2`; merges to `main` need the user's OK) · last updated 2026-12-18
+**Current phase: 3, Category expansion**, with the user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) moved ahead of 3.2. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
-**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK.
+**Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Start of the next session:** Phase 2 already shipped many of the clues listed under 3.1–3.6, so first tick or trim those items against the strikethroughs in CATEGORY_BANK.md. The weakest number is characters in 2+ categories (32%, target 80%), so every Phase 3 batch should also tag existing characters into the new categories, not only add new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1 (deck **SPLJ**).
+
+**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (38%, target 80%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -38,7 +40,7 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
 3. For content work: draft, then `node tools/validate.js`, then `node tools/deal.js <seed> 1-20`, and read each round *as a player*. Would I get my own character in 2 questions? Is the pair funny? Do I know both?
 4. Self-review against the checklist in CLUE_GUIDE §8.
 5. Tick the item, add a line to the decision log, and put "does the player know X?" doubts under Open questions.
-6. Tell the user what changed and how to playtest it. Commits, branches, and pushes happen only when the user asks.
+6. Commit the finished item on `engine-v2` and push it (pre-approved by the user). Tell the user what changed and how to playtest it. Merging to `main` (which puts it live) waits for their OK.
 
 ---
 
@@ -216,6 +218,29 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Phase 5: Gameplay and fun features (ideas; prioritise with the user)
 
+The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order at the top). Ship both before the next merge to `main`: once every game starts at round 1, a reused secret word deals the same rounds again, so the dice is what keeps each game fresh.
+
+- [ ] **5.1 Game controls: EXIT, NEXT ROUND and a round counter** (the user's request).
+  - Setup loses the − Round N + stepper. Every game starts at round 1, and the Reveal button starts it.
+  - The game screen shows a **round counter** ("Round 3") above the clue.
+  - The "Back / New round" button becomes two buttons:
+    - **NEXT ROUND** deals round + 1 on the same screen (same drop-in animation and vibration) and resets the rating strip for the new round.
+    - **EXIT** ends the game and returns to the main menu. It needs a second tap ("Tap again to end the game") because, with no stepper, an accidental exit loses the round number for good.
+  - Safety nets, because two phones must stay on the same round:
+    - A small "back a round" text link under the buttons, for when one phone taps NEXT ROUND twice by mistake. The counter makes the mismatch easy to spot ("Are you on 4 too?").
+    - Keep the current game (secret word, round, role) in `localStorage` while it's running, so a reload resumes it. Mobile Safari often reloads a tab after you switch to WhatsApp and back. EXIT clears it.
+  - Update "How it works", which still tells players to set the round number.
+  - Rules: UI only. Dealing never reads storage, the deck code stays the same, and a player still never sees their own character.
+  - *Done when:* in headless Edge, start → next ×3 → back → next shows rounds 1, 2, 3, 4, 3, 4 with the same deals as `tools/deal.js`. A reload mid-game resumes at the same round, EXIT needs two taps and clears the saved game, the setup screen has no stepper, ratings attach to the right round, and there are no page errors.
+- [ ] **5.2 Secret-word dice** (the user's request).
+  - A 🎲 button next to the secret-word field fills in a random word that is easy to say aloud and type on a phone. Two short, plain words (`purple taco`, `brave llama`) from fixed lists of about 60 each give about 3,600 different words. Players can still type their own word or roll again.
+  - `Math.random` is fine here. It only picks the word, and both phones then deal from the word they typed, so dealing stays deterministic.
+  - Easy to pass to the other phone:
+    - A **Share** button sends "Secret word: purple taco" plus a link to the game with the word filled in (`?w=purple-taco`), using the share sheet (WhatsApp) where there is one and the clipboard otherwise.
+    - Opening that link fills the secret word on the other phone. Each player still picks their own role.
+  - Fresh games: the setup screen remembers the words already played on this phone and says "You've played this word before" next to a reused one, as a hint to roll a new one.
+  - Rules: UI only, same as 5.1. The word lists avoid words that could look like clues or characters ("princess", "dragon").
+  - *Done when:* in headless Edge, the dice fills the field and gives different words on repeated rolls; a `?w=` link fills it in on a fresh profile; Share produces the right text; the "played before" hint appears only for a used word; and there are no page errors.
 - [x] ~~Don't deal the same character twice in a session~~: moved up to **2.6b** (2026-12-18), after reading 2.1b rounds.
 - [ ] Difficulty toggle: generic / specific / mixed.
 - [ ] "Reveal mine" button after giving up (with a confirm tap).
@@ -234,6 +259,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Decision log
 
+- **2026-12-18:** The user asked for in-game **EXIT / NEXT ROUND** buttons with a round counter (removing the round stepper from setup) and a **secret-word dice** that is easy to share with the other phone. Both are in Phase 5 as 5.1 and 5.2, ahead of 3.2, because they change every game and touch only the UI.
 - **2026-12-18:** The user answered the open questions. **Not known:** Geralt, Arthur Morgan, Samus, Coco the Monkey (now under "Not known" in SOURCES). The rest of both lists counts as known, so Yoshi (eat a lot, dinosaurs), Nathan Drake (explorers), Solid Snake (spies), Ezio, Agent 47 (bald), Colonel Sanders (glasses), the Burger King (kings), Wendy and Chester Cheetah (big cats) joined the deck, all of them in video games or mascots too. Then the user OK'd merging `engine-v2` into `main`.
 - **2026-12-18:** Phase 2's migration is finished: all 141 legacy groups are audited in AUDIT.md and the deck reaches its targets for categories (87), pairs (3,081) and clue length. The weak spot left is characters in only one category (69%), which is what Phase 3 grows. 2.2–2.4b are on `engine-v2` only; they go live when the user OKs a merge to `main`.
 - **2026-12-18:** 2.2: video-game characters outside SOURCES (the user's list plus the six games they added) are left out rather than guessed; the famous ones are under Open questions. The players' sitcoms (Friends, The Big Bang Theory, Modern Family) now feed literal categories like moms, dads and work in a restaurant.
