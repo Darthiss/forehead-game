@@ -328,9 +328,12 @@
       if(ticket !== imageTicket) return;
       const thumb = data.thumbnail && data.thumbnail.source;
       if(thumb){
-        img.src = thumb;
+        // Show the frame only once the picture has really loaded, so a slow or
+        // failed image never leaves a broken-image box on screen.
+        img.onload = () => { if(ticket === imageTicket) imgWrap.classList.remove('hidden'); };
+        img.onerror = () => { if(ticket === imageTicket) imgWrap.classList.add('hidden'); };
         img.alt = name;
-        imgWrap.classList.remove('hidden');
+        img.src = thumb;
       }
     }catch(e){
       // Silently fail — the text name (and context label) are still shown.

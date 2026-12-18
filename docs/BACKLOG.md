@@ -1,6 +1,6 @@
 # Backlog and roadmap
 
-**Current phase: 1, Engine v2** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
+**Current phase: 2, Migrate the legacy deck** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
 
 ## North star
 
@@ -85,7 +85,10 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   - *Done 2026-12-18:* also catches typo'd field names, duplicate clues, and stray spaces. Every rule was checked by running it against a deliberately broken copy of the deck (15 errors and 6 warnings, all correct). `world()` lives in game.js so the validator and the dealer share one rule. `--verbose` lists the characters that are in only one category.
 - [x] **1.5 Gold fixtures.** Implement the user's 8 gold categories from the CLUE_GUIDE (≥ 6 members each), so the engine is exercised on real target content.
   - *Done 2026-12-18:* 8 categories with 7–12 members each, 73 characters, 325 dealable pairs, 0 errors. Members left out on purpose because their fit isn't plainly true: SpongeBob (is a sponge an animal?) and anyone whose finger count is uncertain. "Four fingers" should be double-checked against the pictures once 1.6 exists.
-- [ ] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only. Known miss: "Iceman" lands on a disambiguation page and needs `wiki: "Iceman (Marvel Comics)"`. Treat `type: "disambiguation"` as a miss.
+- [x] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only. Known miss: "Iceman" lands on a disambiguation page and needs `wiki: "Iceman (Marvel Comics)"`. Treat `type: "disambiguation"` as a miss.
+  - *Done 2026-12-18:* reports MISSING (not found, disambiguation, no picture) and CHECK (redirected, so the picture may be wrong, e.g. Hiccup → the novel's book cover). Wikipedia rate-limits this client (HTTP 429), so the tool spaces requests, honours `Retry-After`, and caches answers per title in `tools/.cache/` (git-ignored). Raw titles can be passed to try candidates. The deck went from 57 OK / 13 check / 3 missing to **73/73 OK**.
+  - Page fix found on the way: the picture frame now appears only once the image has actually loaded (`onload`) and hides on error, so a slow or broken image never shows a broken box. Tested in headless Edge (stale, none, and broken cases, plus a real picture).
+  - Rule of thumb for `wiki`: the character's own article first, then a group picture ("List of … characters"), then the film poster. Avoid logos and book covers.
 
 ## Phase 2: Migrate and rewrite the legacy deck
 
@@ -146,6 +149,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
   - Show **"from X" under every character** (Phase 1.3).
   - The players are **the user and Cande** for now, so SOURCES (their watched lists) is the main guide to who they know.
   - **Argentine folklore and pop culture are OK to add.** The user isn't sure every candidate is wanted, so add them sparingly and let playtests decide.
+- **2026-12-18:** Phase 1 complete on `engine-v2`. The engine deals from `CATEGORIES` (currently the 8 gold ones), and the validator, dealing tests, and image checker are all in `tools/`. Next is the Phase 2 audit, which also brings the deck to the ≥ 40 categories needed before Engine v2 can go live.
 - **2026-12-18:** Phase 0 complete (0.4 deck code, 0.5 stale-image fix). `roadmap-phase-0` keeps today's gameplay, so it can be merged to `main` whenever the user likes. Phase 1 continues on `engine-v2`, branched from it, because Engine v2 changes what seeds deal and mustn't go live before Phase 2.
 - **2026-12-18:** Phase 0.3 done: `tools/deal.js`. Its first runs already show the Phase 2 problems. "banana" round 1 pairs Dexter with Jimmy Neutron (two boy geniuses: seeing one gives away the other), and "dulce de leche" round 7 pairs Scooby-Doo with Snoopy under a joke clue.
 - **2026-12-18:** Phase 0.2 done. The page is split into `index.html` (UI), `deck.js` (`DECK`), and `game.js` (`deal`), with no gameplay change. Found the stale-image bug (0.5).

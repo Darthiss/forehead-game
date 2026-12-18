@@ -22,6 +22,7 @@ Three files, loaded in order with plain `<script src>`. Both JS files also work 
 - [index.html](index.html): UI only. `reveal()` calls `deal()` and shows the partner's character. `fetchCharacterImage()` gets a thumbnail from the Wikipedia REST summary API and fails silently.
 - [tools/validate.js](tools/validate.js): checks `CHARACTERS` / `CATEGORIES` against the clue rules and prints the scoreboard. Run it after every deck edit; it must show 0 errors.
 - [tools/test-game.js](tools/test-game.js): checks the dealing rules on the real deck (deterministic, no clue repeats within a cycle, no same-world pairs, every allowed pair reachable). Run it after any change to game.js.
+- [tools/check-images.js](tools/check-images.js): checks each character's Wikipedia picture lookup (`wiki`, else the name). Run it for new characters, e.g. `node tools/check-images.js Hiccup "Some Title"`. Answers are cached; Wikipedia rate-limits, so it can be slow.
 - [tools/deal.js](tools/deal.js): prints what a secret word deals, using the same files as the page. Run `node tools/deal.js banana 1-20` to read rounds, `banana 7` for a single round, or add `--json` for scripts.
 
 ## Hard rules
