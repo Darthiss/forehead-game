@@ -156,6 +156,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - "How it works" open on a phone's first visit and folded after a round. The secret-word label is shorter.
     - Room for the iPhone notch, `theme-color`, a favicon (`favicon.svg`) and a home-screen icon (`apple-touch-icon.png`).
     - Tests: the new headless Edge check passes 12/12 (fold, animation, uncropped photo, a portrait photo fitting the card, no failed requests), the feedback test passes 18/18, and the browser and Node still deal the same 42/42 rounds. The deck code is unchanged (AVFB), because only the UI changed.
+  - *Live 2026-12-18* with the user's OK: `main` fast-forwarded to abe6700. Checked on the real site: the new look, deck code AVFB, a picture loads, and no failed requests (the favicon 404 is gone).
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
