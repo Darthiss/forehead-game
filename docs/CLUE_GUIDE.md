@@ -89,6 +89,7 @@ The user asked for clues that are "sometimes more generic", so don't let the dec
 - [ ] Starts with "Both of you", is 8 words or fewer, is literal, ends with a period.
 - [ ] I can name **10+** fitting characters the players know; the deck has **≥ 6 members in ≥ 4 universes**.
 - [ ] No member is *the* obvious answer everyone guesses first.
+- [ ] No member is named after the clue word (Scar under "have a scar", Blackbeard under "have a beard"): players guess that name first. A title shared by every member is fine (Queen Elinor under "are queens"), because the clue already says it.
 - [ ] For each member, a yes/no question about the trait gets a confident answer.
 - [ ] Each member is known to the players (from SOURCES, or universally famous). If unsure, list them under "Open questions" in the backlog.
 - [ ] Tagged `kind: 'specific'` or `kind: 'generic'`.

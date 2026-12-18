@@ -79,27 +79,28 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are bald.`~~ [G]: Aang · Professor X · Voldemort · Gru · Megamind · Kratos · Thanos · the Ancient One · Mr. Potato Head
 - ~~`Both of you are blue.`~~ [G]: Stitch · the Genie · a Smurf · Megamind · B.O.B. · Gumball · Sadness · Bluey · Dory · Sonic · Nebula
 - ~~`Both of you are green.`~~ [G]: Shrek · Hulk · She-Hulk · Yoda · the Grinch · Kermit · Mike Wazowski · Disgust · Rex · Gamora · Plankton · Slimer
-- `Both of you have red hair.` [G]: Ariel · Merida · Ron Weasley · Fiona · Jessie · Anna · Mary Jane · Black Widow · Beth Harmon · Ronald McDonald
+- ~~`Both of you have red hair.`~~ [G]: Merida · Ariel · Fiona · Beth Harmon · Ronald McDonald · Black Widow · Chucky · Molly Weasley · Prince Harry *(not Wendy: she and Ronald are rival mascots)*
 - `Both of you are orange.` [G]: Crash Bandicoot · Garfield · Nemo · Tigger · Charmander · the Orange M&M · Hobbes *(check)*
 - ~~`Both of you wear glasses.`~~ [G]: Harry Potter · Velma · Clark Kent · Edna Mode · Carl Fredricksen · Tina Belcher · Dwight Schrute · Wally · Milhouse · Leonard Hofstadter · Dumbledore
-- `Both of you have a mustache.` [G]: Mario · Bob Belcher · Ned Flanders · Hercule Poirot · Gomez Addams · Mr. Monopoly · Tony Stark
-- `Both of you have a beard.` [G]: Gandalf · Dumbledore · Hagrid · Santa Claus · Zeus · Jesus · Obi-Wan · Gimli · The Dude · Kratos
+- ~~`Both of you have a mustache.`~~ [G]: Mario · Bob Belcher · Tony Stark · Colonel Sanders · Mr. Potato Head · Teddy Roosevelt · Aldo Raine · Jafar · Captain Hook · Charly García
+- ~~`Both of you have a beard.`~~ [G]: Gandalf · Dumbledore · Hagrid · Santa Claus · Jesus · Moses · Zeus · Poseidon · The Dude · Papa Smurf · Abraham Lincoln · Merlin · Odin · Leonardo da Vinci *(not Blackbeard: the clue word is in his name)*
 - ~~`Both of you wear a mask.`~~ [G]: Darth Vader · Batman · Spider-Man · Deadpool · the Mandalorian · Ghostface · the Phantom of the Opera · Bane · Moon Knight · Boba Fett
-- `Both of you wear a cape.` [G]: Superman · Batman · Dracula · Doctor Strange · Thor · Megamind · Darth Vader · Little Red Riding Hood
+- ~~`Both of you wear a cape.`~~ [G]: Superman · Batman · Dracula · Doctor Strange · Thor · Megamind · Darth Vader · Kylo Ren · the Phantom · Little Red Riding Hood
 - ~~`Both of you always wear a hat.`~~ *(shipped as `wear a hat`)* [G]: Indiana Jones · Perry the Platypus · Dipper Pines · Woody · Ash Ketchum · Mario · Wally · Freddy Krueger · Willy Wonka
-- `Both of you have a scar.` [G]: Harry Potter · Zuko · Scar · Two-Face · the Joker · Kylo Ren · Jon Snow
-- `Both of you are missing a body part.` [S]: Luke Skywalker · Captain Hook · Hiccup · Toothless · Jaime Lannister · Bucky Barnes · Furiosa · Darth Maul · Odin
+- ~~`Both of you have a scar.`~~ [G]: Harry Potter · Zuko · Two-Face · Kylo Ren · Frankenstein's monster · Dr. Evil · Freddy Krueger *(not Scar: the clue word is his name)*
+- ~~`Both of you are missing a body part.`~~ [G]: Luke Skywalker · Darth Vader · Captain Hook · Hiccup · Toothless · Odin · Long John Silver · Van Gogh · Edward Scissorhands · Voldemort (his nose)
 - ~~`Both of you have only one eye.`~~ [S]: Mike Wazowski · Polyphemus · Odin · Nick Fury · the Eye of Sauron · Stuart the Minion
 - ~~`Both of you are round.`~~ [G]: Kirby · BB-8 · Pac-Man · Mike Wazowski · the green M&M · the Man in the Moon
-- `Both of you have more than two arms.` [S]: Kamaji (Spirited Away) · General Grievous · Doc Ock · Hank (Finding Dory) · Squidward · Ursula
-- `Both of you have a tail.` [G]: Puss in Boots · Gumball · Toothless · Remy · BoJack · Bluey · Pikachu · Eeyore · Monkey (Kubo)
-- `Both of you have antennae.` [S]: Plankton · Stitch · Barry B. Benson · Flik · the Teletubbies
+- ~~`Both of you have more than two arms.`~~ [G]: Hank (Finding Dory) · Ursula · Doc Ock · General Grievous · Kamaji (Spirited Away) · Shiva
+- ~~`Both of you have a tail.`~~ [G]: Tigger · Bagheera · Tom · Jerry · Sylvester · BoJack · Detective Pikachu · Ariel · Mushu · Courage · Bianca · Puss in Boots · Remy · Bluey · Scar
+- ~~`Both of you have antennae.`~~ [G]: Plankton · Barry B. Benson · Flik · Mantis · Ray (The Princess and the Frog) · the Little Green Men · a snail · the Teletubbies
 - `Both of you are part machine.` [S]: the Terminator · Darth Vader · Inspector Gadget · Bucky Barnes · Nebula *(one more needed)*
 - `Both of you lay eggs.` [S]: Platypus · Chicken · Sea turtle · Crocodile · Snake · Ostrich *(needs fictional members)*
 - `Both of you can change color.` [G]: Chameleon · Octopus · Cuttlefish · Pascal · Randall · Hank · Rango *(too many chameleons and octopuses: find more variety first)*
 - ~~`Both of you have spikes.`~~ [G]: Sea urchin · Porcupine · Pufferfish · Stegosaurus · Sonic · Bowser · Godzilla *(no real hedgehog, so Sonic never meets one)*
 - ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber
-- `Both of you have pointy ears.` [G]: Spock · Yoda · Legolas · Dobby · Grogu · Batman · Elfo (Disenchantment)
+- ~~`Both of you have pointy ears.`~~ [G]: Yoda · Grogu · Legolas · Dobby · Batman · Catwoman · Tinker Bell · Link · Spock
+- ~~`Both of you have horns.`~~ [G]: Maleficent · the Minotaur · the Beast · Bowser · Sulley · Mike Wazowski
 
 ## Powers / story events
 

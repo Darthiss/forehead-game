@@ -4,9 +4,9 @@
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1, 3.2 (deck **KCQU**), 5.1 and 5.2, waiting for the user's OK to merge.
+**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1–3.3 (deck **MCD8**), 5.1 and 5.2, waiting for the user's OK to merge.
 
-**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (43%, target 80%), and generic clues are down to 23% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (52%, target 80%); generic clues are at 30% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -206,7 +206,14 @@ Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per bat
   - Family and similar real people share a world, so they never pair: Elizabeth II and Prince Harry; Lincoln, Obama and JFK ("US history"); Amelia Earhart and the Wright brothers ("aviation history").
   - Pictures: 596/596 after fixing 7 titles. Judy Hopps uses the Zootopia poster, Dobby the Chamber of Secrets poster, and Marge Gunderson the Fargo poster.
   - Scoreboard: 104 categories (24 generic = 23%), 596 characters (257 in 2+ = 43%, up from 38%), 4,282 pairs, 104/104 clues ≤ 8 words. Deck code **KCQU**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. All ten new clues are jobs and titles, so the generic share dipped; 3.3 (body and look, mostly generic) is next and brings it back up.
-- [ ] **3.3** Body and look (mostly generic, so it lifts the generic share). *Already shipped:* four fingers, bald, blue, green, glasses, mask, hat, one eye, stripes, gloves, spikes, no bones, round. *Left:* red hair, mustache, beard, cape, scar, missing a body part, extra arms, tail, antennae, pointy ears.
+- [x] **3.3** Body and look (mostly generic, so it lifts the generic share). *Already shipped:* four fingers, bald, blue, green, glasses, mask, hat, one eye, stripes, gloves, spikes, no bones, round. *Left:* red hair, mustache, beard, cape, scar, missing a body part, extra arms, tail, antennae, pointy ears.
+  - *Done 2026-12-18:* all ten, plus **horns**. All eleven are generic, like "four fingers", so generic clues go from 23% to 30%.
+  - Built mostly from characters who were in only one category, so **54 of them got a second one**: Gandalf, Dumbledore, Hagrid, Santa, Jesus, Moses, Poseidon, Papa Smurf and Merlin have beards; Tigger, Tom, Jerry, Sylvester, Ariel and Courage have tails; Captain Hook, Hiccup, Odin and Edward Scissorhands are missing a body part; Plankton, Flik and Mantis have antennae; Maleficent and the Minotaur have horns...
+  - Only 7 new characters: Doctor Octopus (also a scientist), Shiva (also a god), Spock (also an alien), General Grievous, Kamaji, the Teletubbies and Little Red Riding Hood.
+  - Reading rounds found a new kind of giveaway: **Scar** under "have a scar" and **Blackbeard** under "have a beard". The clue word is their name, so it's the first guess. Both are out of those clues (Scar has a tail instead), and the CLUE_GUIDE checklist now has a rule for it.
+  - Kept apart: Ronald McDonald has red hair but Wendy doesn't join him (rival mascots). Real animals stay out of "tail"; the only real one is the snail in "antennae", which has no cartoon snail next to it.
+  - Pictures: 603/603, none needed fixing.
+  - Scoreboard: 115 categories (35 generic = 30%), 603 characters (314 in 2+ = **52%**, up from 43%), 4,782 pairs, 115/115 clues ≤ 8 words. Deck code **MCD8**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **3.4** Powers and story events. *Already shipped:* fly, invisible, super strong, magic, prison, cursed, see the future, never grow old, changed name, adopted, survive the apocalypse, chosen one, rescue a princess, live underground. *Left:* turned into an animal, came back from the dead, frozen for years, been to space, twin, London, New York, castle, move things with your mind.
 - [ ] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
 - [ ] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
