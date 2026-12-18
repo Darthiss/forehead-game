@@ -164,7 +164,12 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Pictures: 376/376 after fixing 14 titles. Molly Weasley, Phil and Gloria use photos of the actors who play them; Randall, Frodo, Indiana Jones and Ghostface use their film's poster.
   - Scoreboard: 55 categories (15 generic = 27%), 376 characters (98 in 2+ = 26%), 2,220 pairs, 55/55 clues ≤ 8 words, 75 legacy groups left. Deck code **E6GH**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
   - Not live yet: these categories reach the phones when the user OKs the next merge to `main`.
-- [ ] **2.3** Audit mascots, animals, actors, musicals.
+- [x] **2.3** Audit mascots, animals, actors, musicals.
+  - *Done 2026-12-18:* all 27 groups have a row in [AUDIT.md](AUDIT.md). 10 new categories: mascots, have no bones, birds that can't fly, have spikes, have "man" in your name, have been to prison, live underground, painters, played by Johnny Depp, played by Robin Williams. Fantine joins moms.
+  - Six of the eight actor groups paired an actor with their own role (Keanu Reeves / Neo), which gives the answer away. The actor idea lives on as "played by" categories, whose members are all roles from different films.
+  - Real animals never meet a cartoon of the same animal: there's no real hedgehog next to Sonic, no real penguin next to Mumble and Skipper, no real starfish next to Patrick. "Change color" went to the bank for the same reason (too many chameleons).
+  - Pictures: 420/420 after fixing 5 titles. Andy Dufresne and the Elephant Man use their film's poster.
+  - Scoreboard: 65 categories (18 generic = 28%), 420 characters (118 in 2+ = 28%), 2,478 pairs, 65/65 clues ≤ 8 words, 48 legacy groups left. Deck code **XQP7**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
 
 ## Phase 3: Category expansion (the main content engine)
@@ -209,6 +214,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 Add "does the player know X?" doubts here as they come up.
 
 - **Video games (from 2.2):** do you know any of these? Yoshi (Mario) · Nathan Drake (Uncharted) · Geralt (The Witcher) · Solid Snake (Metal Gear) · Ezio (Assassin's Creed) · Agent 47 (Hitman) · Arthur Morgan (Red Dead Redemption 2) · Samus Aran (Metroid). Each one you know can go back in (eat a lot, explorers, wear a mask...).
+- **Mascots (from 2.3):** do you know Colonel Sanders (KFC), the Burger King, Wendy (Wendy's), Chester Cheetah (Cheetos) or Coco the Monkey (Choco Krispis)? The ones you know can join "Both of you are mascots."
 
 ## Decision log
 

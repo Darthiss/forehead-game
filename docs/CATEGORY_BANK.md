@@ -27,6 +27,8 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are rodents.`~~ *(shipped as `are mice or rats`)* [S]: Remy · Mickey Mouse · Jerry · Stuart Little · Scrat · Alvin · Hammy (Over the Hedge) · Speedy Gonzales
 - `Both of you are monkeys or apes.` [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong
 - `Both of you are horses.` [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
+- ~~`Both of you are mascots.`~~ [S]: Ronald McDonald · the Michelin Man · Mr. Peanut · the green M&M · Leo the MGM Lion · Duff Man · the Stay Puft Marshmallow Man
+- ~~`Both of you are birds that can't fly.`~~ [S]: Ostrich · Kiwi · Emu · Dodo · Mumble (Happy Feet) · Skipper (Madagascar) · Kevin (Up) *(no real penguin, so the cartoon penguins never meet one)*
 
 ## Title / role / job
 
@@ -43,6 +45,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you are musicians.` [S]: Dewey Finn · Andrew Neiman · Sebastian (La La Land) · Miguel (Coco) · Joe Gardner · Alvin · Phoebe Buffay · Orpheus · Rumi (KPop Demon Hunters) · Lydia Tár · Squidward
 - ~~`Both of you play the guitar.`~~ [S]: Phoebe Buffay · Dewey Finn · Miguel (Coco) · Marty McFly · Elvis Presley · Gustavo Cerati · Jimi Hendrix
 - `Both of you are writers.` [S]: Alan Wake · Jack Torrance (The Shining) · Diane Nguyen (BoJack Horseman) · Rita Skeeter · William Shakespeare · Edgar Allan Poe *(check the last two are known as characters)*
+- ~~`Both of you are painters.`~~ [S]: Jack Dawson · Rapunzel · Bob Ross · Van Gogh · Frida Kahlo · Picasso · Leonardo da Vinci
 - `Both of you are soldiers.` [S]: Captain America · Mulan · Forrest Gump · Aldo Raine · the Bad Batch · Bucky Barnes · Furiosa
 - `Both of you are astronauts.` [S]: Howard Wolowitz · Buzz Lightyear · Neil Armstrong · Ryland Grace · Cooper (Interstellar) · Laika *(overlaps "have been to space": pick one)*
 - ~~`Both of you are explorers.`~~ [S]: Lara Croft · Indiana Jones · Dora · Russell (Up) · Charles Muntz · Milo Thatch · Christopher Columbus · Moana
@@ -72,6 +75,10 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you have more than two arms.` [S]: Kamaji (Spirited Away) · General Grievous · Doc Ock · Hank (Finding Dory) · Squidward · Ursula
 - `Both of you have a tail.` [G]: Puss in Boots · Gumball · Toothless · Remy · BoJack · Bluey · Pikachu · Eeyore · Monkey (Kubo)
 - `Both of you have antennae.` [S]: Plankton · Stitch · Barry B. Benson · Flik · the Teletubbies
+- `Both of you lay eggs.` [S]: Platypus · Chicken · Sea turtle · Crocodile · Snake · Ostrich *(needs fictional members)*
+- `Both of you can change color.` [G]: Chameleon · Octopus · Cuttlefish · Pascal · Randall · Hank · Rango *(too many chameleons and octopuses: find more variety first)*
+- ~~`Both of you have spikes.`~~ [G]: Sea urchin · Porcupine · Pufferfish · Stegosaurus · Sonic · Bowser · Godzilla *(no real hedgehog, so Sonic never meets one)*
+- ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber
 - `Both of you have pointy ears.` [G]: Spock · Yoda · Legolas · Dobby · Grogu · Batman · Elfo (Disenchantment)
 
 ## Powers / story events
@@ -88,7 +95,9 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you were turned into an animal.` [S]: Kuzco · Kenai · Tiana · Mei Lee · Elinor (Brave) · Chihiro's parents · the Beast
 - `Both of you came back from the dead.` [S]: Jesus · Gandalf · Jon Snow · Sparky (Frankenweenie) · Bella Baxter (Poor Things) · Harry Potter · Barbossa · Frankenstein's monster
 - ~~`Both of you live after the end of the world.`~~ *(shipped as `survive the apocalypse`)* [S]: Joel · Ellie (The Last of Us) · Rick Grimes (The Walking Dead) · WALL-E · Furiosa · Neo · John Connor · Katniss Everdeen
-- `Both of you have been to prison.` [S]: Jean Valjean · Andy Dufresne · Sirius Black · Luke Cage · Hannibal Lecter · the Minions · Loki · the Joker
+- ~~`Both of you have been to prison.`~~ [S]: Jean Valjean · Andy Dufresne · Sirius Black · Luke Cage · Hannibal Lecter · the Minions · Loki · the Joker
+- `Both of you are in a love triangle.` [S]: Christine Daaé · Satine · Bella Swan · Katniss Everdeen · Rose (Titanic)
+- ~~`Both of you live underground.`~~ [S]: the Phantom · Hades · Splinter · Gollum · Pennywise · Mr. Fox · a mole · an earthworm
 - `Both of you were frozen for years.` [S]: Captain America · Han Solo · Scrat · The Thing · Austin Powers
 - `Both of you have been to space.` [S]: Ryland Grace · Cooper (Interstellar) · WALL-E · Elio · Gary Goodspeed · Buzz Lightyear · Rick Sanchez
 - `Both of you have a twin.` [S]: Dipper Pines · Luke Skywalker · Hallie / Annie (The Parent Trap) · the Grady twins · Fred Weasley · Jaime Lannister · Tweedledum
@@ -116,8 +125,8 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you are from stop-motion films.` [S]: Coraline · Jack Skellington · Mr. Fox · Norman · Kubo · Sparky · Emily (Corpse Bride) · Mr. Link · Bob the Builder
 - `Both of you are from a musical.` [S]: the Phantom · Jean Valjean · Maria · Orpheus · Hamilton · P.T. Barnum · Satine · Sweeney Todd · Frank-N-Furter · Troy Bolton · Mia (La La Land)
 - ~~`Both of you are from a video game.`~~ *(shipped as `are from video games`)* [S]: Mario · Sonic · Link · Pac-Man · Kirby · Cuphead · Jinx (Arcane) · Lara Croft · Wreck-It Ralph · Ellie (The Last of Us) · Kratos · Alan Wake · Jesse Faden (Control) · GLaDOS · Crash Bandicoot
-- `Both of you were played by Johnny Depp.` [S]: Jack Sparrow · Edward Scissorhands · Willy Wonka · Sweeney Todd · the Mad Hatter · Victor (Corpse Bride) · Rango
-- `Both of you were played by Robin Williams.` [S]: the Genie · Mrs. Doubtfire · John Keating · Alan Parrish (Jumanji) · Teddy Roosevelt (Night at the Museum) · Fender (Robots) · Ramón (Happy Feet)
+- ~~`Both of you were played by Johnny Depp.`~~ [S]: Jack Sparrow · Edward Scissorhands · Willy Wonka · Sweeney Todd · the Mad Hatter · Victor (Corpse Bride) · Rango
+- ~~`Both of you were played by Robin Williams.`~~ [S]: the Genie · Mrs. Doubtfire · John Keating · Alan Parrish (Jumanji) · Teddy Roosevelt (Night at the Museum) · Fender (Robots) · Ramón (Happy Feet)
 - `Both of you were played by Tom Hanks.` [S]: Woody · Forrest Gump · Chuck Noland · Carl Hanratty · the Conductor (Polar Express)
 - `Both of you were played by Morgan Freeman.` [S]: God (Evan Almighty) · Red (Shawshank) · Lucius Fox · Detective Somerset (Se7en)
 - `Both of you were played by Robert Pattinson.` [S]: Edward Cullen · Batman (The Batman) · Cedric Diggory · the Grey Heron
@@ -131,4 +140,4 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you are from Greek mythology.` [S]: Zeus · Hades · Medusa · Polyphemus · Pegasus · the Minotaur · Odysseus · Hercules · Orpheus
 - `Both of you are from the Bible.` [S]: Jesus · Moses · Noah · Goliath · Adam · Eve · Samson · Jonah
 - `Both of you are Argentine.` [S]: Messi · Maradona · Ricardo Darín · Lali · Bizarrap · Gustavo Cerati · Marcos (Nine Queens) · Mafalda · Pope Francis · Evita · Patoruzú · El Lobizón
-- `Both of you have "man" in your name.` [G]: Iron Man · Pac-Man · Gary Oldman · Spider-Man · Aquaman · Batman · Ant-Man · Nicole Kidman · the Michelin Man *(cap how many superheroes go in, or every pair turns out to be two heroes)*
+- ~~`Both of you have "man" in your name.`~~ [G]: Iron Man · Pac-Man · Gary Oldman · Spider-Man · Aquaman · Batman · Ant-Man · Nicole Kidman · the Michelin Man *(cap how many superheroes go in, or every pair turns out to be two heroes)*

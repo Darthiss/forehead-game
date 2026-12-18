@@ -15,94 +15,9 @@ const GROUPS = [
 
 
 
-  // ---- MASCOTS ----
-  {clue:"Both of your characters have one job: convincing kids that breakfast should taste like dessert.", pairs:[
-    ["Tony the Tiger","Coco the Monkey (Choco Krispis)"], ["Cookie Monster","Chester Cheetah"]
-  ]},
-  {clue:"Both of your characters have their face on the sign, not just the menu.", pairs:[
-    ["Ronald McDonald","The Burger King"], ["Colonel Sanders","Wendy"]
-  ]},
-  {clue:"Both of your characters are literally made out of the thing they're selling you.", pairs:[
-    ["The Michelin Man","Mr. Peanut"], ["Stay Puft Marshmallow Man","The Kool-Aid Man"]
-  ]},
-  {clue:"Both of your characters have one specific craving and absolutely no restraint about it.", pairs:[
-    ["Cookie Monster","Winnie the Pooh"], ["Homer Simpson","The Kool-Aid Man"]
-  ]},
 
-  // ---- ANIMALS ----
-  {clue:"Both of your characters don't have a single bone in their body, literally.", pairs:[
-    ["Octopus","Sea Urchin"], ["Jellyfish","Starfish"]
-  ]},
-  {clue:"Both of your characters have wings, but flying was never really in the cards.", pairs:[
-    ["Ostrich","Penguin"], ["Kiwi","Emu"]
-  ]},
-  {clue:"Both of your characters navigate the dark using sound, not sight.", pairs:[
-    ["Bat","Dolphin"], ["Whale","Bat"]
-  ]},
-  {clue:"Both of your characters can change the color of their skin faster than you'd expect.", pairs:[
-    ["Chameleon","Octopus"], ["Cuttlefish","Chameleon"]
-  ]},
-  {clue:"Both of your characters have an entire diet that's basically one plant, forever.", pairs:[
-    ["Koala","Panda"], ["Silkworm","Panda"]
-  ]},
-  {clue:"Both of your characters make touching them a genuinely bad idea.", pairs:[
-    ["Pufferfish","Sea Urchin"], ["Hedgehog","Porcupine"]
-  ]},
-  {clue:"Both of your characters have a color that's basically their whole personality.", pairs:[
-    ["Peacock","Chameleon"], ["Toucan","Mandrill"]
-  ]},
-  {clue:"Both of your characters make it clear nature was just improvising by the time they were made.", pairs:[
-    ["Platypus","Sea Urchin"], ["Aardvark","Naked Mole Rat"]
-  ]},
 
-  // ---- ACTORS ----
-  {clue:"Both of your characters have the word 'man' in their name.", pairs:[
-    ["Gary Oldman","Spider-Man"], ["Nicole Kidman","Aquaman"], ["Mandark","Gary Oldman"]
-  ]},
-  {clue:"Both of your characters gave the other their actual voice.", pairs:[
-    ["Tom Hanks","Woody"], ["Ellen DeGeneres","Dory"]
-  ]},
-  {clue:"Both of your characters make it genuinely hard to tell where the actor ends and the role begins.", pairs:[
-    ["Robert Downey Jr.","Tony Stark"], ["Hugh Jackman","Wolverine"]
-  ]},
-  {clue:"Both of your characters voice the other, and everyone always mentions it.", pairs:[
-    ["Dwayne Johnson","Maui"], ["Vin Diesel","Groot"]
-  ]},
-  {clue:"Both of your characters play the other in a very web-heavy franchise.", pairs:[
-    ["Zendaya","MJ"], ["Andrew Garfield","Peter Parker"]
-  ]},
-  {clue:"Both of your characters have personally saved humanity from the machines, more than once.", pairs:[
-    ["Keanu Reeves","Neo"], ["Arnold Schwarzenegger","The Terminator"]
-  ]},
-  {clue:"Both of your characters play a very deadly spy on screen.", pairs:[
-    ["Scarlett Johansson","Natasha Romanoff"], ["Daniel Craig","James Bond"]
-  ]},
-  {clue:"Both of your characters share a web-slinging connection: one does his own stunts, the other is entirely make-believe.", pairs:[
-    ["Tom Holland","Spider-Man"], ["Robert Pattinson","Batman"]
-  ]},
 
-  // ---- MUSICALS ----
-  {clue:"Both of your characters treat music as basically their whole love language, for better or worse.", pairs:[
-    ["The Phantom","Orpheus"], ["Christian (Moulin Rouge!)","Orpheus"]
-  ]},
-  {clue:"Both of your characters are caught between two very different men, and neither choice is simple.", pairs:[
-    ["Christine Daaé","Eurydice"], ["Maria","Eurydice"]
-  ]},
-  {clue:"Both of your characters have a past that keeps catching up no matter how far they run.", pairs:[
-    ["Jean Valjean","Hades"], ["Sweeney Todd","Hades"]
-  ]},
-  {clue:"Both of your characters loved someone who chose someone else, and it cost them everything.", pairs:[
-    ["Éponine","Kim"], ["Anita","Fantine"]
-  ]},
-  {clue:"Both of your characters knew their love story was never going to end well.", pairs:[
-    ["Tony","Orpheus"], ["Jack Dawson","Orpheus"]
-  ]},
-  {clue:"Both of your characters would rather keep her somewhere underground than risk losing her.", pairs:[
-    ["Hades","The Phantom"], ["Bluebeard","Hades"]
-  ]},
-  {clue:"Both of your characters are in a romance that everyone around them says is a terrible idea.", pairs:[
-    ["Maria","Christine Daaé"], ["Danny Zuko","Christine Daaé"]
-  ]},
 
   // ---- ARGENTINA ----
   {clue:"Both of your characters have a name that alone can make an entire stadium erupt.", pairs:[
@@ -713,6 +628,52 @@ const CHARACTERS = {
   "Usain Bolt":     { from: "athletics" },
   "Cheetah":        { from: "the animal kingdom", u: false },
 
+  // ---- Added in Phase 2.3 (mascots, animals, actors, musicals) ----
+  "Ronald McDonald": { from: "McDonald's" },
+  "The Michelin Man": { from: "Michelin ads", wiki: "Michelin Man" },
+  "Mr. Peanut":     { from: "Planters ads" },
+  "Duff Man":       { from: "The Simpsons", wiki: "Duffman" },
+  "Stay Puft Marshmallow Man": { from: "Ghostbusters", wiki: "Ghostbusters" },
+  "Snail":          { from: "the animal kingdom", u: false },
+  "Earthworm":      { from: "the animal kingdom", u: false },
+  "Porcupine":      { from: "the animal kingdom", u: false },
+  "Pufferfish":     { from: "the animal kingdom", u: false, wiki: "Tetraodontidae" },
+  "Ostrich":        { from: "the animal kingdom", u: false },
+  "Kiwi":           { from: "the animal kingdom", u: false, wiki: "Kiwi (bird)" },
+  "Emu":            { from: "the animal kingdom", u: false },
+  "Dodo":           { from: "the animal kingdom", u: false },
+  "Mole":           { from: "the animal kingdom", u: false, wiki: "Mole (animal)" },
+  "Stegosaurus":    { from: "prehistory", u: false },
+  "Mumble":         { from: "Happy Feet", wiki: "Happy Feet" },
+  "Skipper":        { from: "Madagascar", wiki: "Penguins of Madagascar" },
+  "Kevin":          { from: "Up", wiki: "Up (2009 film)" },
+  "Flubber":        { from: "Flubber", wiki: "Flubber (film)" },
+  "Bowser":         { from: "Super Mario", u: "Nintendo" },
+  "Gary Oldman":    { from: "Hollywood", u: false },
+  "Nicole Kidman":  { from: "Hollywood", u: false },
+  "The Tin Man":    { from: "The Wizard of Oz", wiki: "Tin Woodman" },
+  "The Elephant Man": { from: "The Elephant Man", wiki: "The Elephant Man (1980 film)" },
+  "Jean Valjean":   { from: "Les Misérables" },
+  "Fantine":        { from: "Les Misérables" },
+  "Sweeney Todd":   { from: "Sweeney Todd" },
+  "Andy Dufresne":  { from: "The Shawshank Redemption", wiki: "The Shawshank Redemption" },
+  "Sirius Black":   { from: "Harry Potter", u: "Wizarding World" },
+  "Hannibal Lecter": { from: "The Silence of the Lambs" },
+  "Pennywise":      { from: "It" },
+  "Mr. Fox":        { from: "Fantastic Mr. Fox", wiki: "Fantastic Mr. Fox (film)" },
+  "Jack Dawson":    { from: "Titanic", wiki: "Titanic (1997 film)" },
+  "Bob Ross":       { from: "The Joy of Painting" },
+  "Vincent van Gogh": { from: "the art world", u: false },
+  "Frida Kahlo":    { from: "the art world", u: false },
+  "Pablo Picasso":  { from: "the art world", u: false },
+  "Leonardo da Vinci": { from: "the art world", u: false },
+  "Edward Scissorhands": { from: "Edward Scissorhands" },
+  "Victor Van Dort": { from: "Corpse Bride", wiki: "Corpse Bride" },
+  "Rango":          { from: "Rango", wiki: "Rango (2011 film)" },
+  "Teddy Roosevelt": { from: "Night at the Museum", wiki: "Night at the Museum" },
+  "Alan Parrish":   { from: "Jumanji", wiki: "Jumanji" },
+  "Fender":         { from: "Robots", wiki: "Robots (2005 film)" },
+
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
@@ -854,7 +815,7 @@ const CATEGORIES = [
               "Bob Belcher", "Zeus", "King Triton", "Bandit", "Phil Dunphy"] },
   { id: "moms", kind: "generic", clue: "Both of you are moms.",
     members: ["Elastigirl", "Marge Simpson", "Molly Weasley", "Linda Belcher", "Morticia Addams", "Sarah Connor",
-              "Joyce Byers", "Cersei Lannister", "Gloria Pritchett", "Mrs. Potts", "Queen Elinor"] },
+              "Joyce Byers", "Cersei Lannister", "Gloria Pritchett", "Mrs. Potts", "Queen Elinor", "Fantine"] },
   { id: "wear-mask", kind: "generic", clue: "Both of you wear a mask.",
     members: ["Batman", "Bane", "Spider-Man", "Daredevil", "Darth Vader", "Kylo Ren", "Ghostface", "The Phantom",
               "Mr. Incredible"] },
@@ -884,6 +845,32 @@ const CATEGORIES = [
   { id: "play-guitar", kind: "specific", clue: "Both of you play the guitar.",
     members: ["Phoebe Buffay", "Dewey Finn", "Miguel", "Marty McFly", "Elvis Presley", "Gustavo Cerati",
               "Jimi Hendrix"] },
+  // Phase 2.3: rewritten or merged from the mascot, animal, actor and musical groups (see docs/AUDIT.md).
+  { id: "mascots", kind: "specific", clue: "Both of you are mascots.",
+    members: ["Ronald McDonald", "The Michelin Man", "Mr. Peanut", "Green M&M", "Leo the MGM Lion", "Duff Man",
+              "Stay Puft Marshmallow Man"] },
+  { id: "no-bones", kind: "generic", clue: "Both of you have no bones.",
+    members: ["Octopus", "Jellyfish", "Sea urchin", "Snail", "Earthworm", "SpongeBob SquarePants", "Patrick Star",
+              "B.O.B.", "Flubber"] },
+  { id: "birds-cant-fly", kind: "specific", clue: "Both of you are birds that can't fly.",
+    members: ["Ostrich", "Kiwi", "Emu", "Dodo", "Mumble", "Skipper", "Kevin"] },
+  { id: "spikes", kind: "generic", clue: "Both of you have spikes.",
+    members: ["Sea urchin", "Porcupine", "Pufferfish", "Stegosaurus", "Sonic", "Bowser", "Godzilla"] },
+  { id: "man-in-name", kind: "generic", clue: "Both of you have \"man\" in your name.",
+    members: ["Pac-Man", "Spider-Man", "Iron Man", "Batman", "Aquaman", "Gary Oldman", "Nicole Kidman",
+              "The Michelin Man", "The Tin Man", "The Elephant Man"] },
+  { id: "been-to-prison", kind: "specific", clue: "Both of you have been to prison.",
+    members: ["Jean Valjean", "Sweeney Todd", "Andy Dufresne", "Sirius Black", "Hannibal Lecter", "Frank Abagnale",
+              "Loki", "Luke Cage"] },
+  { id: "live-underground", kind: "specific", clue: "Both of you live underground.",
+    members: ["The Phantom", "Hades", "Splinter", "Gollum", "Pennywise", "Mr. Fox", "Mole", "Earthworm"] },
+  { id: "painters", kind: "specific", clue: "Both of you are painters.",
+    members: ["Jack Dawson", "Rapunzel", "Bob Ross", "Vincent van Gogh", "Frida Kahlo", "Pablo Picasso",
+              "Leonardo da Vinci"] },
+  { id: "played-by-depp", kind: "specific", clue: "Both of you were played by Johnny Depp.",
+    members: ["Jack Sparrow", "Willy Wonka", "Edward Scissorhands", "Sweeney Todd", "Victor Van Dort", "Rango"] },
+  { id: "played-by-williams", kind: "specific", clue: "Both of you were played by Robin Williams.",
+    members: ["The Genie", "Mrs. Doubtfire", "John Keating", "Teddy Roosevelt", "Alan Parrish", "Fender"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
