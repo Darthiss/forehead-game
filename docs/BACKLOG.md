@@ -226,13 +226,11 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Open questions (for the user)
 
-Add "does the player know X?" doubts here as they come up.
-
-- **Video games (from 2.2):** do you know any of these? Yoshi (Mario) · Nathan Drake (Uncharted) · Geralt (The Witcher) · Solid Snake (Metal Gear) · Ezio (Assassin's Creed) · Agent 47 (Hitman) · Arthur Morgan (Red Dead Redemption 2) · Samus Aran (Metroid). Each one you know can go back in (eat a lot, explorers, wear a mask...).
-- **Mascots (from 2.3):** do you know Colonel Sanders (KFC), the Burger King, Wendy (Wendy's), Chester Cheetah (Cheetos) or Coco the Monkey (Choco Krispis)? The ones you know can join "Both of you are mascots."
+*None open.* Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user answered the open questions. **Not known:** Geralt, Arthur Morgan, Samus, Coco the Monkey (now under "Not known" in SOURCES). The rest of both lists counts as known, so Yoshi (eat a lot, dinosaurs), Nathan Drake (explorers), Solid Snake (spies), Ezio, Agent 47 (bald), Colonel Sanders (glasses), the Burger King (kings), Wendy and Chester Cheetah (big cats) joined the deck, all of them in video games or mascots too. Then the user OK'd merging `engine-v2` into `main`.
 - **2026-12-18:** Phase 2's migration is finished: all 141 legacy groups are audited in AUDIT.md and the deck reaches its targets for categories (87), pairs (3,081) and clue length. The weak spot left is characters in only one category (69%), which is what Phase 3 grows. 2.2–2.4b are on `engine-v2` only; they go live when the user OKs a merge to `main`.
 - **2026-12-18:** 2.2: video-game characters outside SOURCES (the user's list plus the six games they added) are left out rather than guessed; the famous ones are under Open questions. The players' sitcoms (Friends, The Big Bang Theory, Modern Family) now feed literal categories like moms, dads and work in a restaurant.
 - **2026-12-18:** Look: direction A, **always dark**, whole uncropped photos, and the **"game show" palette (charcoal, cream, red)**. The user dislikes busy palettes ("too many colours"), so new UI keeps to those three plus black outlines.

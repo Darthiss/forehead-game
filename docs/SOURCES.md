@@ -78,7 +78,8 @@ Only titles with recognisable characters. Studio groupings matter because studio
 - **Childhood TV:** The Simpsons · Pokémon · LazyTown · Bob the Builder · Looney Tunes · SpongeBob SquarePants · Scooby-Doo · Teletubbies · Dexter's Laboratory · Courage the Cowardly Dog · Tom and Jerry · Mickey & friends · Barney
 - **Video games:** Mario, Luigi, Bowser, Peach · Link · Sonic · Pac-Man · Kirby · Pikachu · Lara Croft · Master Chief · Crash Bandicoot (confirmed by the user) · Spyro · Among Us
 - **Video games the user added (2026-12-18):** The Last of Us (Joel, Ellie, the Clickers) · Control (Jesse Faden) · Alan Wake · Portal (GLaDOS, Chell, Wheatley) · God of War (Kratos, Atreus)
-- **Mascots:** Ronald McDonald · the Michelin Man · Mr. Peanut · the M&M's
+- **Video games confirmed known (2026-12-18):** Yoshi · Nathan Drake (Uncharted) · Solid Snake (Metal Gear) · Ezio (Assassin's Creed) · Agent 47 (Hitman)
+- **Mascots:** Ronald McDonald · the Michelin Man · Mr. Peanut · the M&M's · Colonel Sanders · the Burger King · Wendy · Chester Cheetah (confirmed 2026-12-18)
 - **Myth and religion:** Greek gods and monsters (Zeus, Hades, Medusa, Polyphemus, Pegasus, the Minotaur) · Norse gods · Bible figures (Jesus, Moses, Noah, Goliath, Adam and Eve)
 - **Real animals:** sea urchin, seahorse, octopus, platypus, sloth, penguin, chameleon...
 - **Argentina (in the current deck):** Messi, Maradona, Di María, Batistuta · Cerati, Charly García, Fito Páez, Calamaro · Darín, Francella · Susana Giménez, Mirtha Legrand, Tinelli · Lali, Tini, Emilia, María Becerra, Duki, Bizarrap, Trueno, Nicki Nicole
@@ -97,3 +98,5 @@ The user checked this file on 2026-12-18 and doesn't know these. Keep them out o
 - **Tony the Tiger**
 - **The Kool-Aid Man**
 - **Nancy Drew** (removed from detectives on 2026-12-18)
+- **Geralt** (The Witcher), **Arthur Morgan** (Red Dead Redemption 2), **Samus Aran** (Metroid): answered 2026-12-18
+- **Coco the Monkey** (Choco Krispis): answered 2026-12-18
