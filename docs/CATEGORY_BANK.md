@@ -19,14 +19,17 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are vampires.`~~ [S]: Dracula (Hotel Transylvania) · Edward Cullen · Mavis (Hotel Transylvania) · Nosferatu · Remmick (Sinners) · Blade
 - ~~`Both of you are ghosts.`~~ [S]: Casper · Beetlejuice · Moaning Myrtle · Slimer · Danny Phantom · Jacob Marley · Obi-Wan's Force ghost
 - ~~`Both of you are gods.`~~ [S]: Zeus · Hades (Hercules) · Thor · Loki · Khonshu (Moon Knight) · Maui · Kratos · Anubis
-- `Both of you were real people.` [S]: Oppenheimer · Alan Turing · Mark Zuckerberg · Frank Abagnale · Alexander Hamilton · P.T. Barnum · Teddy Roosevelt · Robbie Williams · Messi · Jesus · Moses
+- ~~`Both of you were real people.`~~ *(shipped as `are real people`)* [S]: Oppenheimer · Alan Turing · Mark Zuckerberg · Frank Abagnale · Alexander Hamilton · P.T. Barnum · Teddy Roosevelt · Robbie Williams · Messi · Jesus · Moses
 - ~~`Both of you are dogs.`~~ [S]: Scooby-Doo · Snoopy · Bluey · Dug (Up) · Bolt · Goofy · Slinky · Lady · Odie · Jake the Dog
 - ~~`Both of you are cats.`~~ [S]: Garfield · Puss in Boots · Gumball · Tom · the Cheshire Cat · Hello Kitty · the cat from Flow
-- `Both of you are bears.` [S]: Winnie the Pooh · Paddington · Baloo · Grizz / Panda / Ice Bear · Kenai (Brother Bear) · Boog (Open Season) · Po · Lotso
-- `Both of you are birds.` [S]: Mordecai · Heihei · Kevin (Up) · Zazu · Iago · Hedwig · Red (Angry Birds) · Mumble (Happy Feet) · Chicken Little · Tuca · Piper · the Grey Heron
+- ~~`Both of you are bears.`~~ [S]: Winnie the Pooh · Paddington · Baloo · Grizz / Panda / Ice Bear · Kenai (Brother Bear) · Boog (Open Season) · Po · Lotso
+- ~~`Both of you are birds.`~~ [S]: Mordecai · Heihei · Kevin (Up) · Zazu · Iago · Hedwig · Red (Angry Birds) · Mumble (Happy Feet) · Chicken Little · Tuca · Piper · the Grey Heron
 - ~~`Both of you are rodents.`~~ *(shipped as `are mice or rats`)* [S]: Remy · Mickey Mouse · Jerry · Stuart Little · Scrat · Alvin · Hammy (Over the Hedge) · Speedy Gonzales
-- `Both of you are monkeys or apes.` [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong
-- `Both of you are horses.` [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
+- ~~`Both of you are monkeys or apes.`~~ [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong
+- ~~`Both of you are horses.`~~ [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
+- ~~`Both of you are insects.`~~ [S]: Barry B. Benson · Flik · Jiminy Cricket · Mantis · the Caterpillar · Ray (The Princess and the Frog)
+- ~~`Both of you are pigs.`~~ [S]: Miss Piggy · Pumbaa · Hamm · Porky Pig · Piglet · Spider-Pig
+- `Both of you are elephants.` [S]: Dumbo · Manny (Ice Age) · Colonel Hathi *(needs more)*
 - ~~`Both of you are talking objects.`~~ [S]: the Sorting Hat · Backpack · Mr. Potato Head · Mrs. Potts · Lumière · the Magic Mirror · Forky
 - ~~`Both of you are pets.`~~ [S]: Darwin · Perry · Scooby-Doo · Pascal · Hedwig · Abu · Gary · Santa's Little Helper · Garfield
 - ~~`Both of you are dragons.`~~ [S]: Mushu · Toothless · Spyro · Dragon (Shrek) · Drogon · Haku

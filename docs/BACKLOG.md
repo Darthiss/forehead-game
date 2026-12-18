@@ -190,12 +190,17 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 
 Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per batch. Strike each one through in the bank when it ships. Keep roughly ⅓ generic.
 
-- [ ] **3.1** Kinds of being: robots, aliens, vampires, ghosts, gods, giants, real people, dogs, cats, bears, birds, rodents, apes, horses, underwater.
-- [ ] **3.2** Titles and jobs: princesses, kings & queens, healers, teachers, lawyers, detectives, cops, cooks, scientists, musicians, soldiers, thieves, bosses, dads, orphans.
-- [ ] **3.3** Body and look: four fingers, bald, blue, green, red hair, glasses, mustache, beard, mask, cape, hat, scar, missing a body part, one eye, extra arms, tail, antennae, pointy ears.
-- [ ] **3.4** Powers and story events: fly, invisible, super strong, magic, turned into an animal, came back from the dead, prison, frozen for years, been to space, twin, London, New York, castle.
-- [ ] **3.5** Habits: eat a lot, disguises, never talk, grumpy, lazy, clumsy.
-- [ ] **3.6** Meta: DreamWorks, Pixar, Ghibli, stop-motion, musicals, video games, "played by" (6–10 actors), Greek myth, Bible, Argentine.
+- [x] **3.1** Kinds of being: robots, aliens, vampires, ghosts, gods, giants, real people, dogs, cats, bears, birds, rodents, apes, horses, underwater.
+  - *Done 2026-12-18:* Phase 2 had already shipped robots, aliens, vampires, ghosts, gods, giants, dogs, cats, mice or rats and both underwater clues (plus big cats, monsters, toys, puppets, dinosaurs, dragons, pets, mythical creatures, birds that can't fly, talking objects, mascots). 3.1 adds the rest: **real people, bears, birds, monkeys or apes, horses**, plus **insects** and **pigs**.
+  - Tagging pass: 29 characters who were in only one category got a second one (Bandit and Santa's Little Helper are dogs, Pennywise, Randall, Nessie and Medusa are monsters, King Louie is a king, Paddington wears a hat, Iago is a henchman...).
+  - Kept apart: Donkey Kong is out of monkeys, because King Kong would give him away. No real polar bear next to Ice Bear.
+  - Pictures: 558/558 after fixing 6 titles. Marcel uses a photo of a capuchin monkey; Shadowfax uses the Two Towers poster.
+  - Scoreboard: 94 categories (24 generic = 26%), 558 characters (214 in 2+ = 38%, up from 32%), 3728 pairs, 94/94 clues ≤ 8 words. Deck code **SPLJ**. Dealing tests pass.
+- [ ] **3.2** Titles and jobs. *Already shipped:* princesses, kings, healers, teachers, detectives, scientists, thieves, dads, moms, spies, henchmen, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, guitar, piano. *Left:* queens, lawyers, cops, soldiers, bosses, orphans, servants, pilots.
+- [ ] **3.3** Body and look (mostly generic, so it lifts the generic share). *Already shipped:* four fingers, bald, blue, green, glasses, mask, hat, one eye, stripes, gloves, spikes, no bones, round. *Left:* red hair, mustache, beard, cape, scar, missing a body part, extra arms, tail, antennae, pointy ears.
+- [ ] **3.4** Powers and story events. *Already shipped:* fly, invisible, super strong, magic, prison, cursed, see the future, never grow old, changed name, adopted, survive the apocalypse, chosen one, rescue a princess, live underground. *Left:* turned into an animal, came back from the dead, frozen for years, been to space, twin, London, New York, castle, move things with your mind.
+- [ ] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
+- [ ] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
 
 ## Phase 4: Coverage pass by source
 
