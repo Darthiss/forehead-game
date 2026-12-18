@@ -1,6 +1,6 @@
 # Backlog and roadmap
 
-**Current phase: 2, Migrate the legacy deck** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
+**Current phase: 2, Migrate the legacy deck, add feedback, go live** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
 
 ## North star
 
@@ -90,7 +90,7 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   - Page fix found on the way: the picture frame now appears only once the image has actually loaded (`onload`) and hides on error, so a slow or broken image never shows a broken box. Tested in headless Edge (stale, none, and broken cases, plus a real picture).
   - Rule of thumb for `wiki`: the character's own article first, then a group picture ("List of … characters"), then the film poster. Avoid logos and book covers.
 
-## Phase 2: Migrate and rewrite the legacy deck
+## Phase 2: Migrate the legacy deck, add feedback, go live
 
 For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **MERGE** (its characters join another category), or **DROP** (vibes, giveaway, or relationship clue). Log one line per group in `docs/AUDIT.md` (`legacy clue → decision → category id`) so the user can overrule. Well-known characters from dropped groups still go into `CHARACTERS` to be tagged later.
 
@@ -101,12 +101,36 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Pictures: 222/222 found by `check-images.js` after fixing 23 titles. Characters without their own article use their film's poster, and the Professor uses a photo of Álvaro Morte, who plays him.
   - Scoreboard: 27 categories (5 generic = 19%), 222 characters (33 in 2+), 1,193 pairs, 27/27 clues ≤ 8 words, 121 legacy groups left. Deck code **M3DP**.
 - [ ] **2.1b** Audit legacy groups 21–40 (the rest of the unlabelled block). Plan: gods, cats, never grow old, mice and rats, adopted, lazy, wear gloves, spies, aliens, wear stripes, dogs, henchmen, scientists, babies, bald.
+- [x] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
+  - *Done 2026-12-18:* the Reveal step now says the clue is "true for both characters (like 'Both of you are giants.')", and a new step says the two characters always come from different movies, shows or games, so players don't waste questions on the partner's franchise. Checked in headless Edge: the text renders and there are no errors.
+
+**Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
+
+- [ ] **2.6 In-game feedback** (the user's top request). After each round, both phones can rate it in one or two taps, so every playtest tells us which clues and characters work.
+  - On the reveal screen, under the character, add a small "Rate this round" strip to use once the round is over:
+    - **Fun:** 👍 / 😐 / 👎.
+    - **Guessing mine was:** too easy / just right / too hard / gave up.
+    - **Didn't know them:** the player didn't recognise the character they were shown.
+    - **Clue doesn't fit:** the clue isn't plainly true for that character.
+  - Save to `localStorage`, one entry per secret word + round + role, so tapping again updates it. Each entry holds the time, the deck code, the secret word, the round, the role, the clue, the character shown, and the ratings.
+  - Add "Send feedback (N rounds)" to the setup screen. It uses `navigator.share` where available (WhatsApp, Notes…), otherwise the clipboard, otherwise a text box to select. The text has one line per round, written to be pasted into a chat with Claude or into PLAYTEST.md. Add a "Clear" button with a confirm.
+  - Add `tools/feedback.js`, which reads pasted feedback, uses `deal()` to work out each player's own character (the phone never shows it), and summarises by category and by character. Examples: "giants: 3 rounds, all fun, 1 too easy", "didn't know: Hondo Ohnaka ×2". The results go into PLAYTEST.md and from there into the deck.
+  - Rules: the page must never show a player their own character, and dealing must never read storage (both are hard rules). The deck code doesn't change, because UI code isn't part of it.
+- [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
+- [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
+  - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:
+    - **Party game:** bold, saturated colours, chunky rounded cards, big playful type, the clue as a sticker.
+    - **Late-night show:** a deep dark background with soft aurora gradients, glassy cards, and a neon accent on the clue.
+    - **Trading card:** the partner's character as a collectible card, with the photo full-bleed, "from X" on a ribbon and the clue as the title bar. The card flips over on Reveal.
+  - Whichever direction wins:
+    - The reveal becomes an event: a card flip or slide-up, and a short vibration where the phone supports it.
+    - The photo is the hero, and the clue is big and comes first.
+    - "How it works" folds away after the first game, the round stepper gets big +/− buttons, and the feedback strip from 2.6 is restyled to match.
+    - Follow the system light/dark mode and `prefers-reduced-motion`. Leave room for the iPhone notch, and set `theme-color` so the browser bar matches.
+  - Constraints: plain CSS, no frameworks and no CDNs. A self-hosted font file in the repo is fine. It must work on mobile Safari and Chrome, and dealing must not change, so the deck code stays the same.
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
-- [x] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
-  - *Done 2026-12-18:* the Reveal step now says the clue is "true for both characters (like \"Both of you are giants.\")", and a new step says the two characters always come from different movies, shows or games, so players don't waste questions on the partner's franchise. Checked in headless Edge: the text renders and there are no errors.
-- [ ] **2.6** Reach ≥ 40 categories that pass `validate.js`. Read 30 rounds with `deal.js`, then ask the user to playtest. Once they're happy, Engine v2 goes live.
 
 ## Phase 3: Category expansion (the main content engine)
 
@@ -136,7 +160,8 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 - [ ] Don't deal the same character twice in a session (deterministically re-derive the earlier rounds and skip their characters).
 - [ ] Difficulty toggle: generic / specific / mixed.
 - [ ] "Reveal mine" button after giving up (with a confirm tap).
-- [ ] Quick in-game feedback (👍 / too easy / too hard / didn't know them) saved to localStorage, plus a "copy feedback" button that pastes into PLAYTEST.md. This closes the loop on fun.
+- [x] ~~Quick in-game feedback~~: moved up to **2.6** at the user's request (2026-12-18).
+- [x] ~~UI redesign~~: added as **2.8** at the user's request (2026-12-18).
 - [ ] Better image fallback (initials or emoji) plus a manual `img` override.
 - [ ] Spanish UI and clues, if wanted.
 - [ ] Offline / PWA so it works with no signal.
@@ -150,6 +175,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Decision log
 
+- **2026-12-18:** The user asked for **in-game feedback** ("so after a few rounds you know what we liked, and how easy it was"), a **UI refresh** (a contemporary 2026/27 look), and **commit + push** as work goes on. New order: 2.1b → 2.6 feedback → 2.7 go live → 2.8 UI refresh → 2.2–2.4. `engine-v2` is now on GitHub. `main`, which serves the live game, is untouched until 2.7.
 - **2026-12-18:** The user checked SOURCES. They **don't know** Sesame Street, Peppa Pig, Freddy Fazbear, Tony the Tiger or the Kool-Aid Man; these are now listed under "Not known" in SOURCES. They **added** The Last of Us, Crash Bandicoot, Control, Alan Wake, Portal and God of War. Everything they don't know is American kids' TV or an American ad mascot, so later batches avoid that kind of pick (2.1b drops Mr. Clean, Felix the Cat, the Cat in the Hat and Krypto) and use the names they grew up with in Argentina (Wally, not Waldo).
 - **2026-12-18:** The user answered the first round of questions:
   - The game stays **in English**.
