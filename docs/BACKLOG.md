@@ -49,7 +49,7 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
 - [x] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version. Now that the content lives in `deck.js`, a phone can cache it separately from the page, so consider adding a `?v=` suffix to the script tags as well.
   - *Done 2026-12-18:* `deckCode(deck)` in game.js hashes the deck data **plus the source of the dealing functions**, so it changes when either changes. CRLF/LF is normalised, so a Windows checkout and the live site agree (checked). The alphabet has no I/O/0/1. The code is shown under the Reveal button and in `tools/deal.js`'s header. Current code: **NLHR**.
   - *Decided against `?v=`:* GitHub Pages caches files for 10 minutes (`max-age=600`, checked on the live site). The deck code makes a mismatch visible and a reload fixes it, so manual version bumps aren't worth the risk of forgetting one.
-- [ ] **0.5 Bug: stale image.** `fetchCharacterImage()` doesn't cancel or ignore older requests. If you go back and reveal again quickly, a slow response from the *previous* reveal can show the wrong picture under the current name, which can also leak the earlier round's character. Found while checking 0.2 in headless Edge. Fix: keep a request counter and ignore any response that isn't the latest.
+- [x] **0.5 Bug: stale image.** `fetchCharacterImage()` doesn't cancel or ignore older requests. If you go back and reveal again quickly, a slow response from the *previous* reveal can show the wrong picture under the current name, which can also leak the earlier round's character. Found while checking 0.2 in headless Edge. Fix: keep a request counter and ignore any response that isn't the latest.
   - *Done 2026-12-18:* `fetchCharacterImage()` takes a ticket, and only the latest ticket may touch the image. In headless Edge with a controlled fake `fetch`, the bug reproduced before the fix (Patrick Star showed round 1's picture) and both race cases pass after it. Real Wikipedia pictures still load, and the 400-deal baseline is unchanged.
 
 ## Phase 1: Engine v2 (the new data model)
@@ -94,7 +94,13 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
 
 For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **MERGE** (its characters join another category), or **DROP** (vibes, giveaway, or relationship clue). Log one line per group in `docs/AUDIT.md` (`legacy clue → decision → category id`) so the user can overrule. Well-known characters from dropped groups still go into `CHARACTERS` to be tagged later.
 
-- [ ] **2.1** Audit the unlabelled first block (fantasy, cartoons, mixed: about 40 groups).
+- [x] **2.1a** Audit legacy groups 1–20 (the first half of the unlabelled block).
+  - *Done 2026-12-18:* every group has a row in [AUDIT.md](AUDIT.md). 19 new categories: magic, live underwater, rich, green, vampires, big cats, super strong, pirates, detectives, teachers, changed your name, thieves, ghosts, monsters, toys, puppets, robots, never talk, video games. Princesses gained Cinderella, Snow White, Aurora and Rapunzel.
+  - Applied the user's source check (see the decision log). The characters they don't know are gone; Mavis and Billy the Puppet keep vampires and puppets at 6. Their games went where they fit: Ellie, Kratos, Alan Wake, Jesse Faden and GLaDOS in video games, GLaDOS in robots, and Chell and Link in never talk.
+  - Two leaks found reading rounds: Mavis would pair with her dad Dracula, and Kratos (son of Zeus in his games) with the Greek gods coming in 2.1b. Both now share a world (`u`) with their family, so they are never paired.
+  - Pictures: 222/222 found by `check-images.js` after fixing 23 titles. Characters without their own article use their film's poster, and the Professor uses a photo of Álvaro Morte, who plays him.
+  - Scoreboard: 27 categories (5 generic = 19%), 222 characters (33 in 2+), 1,193 pairs, 27/27 clues ≤ 8 words, 121 legacy groups left. Deck code **M3DP**.
+- [ ] **2.1b** Audit legacy groups 21–40 (the rest of the unlabelled block). Plan: gods, cats, never grow old, mice and rats, adopted, lazy, wear gloves, spies, aliens, wear stripes, dogs, henchmen, scientists, babies, bald.
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
@@ -143,6 +149,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Decision log
 
+- **2026-12-18:** The user checked SOURCES. They **don't know** Sesame Street, Peppa Pig, Freddy Fazbear, Tony the Tiger or the Kool-Aid Man; these are now listed under "Not known" in SOURCES. They **added** The Last of Us, Crash Bandicoot, Control, Alan Wake, Portal and God of War. Everything they don't know is American kids' TV or an American ad mascot, so later batches avoid that kind of pick (2.1b drops Mr. Clean, Felix the Cat, the Cat in the Hat and Krypto) and use the names they grew up with in Argentina (Wally, not Waldo).
 - **2026-12-18:** The user answered the first round of questions:
   - The game stays **in English**.
   - Real people and fictional characters **can share a category**.

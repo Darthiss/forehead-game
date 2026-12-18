@@ -75,9 +75,10 @@ Only titles with recognisable characters. Studio groupings matter because studio
 
 ## Beyond the lists (known, but not watched-listed)
 
-- **Childhood TV:** The Simpsons · Pokémon · LazyTown · Bob the Builder · Sesame Street · Looney Tunes · SpongeBob SquarePants · Scooby-Doo · Teletubbies · Dexter's Laboratory · Courage the Cowardly Dog · Tom and Jerry · Mickey & friends · Peppa Pig · Barney
-- **Video games:** Mario, Luigi, Bowser, Peach · Link · Sonic · Pac-Man · Kirby · Pikachu · Lara Croft · Master Chief · Crash · Spyro · Freddy Fazbear · Among Us
-- **Mascots:** Tony the Tiger · Ronald McDonald · the Michelin Man · Mr. Peanut · the Kool-Aid Man · the M&M's
+- **Childhood TV:** The Simpsons · Pokémon · LazyTown · Bob the Builder · Looney Tunes · SpongeBob SquarePants · Scooby-Doo · Teletubbies · Dexter's Laboratory · Courage the Cowardly Dog · Tom and Jerry · Mickey & friends · Barney
+- **Video games:** Mario, Luigi, Bowser, Peach · Link · Sonic · Pac-Man · Kirby · Pikachu · Lara Croft · Master Chief · Crash Bandicoot (confirmed by the user) · Spyro · Among Us
+- **Video games the user added (2026-12-18):** The Last of Us (Joel, Ellie, the Clickers) · Control (Jesse Faden) · Alan Wake · Portal (GLaDOS, Chell, Wheatley) · God of War (Kratos, Atreus)
+- **Mascots:** Ronald McDonald · the Michelin Man · Mr. Peanut · the M&M's
 - **Myth and religion:** Greek gods and monsters (Zeus, Hades, Medusa, Polyphemus, Pegasus, the Minotaur) · Norse gods · Bible figures (Jesus, Moses, Noah, Goliath, Adam and Eve)
 - **Real animals:** sea urchin, seahorse, octopus, platypus, sloth, penguin, chameleon...
 - **Argentina (in the current deck):** Messi, Maradona, Di María, Batistuta · Cerati, Charly García, Fito Páez, Calamaro · Darín, Francella · Susana Giménez, Mirtha Legrand, Tinelli · Lali, Tini, Emilia, María Becerra, Duki, Bizarrap, Trueno, Nicki Nicole
@@ -85,3 +86,13 @@ Only titles with recognisable characters. Studio groupings matter because studio
   - Pop characters: Mafalda · Patoruzú · Manuelita · Topo Gigio · El Eternauta · El Chavo del 8 & co. · El Chapulín Colorado
   - Folk legends: El Lobizón (werewolf) · El Pombero · La Luz Mala · La Llorona · El Familiar
   - Real figures: Pope Francis · Evita · Che Guevara · San Martín
+
+## Not known: don't use
+
+The user checked this file on 2026-12-18 and doesn't know these. Keep them out of `CHARACTERS`; the legacy groups that use them get dropped or recast during Phase 2.
+
+- **Sesame Street**, all of it: Elmo, Cookie Monster, Count von Count, Big Bird, Bert & Ernie, Oscar the Grouch
+- **Peppa Pig**
+- **Freddy Fazbear** (Five Nights at Freddy's)
+- **Tony the Tiger**
+- **The Kool-Aid Man**

@@ -57,7 +57,7 @@ The user asked for clues that are "sometimes more generic", so don't let the dec
 ## 5. Pairing rules (enforced in code from Phase 1)
 
 1. **Different universe.** Each character has a `from` (and optionally a `u` universe override). Shared universes: all Marvel = `Marvel`, all Star Wars = `Star Wars`, Harry Potter + Fantastic Beasts = `Wizarding World`, Shrek + Puss in Boots = `Shrek`, Mario/Zelda/etc. = `Nintendo`, and so on.
-2. **No duos, rivals, family, or actor-and-role**, even across universes.
+2. **No duos, rivals, family, or actor-and-role**, even across universes. When two members of one category are linked like that but come from different works, give one of them the other's world as `u` so the code never pairs them. Examples: Mavis (Hotel Transylvania) has `u: "Dracula"` because Dracula is her dad, and Kratos (God of War) has `u: "Greek mythology"` because he is Zeus's son.
 3. **Meta categories** (studio, actor, author, mythology) still pick members from *different films or shows*.
 4. **No single "canonical" answer.** If the clue makes everyone think of one character first, either drop that character from the category or broaden the clue.
 5. **Mix types where possible:** animal + cartoon, real person + fictional, god + sitcom character, video game + musical.

@@ -11,66 +11,6 @@
 // Each entry is a shared CLUE plus a pool of at least 2 character pairs that fit it.
 // A pair is a [nameA, nameB] tuple.
 const GROUPS = [
-  {clue:"Both of your characters bend reality a little whenever they show up.", pairs:[
-    ["Harry Potter","Gandalf"], ["Doctor Strange","Merlin"]
-  ]},
-  {clue:"Both of your characters have never needed a swimsuit.", pairs:[
-    ["Ariel","Nemo"], ["Flounder","Dory"]
-  ]},
-  {clue:"Both of your characters have money that solves problems most people can't even imagine having.", pairs:[
-    ["Batman","Iron Man"], ["Scrooge McDuck","Mr. Burns"]
-  ]},
-  {clue:"Both of your characters are green from head to toe, whether they like it or not.", pairs:[
-    ["Shrek","Hulk"], ["Green M&M","Yoda"]
-  ]},
-  {clue:"Both of your characters turn everything ice-cold the moment they touch it.", pairs:[
-    ["Elsa","Jack Frost"], ["Mr. Freeze","Iceman"]
-  ]},
-  {clue:"Both of your characters avoid daylight and have a taste for blood.", pairs:[
-    ["Dracula","Edward Cullen"], ["Blade","Nosferatu"]
-  ]},
-  {clue:"Both of your characters were born to rule, with a mane to prove it.", pairs:[
-    ["Simba","Aslan"], ["Alex the Lion","Leo the MGM Lion"]
-  ]},
-  {clue:"Both of your characters have a parent who definitely wasn't human, and the strength shows it.", pairs:[
-    ["Thor","Hercules"], ["Perseus","Achilles"], ["Wonder Woman","Hercules"]
-  ]},
-  {clue:"Both of your characters could have a peg leg, a parrot, or a reputation nobody wants to test.", pairs:[
-    ["Jack Sparrow","Long John Silver"], ["Captain Hook","Blackbeard"]
-  ]},
-  {clue:"Both of your characters always unmask the culprit by the end.", pairs:[
-    ["Sherlock Holmes","Scooby-Doo"], ["Nancy Drew","Detective Pikachu"]
-  ]},
-  {clue:"Both of your characters are centuries old and speak entirely in riddles.", pairs:[
-    ["Yoda","Dumbledore"], ["Master Shifu","Mr. Miyagi"]
-  ]},
-  {clue:"Both of your characters used to have a very different name.", pairs:[
-    ["Darth Vader","Voldemort"], ["Two-Face","Dark Phoenix"]
-  ]},
-  {clue:"Both of your characters have one specific object or curse that defines their whole story.", pairs:[
-    ["Cinderella","Snow White"], ["Rapunzel","Sleeping Beauty"]
-  ]},
-  {clue:"Both of your characters steal from the rich, but always for a good reason.", pairs:[
-    ["Aladdin","Robin Hood"], ["Lupin III","Danny Ocean"]
-  ]},
-  {clue:"Both of your characters can walk through walls, technically speaking.", pairs:[
-    ["Casper","Beetlejuice"], ["Slimer","Danny Phantom"]
-  ]},
-  {clue:"Both of your characters are feared by everyone and understood by no one.", pairs:[
-    ["Frankenstein's Monster","Godzilla"], ["King Kong","The Creature from the Black Lagoon"]
-  ]},
-  {clue:"Both of your characters found that wishing to be real, or human, was basically their whole storyline.", pairs:[
-    ["Woody","Pinocchio"], ["Data","Astro Boy"]
-  ]},
-  {clue:"Both of your characters have never said a full sentence, and don't need to.", pairs:[
-    ["Pikachu","Totoro"], ["Groot","Chewbacca"]
-  ]},
-  {clue:"Both of your characters are always collecting something, whether it's rings or coins.", pairs:[
-    ["Mario","Sonic the Hedgehog"], ["Crash Bandicoot","Spyro the Dragon"]
-  ]},
-  {clue:"Both of your characters tend to leave buildings in rubble wherever they go.", pairs:[
-    ["King Kong","Godzilla"], ["The Kraken","Godzilla"]
-  ]},
   {clue:"Both of your characters have family reunions that get complicated when everyone's a god.", pairs:[
     ["Zeus","Poseidon"], ["Loki","Thor"]
   ]},
@@ -578,7 +518,6 @@ const CHARACTERS = {
   "Bugs Bunny":     { from: "Looney Tunes" },
   "Garfield":       { from: "the Garfield comics" },
   "Shaggy":         { from: "Scooby-Doo", wiki: "Shaggy Rogers" },
-  "Cookie Monster": { from: "Sesame Street" },
   "Kermit the Frog": { from: "The Muppets" },
   "Winnie the Pooh": { from: "The Many Adventures of Winnie the Pooh", wiki: "Winnie-the-Pooh" },
 
@@ -596,7 +535,168 @@ const CHARACTERS = {
   "The Copeland brothers": { from: "White Chicks", wiki: "White Chicks" },
   "Augustus Gloop": { from: "Charlie and the Chocolate Factory", wiki: "Charlie and the Chocolate Factory (film)" },
 
+  // ---- Added in Phase 2.1a (legacy groups 1-20) ----
+  // Myth, legend, history, books
+  "Merlin":         { from: "Arthurian legend" },
+  "Hercules":       { from: "Hercules", u: "Greek mythology", wiki: "Hercules (1997 film)" },
+  "Samson":         { from: "the Bible" },
+  "Blackbeard":     { from: "history" },
+  "Dracula":        { from: "Dracula", wiki: "Count Dracula" },
+  "Nosferatu":      { from: "Nosferatu", wiki: "Count Orlok" },
+  "Frankenstein's Monster": { from: "Frankenstein", wiki: "Frankenstein's monster" },
+  "The Kraken":     { from: "sea legends", wiki: "Kraken" },
+  "Robin Hood":     { from: "English folklore" },
+  "Nancy Drew":     { from: "the Nancy Drew books" },
+  "Scooby-Doo":     { from: "Scooby-Doo", wiki: "Scooby-Doo (character)" },
+  "Detective Pikachu": { from: "Detective Pikachu", u: "Pokémon", wiki: "Detective Pikachu (film)" },
+  "Obelix":         { from: "Asterix" },
+  "Popeye":         { from: "Popeye" },
+  "Topo Gigio":     { from: "Topo Gigio" },
+  "Leo the MGM Lion": { from: "the MGM logo", wiki: "Leo the Lion (MGM)" },
+  "Green M&M":      { from: "M&M's ads", wiki: "M&M's" },
+  "Miss Piggy":     { from: "The Muppets" },
+  "Slappy the Dummy": { from: "Goosebumps" },
+  "Casper":         { from: "Casper", wiki: "Casper the Friendly Ghost" },
+  "Danny Phantom":  { from: "Danny Phantom" },
+  "Inspector Gadget": { from: "Inspector Gadget" },
+  "Carmen Sandiego": { from: "Carmen Sandiego" },
+  "Swiper":         { from: "Dora the Explorer", wiki: "Dora the Explorer" },
+  "Scrooge McDuck": { from: "DuckTales" },
+  "Mr. Burns":      { from: "The Simpsons" },
+  "Edna Krabappel": { from: "The Simpsons" },
+  "Ebenezer Scrooge": { from: "A Christmas Carol" },
+  "Jacob Marley":   { from: "A Christmas Carol" },
+  "Plankton":       { from: "SpongeBob SquarePants", wiki: "Plankton and Karen" },
+  "SpongeBob SquarePants": { from: "SpongeBob SquarePants", wiki: "SpongeBob SquarePants (character)" },
+  "Sherlock Holmes": { from: "Sherlock" },
+  "Agent Dale Cooper": { from: "Twin Peaks", wiki: "Dale Cooper" },
+  "The Demogorgon": { from: "Stranger Things", wiki: "Stranger Things season 1" },
+  "The Professor":  { from: "Money Heist", wiki: "Álvaro Morte" },
+  "Jinx":           { from: "Arcane", wiki: "Jinx (League of Legends)" },
+
+  // Animation: Disney, Pixar, DreamWorks, others
+  "Ariel":          { from: "The Little Mermaid", wiki: "Ariel (The Little Mermaid)" },
+  "Flounder":       { from: "The Little Mermaid", wiki: "List of The Little Mermaid characters" },
+  "Ursula":         { from: "The Little Mermaid", wiki: "Ursula (The Little Mermaid)" },
+  "Elsa":           { from: "Frozen", wiki: "Elsa (Frozen)" },
+  "The Genie":      { from: "Aladdin", wiki: "Genie (Disney)" },
+  "Aladdin":        { from: "Aladdin", wiki: "Aladdin (Disney character)" },
+  "Rajah":          { from: "Aladdin", wiki: "List of Disney's Aladdin characters" },
+  "The Fairy Godmother": { from: "Cinderella", wiki: "Fairy Godmother" },
+  "Cinderella":     { from: "Cinderella", wiki: "Cinderella (Disney character)" },
+  "Snow White":     { from: "Snow White and the Seven Dwarfs", wiki: "Snow White (Disney character)" },
+  "Aurora":         { from: "Sleeping Beauty", wiki: "Aurora (Sleeping Beauty)" },
+  "Maleficent":     { from: "Sleeping Beauty" },
+  "Pinocchio":      { from: "Pinocchio", wiki: "Pinocchio (1940 film)" },
+  "The Blue Fairy": { from: "Pinocchio", wiki: "Fairy with Turquoise Hair" },
+  "Simba":          { from: "The Lion King" },
+  "Shere Khan":     { from: "The Jungle Book" },
+  "Bagheera":       { from: "The Jungle Book" },
+  "Tigger":         { from: "The Many Adventures of Winnie the Pooh" },
+  "Captain Hook":   { from: "Peter Pan" },
+  "Flynn Rider":    { from: "Tangled" },
+  "Maximus":        { from: "Tangled", wiki: "Tangled" },
+  "Pascal":         { from: "Tangled", wiki: "Tangled" },
+  "Long John Silver": { from: "Treasure Planet", wiki: "Treasure Planet" },
+  "Woody":          { from: "Toy Story", wiki: "Woody (Toy Story)" },
+  "Buzz Lightyear": { from: "Toy Story" },
+  "Rex":            { from: "Toy Story", wiki: "Toy Story 2" },
+  "Mike Wazowski":  { from: "Monsters, Inc." },
+  "Sulley":         { from: "Monsters, Inc.", wiki: "Monsters, Inc." },
+  "Disgust":        { from: "Inside Out", wiki: "Inside Out" },
+  "Mr. Incredible": { from: "The Incredibles" },
+  "WALL-E":         { from: "WALL-E", wiki: "WALL-E (character)" },
+  "Luca":           { from: "Luca", wiki: "Luca (2021 film)" },
+  "Oscar":          { from: "Shark Tale", wiki: "Shark Tale" },
+  "Tigress":        { from: "Kung Fu Panda", wiki: "Kung Fu Panda (film)" },
+  "Master Shifu":   { from: "Kung Fu Panda", wiki: "Kung Fu Panda (film)" },
+  "Toothless":      { from: "How to Train Your Dragon", wiki: "How to Train Your Dragon (2010 film)" },
+  "Gru":            { from: "Despicable Me" },
+  "Rodney Copperbottom": { from: "Robots", wiki: "Robots (2005 film)" },
+  "Emmet":          { from: "The Lego Movie", wiki: "The Lego Movie" },
+  "Wreck-It Ralph": { from: "Wreck-It Ralph" },
+  "Totoro":         { from: "My Neighbor Totoro", wiki: "My Neighbor Totoro" },
+  "Howl":           { from: "Howl's Moving Castle", wiki: "Howl's Moving Castle (film)" },
+  "Ponyo":          { from: "Ponyo" },
+  "Gromit":         { from: "Wallace & Gromit", wiki: "Wallace & Gromit: The Curse of the Were-Rabbit" },
+  "The Cat":        { from: "Flow", wiki: "Flow (2024 film)" },
+  "Robot":          { from: "Robot Dreams", wiki: "Robot Dreams (film)" },
+  "Dog":            { from: "Robot Dreams", wiki: "Robot Dreams (film)" },
+
+  // Live action and franchises
+  "Harry Potter":   { from: "Harry Potter", u: "Wizarding World", wiki: "Harry Potter (character)" },
+  "Dumbledore":     { from: "Harry Potter", u: "Wizarding World", wiki: "Albus Dumbledore" },
+  "Voldemort":      { from: "Harry Potter", u: "Wizarding World" },
+  "Moaning Myrtle": { from: "Harry Potter", u: "Wizarding World", wiki: "Harry Potter and the Chamber of Secrets (film)" },
+  "Hedwig":         { from: "Harry Potter", u: "Wizarding World", wiki: "Harry Potter and the Philosopher's Stone (film)" },
+  "Gandalf":        { from: "The Lord of the Rings" },
+  "Gollum":         { from: "The Lord of the Rings" },
+  "Yoda":           { from: "Star Wars" },
+  "Darth Vader":    { from: "Star Wars" },
+  "R2-D2":          { from: "Star Wars" },
+  "BB-8":           { from: "Star Wars" },
+  "Grogu":          { from: "The Mandalorian", u: "Star Wars" },
+  "Hondo Ohnaka":   { from: "Star Wars: The Clone Wars", u: "Star Wars", wiki: "Star Wars: The Clone Wars" },
+  "Iron Man":       { from: "Iron Man", u: "Marvel" },
+  "Hulk":           { from: "The Avengers", u: "Marvel" },
+  "Thor":           { from: "Thor", u: "Marvel", wiki: "Thor (Marvel Cinematic Universe)" },
+  "Luke Cage":      { from: "Luke Cage", u: "Marvel" },
+  "Wanda Maximoff": { from: "WandaVision", u: "Marvel", wiki: "Wanda Maximoff (Marvel Cinematic Universe)" },
+  "Ultron":         { from: "Avengers: Age of Ultron", u: "Marvel" },
+  "Blade":          { from: "Blade", u: "Marvel", wiki: "Blade (character)" },
+  "Dark Phoenix":   { from: "X-Men", u: "Marvel", wiki: "Jean Grey" },
+  "Batman":         { from: "Batman", u: "DC" },
+  "Two-Face":       { from: "The Dark Knight", u: "DC" },
+  "Catwoman":       { from: "The Batman", u: "DC" },
+  "Superman":       { from: "Superman", u: "DC" },
+  "Wonder Woman":   { from: "Wonder Woman", u: "DC" },
+  "Aquaman":        { from: "Aquaman", u: "DC" },
+  "John Constantine": { from: "Constantine", wiki: "Constantine (film)" },
+  "Jack Sparrow":   { from: "Pirates of the Caribbean" },
+  "Captain Barbossa": { from: "Pirates of the Caribbean", wiki: "Hector Barbossa" },
+  "The Dread Pirate Roberts": { from: "The Princess Bride", wiki: "The Princess Bride" },
+  "Aslan":          { from: "The Chronicles of Narnia" },
+  "The Cowardly Lion": { from: "The Wizard of Oz", wiki: "Cowardly Lion" },
+  "Edward Cullen":  { from: "Twilight" },
+  "Remmick":        { from: "Sinners", wiki: "Sinners (2025 film)" },
+  "Winifred Sanderson": { from: "Hocus Pocus", wiki: "Hocus Pocus (1993 film)" },
+  "Beetlejuice":    { from: "Beetlejuice" },
+  "Slimer":         { from: "Ghostbusters" },
+  "Willy Wonka":    { from: "Charlie and the Chocolate Factory" },
+  "Jay Gatsby":     { from: "The Great Gatsby" },
+  "Mark Zuckerberg": { from: "The Social Network" },
+  "Benoit Blanc":   { from: "Knives Out" },
+  "Danny Ocean":    { from: "Ocean's Eleven", wiki: "Ocean's Eleven" },
+  "Mr. Miyagi":     { from: "The Karate Kid" },
+  "Dewey Finn":     { from: "School of Rock", wiki: "School of Rock" },
+  "John Keating":   { from: "Dead Poets Society", wiki: "Dead Poets Society" },
+  "Barbie":         { from: "Barbie" },
+  "Chucky":         { from: "Child's Play", wiki: "Chucky (Child's Play)" },
+  "Annabelle":      { from: "The Conjuring", wiki: "Annabelle (doll)" },
+  "The Terminator": { from: "The Terminator" },
+  "Data":           { from: "Star Trek", wiki: "Data (Star Trek)" },
+
   // Video games
+  "Mario":          { from: "Super Mario", u: "Nintendo" },
+  "Link":           { from: "The Legend of Zelda", u: "Nintendo", wiki: "Link (The Legend of Zelda)" },
+  "Sonic":          { from: "the Sonic games", wiki: "Sonic the Hedgehog (character)" },
+  "Crash Bandicoot": { from: "the Crash Bandicoot games", wiki: "Crash Bandicoot (character)" },
+  "Spyro":          { from: "the Spyro games", wiki: "Spyro (character)" },
+  "Lara Croft":     { from: "Tomb Raider" },
+  "Master Chief":   { from: "Halo", wiki: "Master Chief (Halo)" },
+  "Cuphead":        { from: "Cuphead" },
+  "Ellie":          { from: "The Last of Us", wiki: "Ellie (The Last of Us)" },
+  // Son of Zeus in his games, so he never pairs with the Greek gods.
+  "Kratos":         { from: "God of War", u: "Greek mythology", wiki: "Kratos (God of War)" },
+  "Alan Wake":      { from: "the Alan Wake games" },
+  "Jesse Faden":    { from: "Control", wiki: "Control (video game)" },
+  "GLaDOS":         { from: "Portal" },
+  "Chell":          { from: "Portal", wiki: "Chell (Portal)" },
+  // Her dad is Dracula, so they share a world and are never paired.
+  "Mavis":          { from: "Hotel Transylvania", u: "Dracula", wiki: "Hotel Transylvania (film)" },
+  "Billy the Puppet": { from: "Saw" },
+
+  // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
   "Pac-Man":        { from: "classic arcade games", wiki: "Pac-Man (character)" },
@@ -617,11 +717,12 @@ const CATEGORIES = [
     members: ["Polyphemus", "King Kong", "Hagrid", "The Iron Giant", "Godzilla", "Ginormica",
               "Fezzik", "Goliath"] },
   { id: "eat-a-lot", kind: "generic", clue: "Both of you eat a lot.",
-    members: ["Homer Simpson", "Kirby", "Garfield", "Cookie Monster", "Winnie the Pooh", "Snorlax",
+    members: ["Homer Simpson", "Kirby", "Garfield", "Winnie the Pooh", "Snorlax",
               "Shaggy", "Joey Tribbiani", "Po", "Augustus Gloop", "Pac-Man"] },
   { id: "princesses", kind: "specific", clue: "Both of you are princesses.",
     members: ["Azula", "Vanellope von Schweetz", "Princess Leia", "Fiona", "Mia Thermopolis",
-              "Merida", "Tiana", "Jasmine", "Bean", "Princess Peach", "San", "Buttercup"] },
+              "Merida", "Tiana", "Jasmine", "Bean", "Princess Peach", "San", "Buttercup",
+              "Cinderella", "Snow White", "Aurora", "Rapunzel"] },
   { id: "disguises", kind: "specific", clue: "Both of you wear disguises.",
     members: ["Team Rocket", "Robbie Rotten", "Mrs. Doubtfire", "Mulan", "Frank Abagnale",
               "The Copeland brothers", "Loki", "The Grinch"] },
@@ -631,6 +732,62 @@ const CATEGORIES = [
   { id: "four-fingers", kind: "generic", clue: "Both of you have four fingers.",
     members: ["Bob the Builder", "E.T.", "Homer Simpson", "Mickey Mouse", "Bugs Bunny",
               "Rick Sanchez", "Kermit the Frog"] },
+
+  // Phase 2.1a: rewritten or merged from legacy groups 1-20 (see docs/AUDIT.md).
+  { id: "magic", kind: "specific", clue: "Both of you can do magic.",
+    members: ["Harry Potter", "Gandalf", "Doctor Strange", "Merlin", "Wanda Maximoff", "Winifred Sanderson",
+              "Howl", "Ursula", "Maleficent", "Elsa", "John Constantine", "The Genie", "The Fairy Godmother",
+              "The Blue Fairy"] },
+  { id: "live-underwater", kind: "specific", clue: "Both of you live underwater.",
+    members: ["Ariel", "Flounder", "Sebastian", "Nemo", "Dory", "SpongeBob SquarePants", "Patrick Star",
+              "Squidward Tentacles", "Aquaman", "Ponyo", "Luca", "Oscar"] },
+  { id: "rich", kind: "generic", clue: "Both of you are rich.",
+    members: ["Batman", "Iron Man", "Scrooge McDuck", "Mr. Burns", "Jay Gatsby", "Willy Wonka",
+              "Mark Zuckerberg", "Ebenezer Scrooge"] },
+  { id: "green", kind: "generic", clue: "Both of you are green.",
+    members: ["Shrek", "Hulk", "Green M&M", "Yoda", "The Grinch", "Kermit the Frog", "Mike Wazowski",
+              "Disgust", "Rex", "Plankton", "Slimer"] },
+  { id: "vampires", kind: "specific", clue: "Both of you are vampires.",
+    members: ["Dracula", "Edward Cullen", "Blade", "Nosferatu", "Remmick", "Mavis"] },
+  { id: "big-cats", kind: "specific", clue: "Both of you are big cats.",
+    members: ["Simba", "Aslan", "Alex the Lion", "Leo the MGM Lion", "The Cowardly Lion",
+              "Tigger", "Shere Khan", "Bagheera", "Tigress", "Rajah"] },
+  { id: "super-strong", kind: "specific", clue: "Both of you are super strong.",
+    members: ["Thor", "Hercules", "Wonder Woman", "Superman", "Popeye", "Mr. Incredible", "Luke Cage",
+              "Obelix", "Samson", "Hulk", "Ginormica"] },
+  { id: "pirates", kind: "specific", clue: "Both of you are pirates.",
+    members: ["Jack Sparrow", "Captain Barbossa", "Long John Silver", "Captain Hook", "Blackbeard",
+              "The Dread Pirate Roberts", "Hondo Ohnaka"] },
+  { id: "detectives", kind: "specific", clue: "Both of you are detectives.",
+    members: ["Sherlock Holmes", "Scooby-Doo", "Nancy Drew", "Detective Pikachu", "Benoit Blanc",
+              "Agent Dale Cooper", "Batman", "Inspector Gadget"] },
+  { id: "teachers", kind: "specific", clue: "Both of you are teachers.",
+    members: ["Yoda", "Dumbledore", "Master Shifu", "Mr. Miyagi", "Dewey Finn", "John Keating",
+              "Edna Krabappel"] },
+  { id: "changed-name", kind: "specific", clue: "Both of you changed your name.",
+    members: ["Darth Vader", "Voldemort", "Two-Face", "Dark Phoenix", "Gollum", "Frank Abagnale"] },
+  { id: "thieves", kind: "specific", clue: "Both of you are thieves.",
+    members: ["Aladdin", "Robin Hood", "Danny Ocean", "Flynn Rider", "The Professor", "Mr. Wolf",
+              "Catwoman", "Swiper", "Carmen Sandiego", "Gru", "Frank Abagnale"] },
+  { id: "ghosts", kind: "specific", clue: "Both of you are ghosts.",
+    members: ["Casper", "Beetlejuice", "Slimer", "Danny Phantom", "Moaning Myrtle", "Jacob Marley"] },
+  { id: "monsters", kind: "specific", clue: "Both of you are monsters.",
+    members: ["Frankenstein's Monster", "Godzilla", "King Kong", "Sulley", "Mike Wazowski",
+              "The Demogorgon", "B.O.B.", "The Kraken", "Luca"] },
+  { id: "toys", kind: "specific", clue: "Both of you are toys.",
+    members: ["Woody", "Buzz Lightyear", "Barbie", "Chucky", "Annabelle", "Emmet"] },
+  { id: "puppets", kind: "specific", clue: "Both of you are puppets.",
+    members: ["Kermit the Frog", "Miss Piggy", "Pinocchio", "Topo Gigio", "Slappy the Dummy",
+              "Billy the Puppet"] },
+  { id: "robots", kind: "specific", clue: "Both of you are robots.",
+    members: ["WALL-E", "BB-8", "R2-D2", "Baymax", "Roz", "The Iron Giant", "The Terminator",
+              "Rodney Copperbottom", "Data", "Ultron", "Robot", "GLaDOS"] },
+  { id: "never-talk", kind: "generic", clue: "Both of you never talk.",
+    members: ["Totoro", "Toothless", "Maximus", "Pascal", "Gromit", "The Cat", "Dog", "Grogu", "Hedwig", "Chell", "Link"] },
+  { id: "video-games", kind: "specific", clue: "Both of you are from video games.",
+    members: ["Mario", "Princess Peach", "Kirby", "Link", "Sonic", "Pac-Man", "Crash Bandicoot", "Spyro",
+              "Lara Croft", "Cuphead", "Jinx", "Wreck-It Ralph", "Master Chief",
+              "Ellie", "Kratos", "Alan Wake", "Jesse Faden", "GLaDOS"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
