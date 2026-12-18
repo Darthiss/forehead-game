@@ -104,7 +104,8 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
-- [ ] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
+- [x] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
+  - *Done 2026-12-18:* the Reveal step now says the clue is "true for both characters (like \"Both of you are giants.\")", and a new step says the two characters always come from different movies, shows or games, so players don't waste questions on the partner's franchise. Checked in headless Edge: the text renders and there are no errors.
 - [ ] **2.6** Reach ≥ 40 categories that pass `validate.js`. Read 30 rounds with `deal.js`, then ask the user to playtest. Once they're happy, Engine v2 goes live.
 
 ## Phase 3: Category expansion (the main content engine)
