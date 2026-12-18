@@ -190,14 +190,14 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Open questions (for the user)
 
-- **Go live?** Merge `engine-v2` into `main` so the phones get the new deck, the ratings and no repeats (2.7).
-- **Which look for 2.8?** A (party game), B (late-night show) or C (trading card), or a mix. See [design/2.8-directions.jpg](design/2.8-directions.jpg).
-- **Do you know Nancy Drew?** She's in "detectives" (from the books), but she isn't in SOURCES and is American-only, like the ones you didn't know.
-
-Add "does the player know X?" doubts here as they come up.
+*None open.* Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user answered:
+  - **Go live:** yes, merge `engine-v2` into `main` (2.7).
+  - **Look:** direction **A, party game**, though they don't love everything about it; B and C look "too cheap or generic".
+  - **Nancy Drew:** not known, so she was removed (now under "Not known" in SOURCES).
 - **2026-12-18:** The user asked for **in-game feedback** ("so after a few rounds you know what we liked, and how easy it was"), a **UI refresh** (a contemporary 2026/27 look), and **commit + push** as work goes on. New order: 2.1b → 2.6 feedback → 2.7 go live → 2.8 UI refresh → 2.2–2.4. `engine-v2` is now on GitHub. `main`, which serves the live game, is untouched until 2.7.
 - **2026-12-18:** The user checked SOURCES. They **don't know** Sesame Street, Peppa Pig, Freddy Fazbear, Tony the Tiger or the Kool-Aid Man; these are now listed under "Not known" in SOURCES. They **added** The Last of Us, Crash Bandicoot, Control, Alan Wake, Portal and God of War. Everything they don't know is American kids' TV or an American ad mascot, so later batches avoid that kind of pick (2.1b drops Mr. Clean, Felix the Cat, the Cat in the Hat and Krypto) and use the names they grew up with in Argentina (Wally, not Waldo).
 - **2026-12-18:** The user answered the first round of questions:

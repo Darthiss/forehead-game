@@ -96,3 +96,4 @@ The user checked this file on 2026-12-18 and doesn't know these. Keep them out o
 - **Freddy Fazbear** (Five Nights at Freddy's)
 - **Tony the Tiger**
 - **The Kool-Aid Man**
+- **Nancy Drew** (removed from detectives on 2026-12-18)
