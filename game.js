@@ -46,22 +46,42 @@ function world(name, deck){
 // Player 1 IS p1 (their screen shows p2); Player 2 IS p2 (their screen shows p1).
 //  - Clue: each secret word gets its own shuffled order of all categories, so no
 //    clue repeats until every category has been played; then a new order starts.
-//  - Pair: two members of that category from different worlds.
+//  - Pair: two members of that category from different worlds, skipping anyone
+//    already dealt this cycle while the category has fresh members (pickPair).
 function deal(seed, round, deck){
   const s = seed.trim().toLowerCase();
   const r = Math.max(1, Math.floor(round));
   const cats = deck.CATEGORIES;
   const cycle = Math.floor((r - 1) / cats.length);
   const order = shuffled(cats, mulberry32(hashCode(s + '#' + cycle)));
-  const cat = order[(r - 1) % cats.length];
 
-  const rand = mulberry32(hashCode(s + '|' + r));
+  // Replay this cycle's earlier rounds so nobody meets the same character twice
+  // in a session. Re-deriving them keeps deal() a pure function of its inputs.
+  const used = new Set();
+  let dealt;
+  for(let k = cycle * cats.length + 1; k <= r; k++){
+    dealt = pickPair(order[(k - 1) % cats.length], mulberry32(hashCode(s + '|' + k)), used, deck);
+    used.add(dealt.p1);
+    used.add(dealt.p2);
+  }
+  return dealt;
+}
+
+// Two members of `cat` from different worlds, avoiding anyone in `used` while the
+// category still has a fresh pair. With nothing used yet it deals exactly what
+// the earlier one-round version did.
+function pickPair(cat, rand, used, deck){
   const members = cat.members;
-  const a = members[Math.floor(rand() * members.length)];
-  const apart = members.filter(m => m !== a && (cat.sameUniverseOk || world(m, deck) !== world(a, deck)));
-  // `apart` is never empty in a deck that passes tools/validate.js; this is a safety net.
-  const options = apart.length ? apart : members.filter(m => m !== a);
-  const b = options[Math.floor(rand() * options.length)];
+  const worlds = new Map(members.map(m => [m, world(m, deck)]));
+  const apart = (a, m) => m !== a && (cat.sameUniverseOk || worlds.get(m) !== worlds.get(a));
+  const fresh = members.filter(m => !used.has(m));
+  const firsts = [fresh.filter(a => fresh.some(m => apart(a, m))), fresh, members].find(list => list.length);
+  const a = firsts[Math.floor(rand() * firsts.length)];
+  // Some member is always apart from `a` in a deck that passes tools/validate.js;
+  // the last option is a safety net.
+  const seconds = [fresh.filter(m => apart(a, m)), members.filter(m => apart(a, m)), members.filter(m => m !== a)]
+    .find(list => list.length);
+  const b = seconds[Math.floor(rand() * seconds.length)];
   return { clue: cat.clue, p1: a, p2: b };
 }
 
@@ -88,7 +108,7 @@ function wikiTitle(name, deck){
 // Line endings are normalised so a Windows checkout shows the same code as the live site.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1: easy to read aloud
 function deckCode(deck){
-  const logic = [hashCode, mulberry32, shuffled, world, deal].map(f => f.toString()).join('\n');
+  const logic = [hashCode, mulberry32, shuffled, world, pickPair, deal].map(f => f.toString()).join('\n');
   let n = hashCode((JSON.stringify(deck) + '\n' + logic).replace(/\r\n?/g, '\n'));
   let code = '';
   for(let i=0; i<4; i++){

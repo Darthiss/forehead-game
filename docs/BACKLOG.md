@@ -127,7 +127,12 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - The export never names the player's own character.
     - A note with quotes and " · " survives the trip.
     - `tools/feedback.js` read that export and worked out both players' own characters. CLAUDE.md and PLAYTEST.md describe the workflow.
-- [ ] **2.6b No repeated characters in a session.** Moved up from Phase 5: the more categories a character is in, the more often they come back. When dealing round *r*, re-derive the earlier rounds of the same cycle (`deal` stays a pure function of word + round + deck) and prefer members not dealt yet. Fall back to repeats only when a category runs out. Add a test-game rule for it, and measure with 1,000 secret words: today 18% of sessions repeat someone in the first 10 rounds, and the goal is 0%.
+- [x] **2.6b No repeated characters in a session.** Moved up from Phase 5: the more categories a character is in, the more often they come back. When dealing round *r*, re-derive the earlier rounds of the same cycle (`deal` stays a pure function of word + round + deck) and prefer members not dealt yet. Fall back to repeats only when a category runs out. Add a test-game rule for it, and measure with 1,000 secret words: today 18% of sessions repeat someone in the first 10 rounds, and the goal is 0%.
+  - *Done 2026-12-18:* the new `pickPair()` prefers members not dealt yet this cycle, and `deal()` replays the cycle's earlier rounds to know who that is.
+    - Repeats fell from 18% of sessions (in their first 10 rounds) to **0**, even across full 42-round cycles.
+    - The first round of every cycle deals exactly what it did before; only the 6.5% of rounds 2–10 that would have repeated someone changed.
+    - `test-game.js` has the new rule: run against the old code, it flags 182 of 1,004 sessions.
+    - Speed is about 0.03 ms a deal. The browser and Node deal the same 42/42 rounds. Deck code **J8YZ**.
 - [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
 - [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
   - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:

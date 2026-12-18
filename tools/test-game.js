@@ -25,12 +25,16 @@ for (const seed of seeds.slice(0, 50)) {
 check(JSON.stringify(deal('banana', 0, DECK)) === JSON.stringify(deal('banana', 1, DECK)), 'round 0 should act as round 1');
 
 // 2-4. Every deal: valid members of its category, from different worlds. No clue
-// repeats within a cycle of n rounds. Track which pairs ever come up.
+// repeats within a cycle of n rounds. No character repeats within a cycle while the
+// category still had a fresh pair from different worlds. Track which pairs come up.
 const seenPairs = new Set();
 let deals = 0;
+let repeats = 0, sessionsWithEarlyRepeat = 0;
 for (const seed of seeds) {
   for (let cycle = 0; cycle < CYCLES; cycle++) {
     const cluesThisCycle = new Set();
+    const used = new Set();
+    let earlyRepeat = false;
     for (let r = cycle * n + 1; r <= (cycle + 1) * n; r++) {
       const d = deal(seed, r, DECK);
       deals++;
@@ -43,7 +47,17 @@ for (const seed of seeds) {
       check(cat.sameUniverseOk || world(d.p1, DECK) !== world(d.p2, DECK),
         `"${seed}" r${r}: same-world pair ${d.p1} / ${d.p2}`);
       seenPairs.add(cat.id + ':' + [d.p1, d.p2].sort().join('|'));
+      if (used.has(d.p1) || used.has(d.p2)) {
+        repeats++;
+        if (r - cycle * n <= 10) earlyRepeat = true;
+        const fresh = cat.members.filter(m => !used.has(m));
+        const freshPair = fresh.some(a => fresh.some(b => b !== a && (cat.sameUniverseOk || world(a, DECK) !== world(b, DECK))));
+        check(!freshPair, `"${seed}" r${r}: repeated ${used.has(d.p1) ? d.p1 : d.p2} though "${cat.id}" had a fresh pair`);
+      }
+      used.add(d.p1);
+      used.add(d.p2);
     }
+    if (cycle === 0 && earlyRepeat) sessionsWithEarlyRepeat++;
     check(cluesThisCycle.size === n, `"${seed}" cycle ${cycle}: only ${cluesThisCycle.size}/${n} clues`);
   }
 }
@@ -63,6 +77,7 @@ check(seenPairs.size === dealable, `only ${seenPairs.size} of ${dealable} dealab
 const unique = [...new Set(failures)];
 console.log(`${deals} deals over ${seeds.length} secret words × ${CYCLES} full cycles of ${n} clues`);
 console.log(`pairs that came up: ${seenPairs.size}/${dealable}`);
+console.log(`characters repeated within a cycle: ${repeats}; sessions with a repeat in their first 10 rounds: ${sessionsWithEarlyRepeat}/${seeds.length}`);
 if (unique.length) {
   console.log(`\nFAILED (${unique.length}):`);
   unique.slice(0, 20).forEach(f => console.log('  ✗ ' + f));
