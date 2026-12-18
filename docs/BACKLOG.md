@@ -1,11 +1,10 @@
 # Backlog and roadmap
 
-**Current phase: 2 done → 3 next** (branch `engine-v2`; merges to `main` need the user's OK) · last updated 2026-12-18
+**Current phase: 3, Category expansion** (work on branch `engine-v2`; merges to `main` need the user's OK) · last updated 2026-12-18
 
-> **Resume here (session stopped for usage limits):**
-> 1. Small cleanup commit: `GROUPS` is empty, so delete `GROUPS`, `CONTEXT_LABELS` and `SEARCH_OVERRIDES` from deck.js (and from the `DECK` export), drop the "Legacy groups left" row in tools/validate.js, and update CLAUDE.md's code map.
-> 2. Ask the user to OK merging `engine-v2` into `main`: 2.2–2.4b (87 categories) aren't live yet. Also ask the Open questions below.
-> 3. Then Phase 3 from CATEGORY_BANK.md (many 3.x clues already shipped in Phase 2: check the strikethroughs first).
+**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK.
+
+**Start of the next session:** Phase 2 already shipped many of the clues listed under 3.1–3.6, so first tick or trim those items against the strikethroughs in CATEGORY_BANK.md. The weakest number is characters in 2+ categories (32%, target 80%), so every Phase 3 batch should also tag existing characters into the new categories, not only add new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
