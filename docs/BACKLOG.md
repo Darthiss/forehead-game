@@ -1,10 +1,10 @@
 # Backlog and roadmap
 
-**Current phase: 4, Coverage pass by source** (Phase 3 finished 2026-12-18). The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Phase 3 is finished; next: Phase 4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 4, Coverage pass by source** (Phase 3 finished 2026-12-18; the user wants Phase 4 later). The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Phase 3 is finished; next: Phase 4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through 3.4 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **QXLD** (124 categories, 612 characters, 5,131 pairs), merged 2026-12-18 with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). `engine-v2` is ahead with 3.5 and 3.6 (deck **HTJX**), waiting for the user's OK to merge.
+**Live on `main`:** release **v2.0** (2026-12-18): everything through Phase 3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **HTJX** (135 categories, 629 characters, 5,583 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors).
 
 **Start of the next session:** take the next unchecked item in the order above. For content batches, the weakest number is characters in 2+ categories (62%, target 80%); generic clues are at 29% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -309,6 +309,7 @@ Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user OK'd putting 3.5 and 3.6 live and asked for a release: `main` is tagged **v2.0** (deck HTJX). Phase 4 waits until the user picks it up again.
 - **2026-12-18:** The user OK'd merging 3.4 into `main` (deck QXLD, checked live) and asked for 3.5 and 3.6. Phase 3 is finished on `engine-v2`.
 - **2026-12-18:** The user asked to **remove Star Trek**: Data (robots) and Spock (aliens, pointy ears) are out, and Star Trek is under "Not known" in SOURCES. Then they OK'd merging `engine-v2` (3.1–3.3, 5.1, 5.2) into `main`.
 - **2026-12-18:** The user asked for in-game **EXIT / NEXT ROUND** buttons with a round counter (removing the round stepper from setup) and a **secret-word dice** that is easy to share with the other phone. Both are in Phase 5 as 5.1 and 5.2, ahead of 3.2, because they change every game and touch only the UI.
