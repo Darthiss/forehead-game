@@ -71,10 +71,11 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   ```
   `CONTEXT_LABELS` folds into `from`, and `SEARCH_OVERRIDES` into `wiki`. An optional `sameUniverseOk: true` exists for rare franchise-level categories.
   - *Done 2026-12-18:* `CHARACTERS` and `CATEGORIES` added below a clearly marked LEGACY section. The legacy `GROUPS` / `CONTEXT_LABELS` / `SEARCH_OVERRIDES` stay until the Phase 2 audit has moved everything over, and `deal()` keeps using them until 1.2. The first content is the 8 gold categories (73 characters), which is 1.5's content; 1.5 gets ticked once the validator passes it.
-- [ ] **1.2 Selection** in `game.js`. Fully deterministic, no `Math.random`:
+- [x] **1.2 Selection** in `game.js`. Fully deterministic, no `Math.random`:
   - `s = seed.trim().toLowerCase()`; PRNG = mulberry32 seeded from `hashCode`.
   - Category order = seeded shuffle of the category ids, using `hashCode(s + '#' + cycle)`, where `cycle = floor((round - 1) / n)`. **No clue repeats until the deck is exhausted.**
   - Pair: from `mulberry32(hashCode(s + '|' + round))`, pick `a`, then pick `b` among the members ≠ `a` whose world differs from `a`'s (`u ?? from`, skipped when `u === false`).
+  - *Done 2026-12-18:* implemented as specified, and the deck code now covers `mulberry32`, `shuffled`, and `world` too. The new permanent test `tools/test-game.js` ran 24,096 deals over 3 full cycles: deterministic, case and space insensitive, no clue repeats within a cycle, no same-world pairs, and all 325 allowed pairs came up. Headless Edge computes the same 1,260 deals as Node. **This is the commit where seeds start dealing differently from the live game.**
 - [ ] **1.3 UI.** Always show "from X" under the partner's character. The answering player must know exactly who it is. (Confirmed by the user, 2026-12-18.)
 - [x] **1.4 `tools/validate.js`.**
   - Errors: duplicate ids; a member missing from `CHARACTERS`; a character with no `from`; a category with < 6 members or < 4 worlds; a clue that doesn't start "Both of you".

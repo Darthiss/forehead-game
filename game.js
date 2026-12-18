@@ -12,13 +12,26 @@ function hashCode(str){
   return Math.abs(h);
 }
 
-// Deal one round: the shared clue plus both players' characters.
-// Player 1 IS p1 (their screen shows p2); Player 2 IS p2 (their screen shows p1).
-function deal(seed, round, deck){
-  const key = seed.trim().toLowerCase() + '-' + round;
-  const group = deck.GROUPS[hashCode(key) % deck.GROUPS.length];
-  const pair = group.pairs[hashCode(key + '-pair') % group.pairs.length];
-  return { clue: group.clue, p1: pair[0], p2: pair[1] };
+// Seeded pseudo-random numbers in [0, 1) (mulberry32). Integer-only maths, so the
+// same seed gives the same sequence on every phone and browser.
+function mulberry32(seed){
+  let a = seed | 0;
+  return function(){
+    let t = a = (a + 0x6D2B79F5) | 0;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// Fisher-Yates shuffle driven by `rand`. Returns a new array.
+function shuffled(list, rand){
+  const a = list.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(rand() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
 }
 
 // The world a character belongs to, for keeping pairs apart: `u`, else `from`.
@@ -29,13 +42,36 @@ function world(name, deck){
   return c.u || c.from;
 }
 
+// Deal one round: the shared clue plus both players' characters.
+// Player 1 IS p1 (their screen shows p2); Player 2 IS p2 (their screen shows p1).
+//  - Clue: each secret word gets its own shuffled order of all categories, so no
+//    clue repeats until every category has been played; then a new order starts.
+//  - Pair: two members of that category from different worlds.
+function deal(seed, round, deck){
+  const s = seed.trim().toLowerCase();
+  const r = Math.max(1, Math.floor(round));
+  const cats = deck.CATEGORIES;
+  const cycle = Math.floor((r - 1) / cats.length);
+  const order = shuffled(cats, mulberry32(hashCode(s + '#' + cycle)));
+  const cat = order[(r - 1) % cats.length];
+
+  const rand = mulberry32(hashCode(s + '|' + r));
+  const members = cat.members;
+  const a = members[Math.floor(rand() * members.length)];
+  const apart = members.filter(m => m !== a && (cat.sameUniverseOk || world(m, deck) !== world(a, deck)));
+  // `apart` is never empty in a deck that passes tools/validate.js; this is a safety net.
+  const options = apart.length ? apart : members.filter(m => m !== a);
+  const b = options[Math.floor(rand() * options.length)];
+  return { clue: cat.clue, p1: a, p2: b };
+}
+
 // Short code for this exact deck + dealing logic, shown on the setup screen so both
 // players can check their phones run the same version (a phone may still be on a
 // cached copy). Keep every function that affects dealing in the `logic` list.
 // Line endings are normalised so a Windows checkout shows the same code as the live site.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1: easy to read aloud
 function deckCode(deck){
-  const logic = [hashCode, deal].map(f => f.toString()).join('\n');
+  const logic = [hashCode, mulberry32, shuffled, world, deal].map(f => f.toString()).join('\n');
   let n = hashCode((JSON.stringify(deck) + '\n' + logic).replace(/\r\n?/g, '\n'));
   let code = '';
   for(let i=0; i<4; i++){
