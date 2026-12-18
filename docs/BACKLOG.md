@@ -46,7 +46,9 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
   - *Done 2026-12-18:* all 400 deals (20 seeds × 10 rounds × both roles) plus the empty-seed alert are identical; the data deep-equals the original; Node `require()` works. Headless Edge from `file://` showed 5/5 rounds matching, no page errors, and images loading.
 - [x] **0.3 `tools/deal.js`.** `node tools/deal.js <seed> [from-to]` prints `round | clue | Player 1 is | Player 2 is`. This is the main way to judge rounds without two phones.
   - *Done 2026-12-18:* readable two-line blocks per round (with the "from ___" labels), a single round (`banana 7`), and `--json` for scripts. Its JSON matches all 400 page deals in the baseline. Bad arguments exit 1 with a usage line.
-- [ ] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version. Now that the content lives in `deck.js`, a phone can cache it separately from the page, so consider adding a `?v=` suffix to the script tags as well.
+- [x] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version. Now that the content lives in `deck.js`, a phone can cache it separately from the page, so consider adding a `?v=` suffix to the script tags as well.
+  - *Done 2026-12-18:* `deckCode(deck)` in game.js hashes the deck data **plus the source of the dealing functions**, so it changes when either changes. CRLF/LF is normalised, so a Windows checkout and the live site agree (checked). The alphabet has no I/O/0/1. The code is shown under the Reveal button and in `tools/deal.js`'s header. Current code: **NLHR**.
+  - *Decided against `?v=`:* GitHub Pages caches files for 10 minutes (`max-age=600`, checked on the live site). The deck code makes a mismatch visible and a reload fixes it, so manual version bumps aren't worth the risk of forgetting one.
 - [ ] **0.5 Bug: stale image.** `fetchCharacterImage()` doesn't cancel or ignore older requests. If you go back and reveal again quickly, a slow response from the *previous* reveal can show the wrong picture under the current name, which can also leak the earlier round's character. Found while checking 0.2 in headless Edge. Fix: keep a request counter and ignore any response that isn't the latest.
 
 ## Phase 1: Engine v2 (the new data model)
@@ -87,7 +89,8 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
-- [ ] **2.5** Reach ≥ 40 categories that pass `validate.js`. Read 30 rounds with `deal.js`, then ask the user to playtest. Once they're happy, Engine v2 goes live.
+- [ ] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
+- [ ] **2.6** Reach ≥ 40 categories that pass `validate.js`. Read 30 rounds with `deal.js`, then ask the user to playtest. Once they're happy, Engine v2 goes live.
 
 ## Phase 3: Category expansion (the main content engine)
 

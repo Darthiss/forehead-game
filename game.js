@@ -21,5 +21,21 @@ function deal(seed, round, deck){
   return { clue: group.clue, p1: pair[0], p2: pair[1] };
 }
 
-const GAME = { hashCode, deal };
+// Short code for this exact deck + dealing logic, shown on the setup screen so both
+// players can check their phones run the same version (a phone may still be on a
+// cached copy). Keep every function that affects dealing in the `logic` list.
+// Line endings are normalised so a Windows checkout shows the same code as the live site.
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1: easy to read aloud
+function deckCode(deck){
+  const logic = [hashCode, deal].map(f => f.toString()).join('\n');
+  let n = hashCode((JSON.stringify(deck) + '\n' + logic).replace(/\r\n?/g, '\n'));
+  let code = '';
+  for(let i=0; i<4; i++){
+    code += CODE_ALPHABET[n % 32];
+    n = Math.floor(n / 32);
+  }
+  return code;
+}
+
+const GAME = { hashCode, deal, deckCode };
 if (typeof module !== 'undefined') module.exports = GAME;

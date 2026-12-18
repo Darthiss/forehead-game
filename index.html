@@ -121,6 +121,20 @@
   }
   .cta:active{ transform: scale(0.98); }
 
+  .deck-code{
+    margin: 14px 0 0;
+    text-align:center;
+    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .deck-code b{
+    color: var(--gold);
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+  }
+
   .hidden{ display:none; }
 
   .clue-note{
@@ -231,6 +245,7 @@
     </div>
 
     <button class="cta" onclick="reveal()">Reveal my screen</button>
+    <p class="deck-code">Deck code <b id="deckCode"></b> · both phones should match</p>
   </div>
 
   <div id="setupInstructions" class="panel instructions">
@@ -238,6 +253,7 @@
     <ul>
       <li>Agree on a secret word out loud, then each type it into your own phone.</li>
       <li>Pick different roles (one Player 1, one Player 2).</li>
+      <li>Check that both phones show the same deck code under the button. If they don't, reload the page on both.</li>
       <li>Tap Reveal. You'll see a short, playfully vague clue plus a character — but it's not yours, it's the one your partner has to guess.</li>
       <li><b>Keep your screen private.</b> Don't show it to your partner — that's the character they're trying to figure out.</li>
       <li>Your partner asks you yes/no questions about their own identity, and you answer based on what's on your screen (without saying the name!).</li>
@@ -275,6 +291,8 @@
   // UI only. Content lives in deck.js (DECK), dealing logic in game.js (deal).
   let role = 1;
   let round = 1;
+
+  document.getElementById('deckCode').textContent = deckCode(DECK);
 
   function setRole(r){
     role = r;
