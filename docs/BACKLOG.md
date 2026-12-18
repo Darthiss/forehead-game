@@ -100,11 +100,16 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Two leaks found reading rounds: Mavis would pair with her dad Dracula, and Kratos (son of Zeus in his games) with the Greek gods coming in 2.1b. Both now share a world (`u`) with their family, so they are never paired.
   - Pictures: 222/222 found by `check-images.js` after fixing 23 titles. Characters without their own article use their film's poster, and the Professor uses a photo of Álvaro Morte, who plays him.
   - Scoreboard: 27 categories (5 generic = 19%), 222 characters (33 in 2+), 1,193 pairs, 27/27 clues ≤ 8 words, 121 legacy groups left. Deck code **M3DP**.
-- [ ] **2.1b** Audit legacy groups 21–40 (the rest of the unlabelled block). Plan: gods, cats, never grow old, mice and rats, adopted, lazy, wear gloves, spies, aliens, wear stripes, dogs, henchmen, scientists, babies, bald.
+- [x] **2.1b** Audit legacy groups 21–40 (the rest of the unlabelled block).
+  - *Done 2026-12-18:* every group has a row in [AUDIT.md](AUDIT.md). 15 new categories: gods, cats, never grow old, mice or rats, adopted, lazy, wear gloves, spies, aliens, wear stripes, dogs, henchmen, scientists, babies, bald.
+  - Followed the user's source check. American-only picks are out (Mr. Clean, Felix the Cat, the Cat in the Hat, Krypto, Bert, Dorian Gray). He's Wally, not Waldo, and Jack Skellington, Obelix and Charlie Brown fill out stripes. Kratos joins gods and bald.
+  - Pictures: 311/311 after fixing 17 titles.
+  - Scoreboard: 42 categories (9 generic = 21%), 311 characters (68 in 2+ = 22%), 1,749 pairs, 42/42 clues ≤ 8 words, 101 legacy groups left. Deck code **39ZB**.
+  - Reading 42 rounds of "mate cocido" found no giveaways, but characters repeat within a session: Homer Simpson is Player 1 in both R9 (lazy) and R11 (eat a lot). Across 1,000 secret words, 18% of sessions repeat someone in the first 10 rounds. That became **2.6b**.
 - [x] **2.5** Update the "How it works" text in index.html: it still says "a short, playfully vague clue". Describe the new style: one short shared trait.
   - *Done 2026-12-18:* the Reveal step now says the clue is "true for both characters (like 'Both of you are giants.')", and a new step says the two characters always come from different movies, shows or games, so players don't waste questions on the partner's franchise. Checked in headless Edge: the text renders and there are no errors.
 
-**Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
+**Order from here (set 2026-12-18 at the user's request):** 2.1b → 2.6 feedback → 2.6b no repeats → 2.7 go live → 2.8 UI refresh → 2.2 → 2.3 → 2.4. Feedback comes before going live so the very first real games already record what the players liked. The rest of the migration then follows what that feedback says.
 
 - [ ] **2.6 In-game feedback** (the user's top request). After each round, both phones can rate it in one or two taps, so every playtest tells us which clues and characters work.
   - On the reveal screen, under the character, add a small "Rate this round" strip to use once the round is over:
@@ -116,6 +121,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Add "Send feedback (N rounds)" to the setup screen. It uses `navigator.share` where available (WhatsApp, Notes…), otherwise the clipboard, otherwise a text box to select. The text has one line per round, written to be pasted into a chat with Claude or into PLAYTEST.md. Add a "Clear" button with a confirm.
   - Add `tools/feedback.js`, which reads pasted feedback, uses `deal()` to work out each player's own character (the phone never shows it), and summarises by category and by character. Examples: "giants: 3 rounds, all fun, 1 too easy", "didn't know: Hondo Ohnaka ×2". The results go into PLAYTEST.md and from there into the deck.
   - Rules: the page must never show a player their own character, and dealing must never read storage (both are hard rules). The deck code doesn't change, because UI code isn't part of it.
+- [ ] **2.6b No repeated characters in a session.** Moved up from Phase 5: the more categories a character is in, the more often they come back. When dealing round *r*, re-derive the earlier rounds of the same cycle (`deal` stays a pure function of word + round + deck) and prefer members not dealt yet. Fall back to repeats only when a category runs out. Add a test-game rule for it, and measure with 1,000 secret words: today 18% of sessions repeat someone in the first 10 rounds, and the goal is 0%.
 - [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
 - [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
   - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:
@@ -157,7 +163,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Phase 5: Gameplay and fun features (ideas; prioritise with the user)
 
-- [ ] Don't deal the same character twice in a session (deterministically re-derive the earlier rounds and skip their characters).
+- [x] ~~Don't deal the same character twice in a session~~: moved up to **2.6b** (2026-12-18), after reading 2.1b rounds.
 - [ ] Difficulty toggle: generic / specific / mixed.
 - [ ] "Reveal mine" button after giving up (with a confirm tap).
 - [x] ~~Quick in-game feedback~~: moved up to **2.6** at the user's request (2026-12-18).

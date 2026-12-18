@@ -11,66 +11,6 @@
 // Each entry is a shared CLUE plus a pool of at least 2 character pairs that fit it.
 // A pair is a [nameA, nameB] tuple.
 const GROUPS = [
-  {clue:"Both of your characters have family reunions that get complicated when everyone's a god.", pairs:[
-    ["Zeus","Poseidon"], ["Loki","Thor"]
-  ]},
-  {clue:"Both of your characters split their time evenly between naps and mischief.", pairs:[
-    ["Puss in Boots","Garfield"], ["Tom","Azrael"]
-  ]},
-  {clue:"Both of your characters consider whiskers non-negotiable.", pairs:[
-    ["Hello Kitty","Puss in Boots"], ["Felix the Cat","Sylvester"]
-  ]},
-  {clue:"Both of your characters found that growing up, or growing old, was never really part of the deal.", pairs:[
-    ["Peter Pan","Dorian Gray"], ["Benjamin Button","Wolverine"]
-  ]},
-  {clue:"Both of your characters are small, clever, and always one step ahead of someone bigger.", pairs:[
-    ["Mickey Mouse","Jerry"], ["Speedy Gonzales","Stuart Little"]
-  ]},
-  {clue:"Both of your characters never really had manners as part of their upbringing.", pairs:[
-    ["Tarzan","Mowgli"], ["Simba","George of the Jungle"]
-  ]},
-  {clue:"Both of your characters can make a wish come true the moment you say it out loud.", pairs:[
-    ["The Genie","Fairy Godmother"], ["The Blue Fairy","Rumpelstiltskin"]
-  ]},
-  {clue:"Both of your characters let life's problems just roll right off them, man.", pairs:[
-    ["Shaggy","The Dude"], ["Winnie the Pooh","Bill S. Preston"]
-  ]},
-  {clue:"Both of your characters are never seen with their hands bare.", pairs:[
-    ["Minion","Swiper"], ["Mickey Mouse","SpongeBob SquarePants"]
-  ]},
-  {clue:"Both of your characters are secret agents leading an ordinary double life.", pairs:[
-    ["Kim Possible","Perry the Platypus"], ["Austin Powers","Sterling Archer"], ["Kim Possible","Mr. Bean"]
-  ]},
-  {clue:"Both of your characters are not from around here, and not sorry about it.", pairs:[
-    ["Grogu","Stitch"], ["Marvin the Martian","Paul"]
-  ]},
-  {clue:"Both of your characters never seem to have a laundry day.", pairs:[
-    ["SpongeBob SquarePants","Waldo"], ["Charlie Brown","Dora the Explorer"]
-  ]},
-  {clue:"Both of your characters are man's best friend, minus most of the actual bravery.", pairs:[
-    ["Scooby-Doo","Snoopy"], ["Courage the Cowardly Dog","Odie"]
-  ]},
-  {clue:"Both of your characters beep before they speak, if they speak at all.", pairs:[
-    ["WALL-E","BB-8"], ["R2-D2","Baymax"]
-  ]},
-  {clue:"Both of your characters answer to one very odd boss.", pairs:[
-    ["Minion","Oompa Loompa"], ["Stormtrooper","Foot Soldier"]
-  ]},
-  {clue:"Both of your characters live somewhere with at least one talking household object as a neighbor.", pairs:[
-    ["SpongeBob SquarePants","Gumball Watterson"], ["Jake the Dog","Patrick Star"]
-  ]},
-  {clue:"Both of your characters have a secret lab somewhere in the house that their parents don't know about.", pairs:[
-    ["Dexter","Jimmy Neutron"], ["Doofenshmirtz","Dexter"]
-  ]},
-  {clue:"Both of your characters can turn a backyard into an entire universe just by playing in it.", pairs:[
-    ["Tommy Pickles","Bluey Heeler"], ["Calvin","Tommy Pickles"]
-  ]},
-  {clue:"Both of your characters can change the temperature or terrain of a whole room with one touch.", pairs:[
-    ["Aang","Elsa"], ["Magneto","Storm"]
-  ]},
-  {clue:"Both of your characters are a kid with way more power than any kid should have.", pairs:[
-    ["Timmy Turner","Jimmy Neutron"], ["Danny Phantom","Ben Tennyson"]
-  ]},
 
   // ---- SITCOMS ----
   {clue:"Both of your characters will correct you, whether you asked or not.", pairs:[
@@ -696,6 +636,97 @@ const CHARACTERS = {
   "Mavis":          { from: "Hotel Transylvania", u: "Dracula", wiki: "Hotel Transylvania (film)" },
   "Billy the Puppet": { from: "Saw" },
 
+  // ---- Added in Phase 2.1b (legacy groups 21-40) ----
+  "Zeus":           { from: "Greek mythology" },
+  "Poseidon":       { from: "Greek mythology" },
+  "Hades":          { from: "Hercules", u: "Greek mythology", wiki: "List of Disney's Hercules characters" },
+  "Pain and Panic": { from: "Hercules", u: "Greek mythology", wiki: "Hercules (1997 film)" },
+  "Anubis":         { from: "Egyptian mythology" },
+  "God":            { from: "Evan Almighty", wiki: "Evan Almighty" },
+  "Moses":          { from: "the Bible" },
+  "Michael Jackson": { from: "pop music" },
+  "Wally":          { from: "Where's Wally?", wiki: "Where's Wally?" },
+  "Charlie Brown":  { from: "Peanuts" },
+  "Jack Skellington": { from: "The Nightmare Before Christmas", wiki: "The Nightmare Before Christmas" },
+  "Tom":            { from: "Tom and Jerry", wiki: "Tom Cat" },
+  "Jerry":          { from: "Tom and Jerry", wiki: "Jerry Mouse" },
+  "Sylvester":      { from: "Looney Tunes", wiki: "Sylvester the Cat" },
+  "Speedy Gonzales": { from: "Looney Tunes" },
+  "Marvin the Martian": { from: "Looney Tunes" },
+  "Hello Kitty":    { from: "Sanrio" },
+  "Azrael":         { from: "The Smurfs", wiki: "Gargamel" },
+  "Goofy":          { from: "Disney cartoons" },
+  "Snoopy":         { from: "Peanuts" },
+  "Odie":           { from: "the Garfield comics", wiki: "The Garfield Movie" },
+  "Courage":        { from: "Courage the Cowardly Dog", wiki: "Courage the Cowardly Dog" },
+  "Perry the Platypus": { from: "Phineas and Ferb" },
+  "Doofenshmirtz":  { from: "Phineas and Ferb", wiki: "Dr. Doofenshmirtz" },
+  "Dexter":         { from: "Dexter's Laboratory", wiki: "Dexter's Laboratory" },
+  "Jimmy Neutron":  { from: "Jimmy Neutron" },
+  "Tommy Pickles":  { from: "Rugrats" },
+  "Stewie Griffin": { from: "Family Guy" },
+  "Maggie Simpson": { from: "The Simpsons" },
+  "Gumball":        { from: "The Amazing World of Gumball", wiki: "Gumball Watterson" },
+  "Rigby":          { from: "Regular Show", wiki: "Regular Show: The Movie" },
+  "Bluey":          { from: "Bluey", wiki: "Bluey (TV series)" },
+  "Aang":           { from: "Avatar: The Last Airbender" },
+  "The Cheshire Cat": { from: "Alice in Wonderland", wiki: "Cheshire Cat" },
+  "Peter Pan":      { from: "Peter Pan", wiki: "Peter Pan (1953 film)" },
+  "Mr. Smee":       { from: "Peter Pan" },
+  "Tarzan":         { from: "Tarzan", wiki: "Tarzan (1999 film)" },
+  "Mowgli":         { from: "The Jungle Book" },
+  "Gus":            { from: "Cinderella", wiki: "Cinderella (1950 film)" },
+  "Bianca":         { from: "The Rescuers", wiki: "The Rescuers" },
+  "Lady":           { from: "Lady and the Tramp", wiki: "Lady and the Tramp" },
+  "Quasimodo":      { from: "The Hunchback of Notre Dame" },
+  "The Hyenas":     { from: "The Lion King", wiki: "List of The Lion King (franchise) characters" },
+  "Stitch":         { from: "Lilo & Stitch", wiki: "Stitch (Lilo & Stitch)" },
+  "Kronk":          { from: "The Emperor's New Groove", wiki: "The Emperor's New Groove" },
+  "Lewis":          { from: "Meet the Robinsons", wiki: "Meet the Robinsons" },
+  "Remy":           { from: "Ratatouille", wiki: "Ratatouille (film)" },
+  "Dug":            { from: "Up", wiki: "Up (2009 film)" },
+  "Bolt":           { from: "Bolt", wiki: "Bolt (2008 film)" },
+  "Slinky":         { from: "Toy Story", wiki: "Toy Story 2" },
+  "Mr. Potato Head": { from: "Toy Story" },
+  "The Little Green Men": { from: "Toy Story", wiki: "List of Toy Story characters" },
+  "Jack-Jack":      { from: "The Incredibles", wiki: "Jack-Jack Attack" },
+  "Boo":            { from: "Monsters, Inc.", wiki: "Monsters, Inc." },
+  "The Minions":    { from: "Despicable Me", wiki: "Minions (Despicable Me)" },
+  "Flint Lockwood": { from: "Cloudy with a Chance of Meatballs", wiki: "Cloudy with a Chance of Meatballs (film)" },
+  "Hiro Hamada":    { from: "Big Hero 6", wiki: "Big Hero 6 (film)" },
+  "The Boss Baby":  { from: "The Boss Baby" },
+  "Baby Herman":    { from: "Who Framed Roger Rabbit", wiki: "Who Framed Roger Rabbit" },
+  "Stuart Little":  { from: "Stuart Little" },
+  "Splinter":       { from: "Teenage Mutant Ninja Turtles", wiki: "Splinter (Teenage Mutant Ninja Turtles)" },
+  "Foot Soldiers":  { from: "Teenage Mutant Ninja Turtles", wiki: "Foot Clan" },
+  "The Flying Monkeys": { from: "The Wizard of Oz", wiki: "Winged monkeys" },
+  "Luke Skywalker": { from: "Star Wars" },
+  "Stormtroopers":  { from: "Star Wars", wiki: "Stormtrooper (Star Wars)" },
+  "Legolas":        { from: "The Lord of the Rings", wiki: "The Lord of the Rings: The Fellowship of the Ring" },
+  "Davy Jones":     { from: "Pirates of the Caribbean", wiki: "Davy Jones (Pirates of the Caribbean)" },
+  "Black Widow":    { from: "The Avengers", u: "Marvel", wiki: "Natasha Romanoff (Marvel Cinematic Universe)" },
+  "Groot":          { from: "Guardians of the Galaxy", u: "Marvel" },
+  "Khonshu":        { from: "Moon Knight", u: "Marvel", wiki: "Khonsu" },
+  "Thanos":         { from: "Avengers: Infinity War", u: "Marvel" },
+  "The Ancient One": { from: "Doctor Strange", u: "Marvel", wiki: "Ancient One" },
+  "Professor X":    { from: "X-Men", u: "Marvel" },
+  "Lex Luthor":     { from: "Superman", u: "DC" },
+  "Austin Powers":  { from: "Austin Powers", wiki: "Austin Powers (character)" },
+  "Dr. Evil":       { from: "Austin Powers" },
+  "James Bond":     { from: "the James Bond films" },
+  "Ethan Hunt":     { from: "Mission: Impossible" },
+  "Agent J":        { from: "Men in Black", wiki: "Men in Black (1997 film)" },
+  "The Dude":       { from: "The Big Lebowski", wiki: "The Big Lebowski" },
+  "Freddy Krueger": { from: "A Nightmare on Elm Street" },
+  "Pugsley Addams": { from: "The Addams Family" },
+  "Doc Brown":      { from: "Back to the Future", wiki: "Emmett Brown" },
+  "Sheldon Cooper": { from: "The Big Bang Theory" },
+  "Ross Geller":    { from: "Friends" },
+  "Oppenheimer":    { from: "Oppenheimer", wiki: "J. Robert Oppenheimer" },
+  "Victor Frankenstein": { from: "Frankenstein" },
+  "Rocky":          { from: "Project Hail Mary", wiki: "Project Hail Mary (film)" },
+  "Ryland Grace":   { from: "Project Hail Mary", wiki: "Project Hail Mary (film)" },
+
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
@@ -788,6 +819,49 @@ const CATEGORIES = [
     members: ["Mario", "Princess Peach", "Kirby", "Link", "Sonic", "Pac-Man", "Crash Bandicoot", "Spyro",
               "Lara Croft", "Cuphead", "Jinx", "Wreck-It Ralph", "Master Chief",
               "Ellie", "Kratos", "Alan Wake", "Jesse Faden", "GLaDOS"] },
+  // Phase 2.1b: rewritten or merged from legacy groups 21-40 (see docs/AUDIT.md).
+  { id: "gods", kind: "specific", clue: "Both of you are gods.",
+    members: ["Zeus", "Poseidon", "Hades", "Thor", "Loki", "Khonshu", "Anubis", "Kratos", "God"] },
+  { id: "cats", kind: "specific", clue: "Both of you are cats.",
+    members: ["Puss in Boots", "Garfield", "Tom", "Azrael", "Hello Kitty", "Sylvester",
+              "Gumball", "The Cheshire Cat", "The Cat"] },
+  { id: "never-grow-old", kind: "specific", clue: "Both of you never grow old.",
+    members: ["Peter Pan", "Edward Cullen", "Legolas", "Dracula", "Davy Jones", "Wonder Woman"] },
+  { id: "mice-and-rats", kind: "specific", clue: "Both of you are mice or rats.",
+    members: ["Mickey Mouse", "Jerry", "Speedy Gonzales", "Stuart Little", "Remy", "Splinter", "Gus", "Bianca"] },
+  { id: "adopted", kind: "specific", clue: "Both of you were adopted.",
+    members: ["Tarzan", "Mowgli", "Po", "Stuart Little", "Superman", "Moses", "Hercules", "Luke Skywalker",
+              "Loki", "Stitch", "Quasimodo", "Lewis"] },
+  { id: "lazy", kind: "generic", clue: "Both of you are lazy.",
+    members: ["Garfield", "Homer Simpson", "Shaggy", "The Dude", "Rigby", "Patrick Star", "Snorlax",
+              "Robbie Rotten"] },
+  { id: "gloves", kind: "generic", clue: "Both of you wear gloves.",
+    members: ["Mickey Mouse", "The Minions", "Bugs Bunny", "Sonic", "Mario", "Michael Jackson", "Batman",
+              "Freddy Krueger", "Swiper"] },
+  { id: "spies", kind: "specific", clue: "Both of you are spies.",
+    members: ["Perry the Platypus", "Austin Powers", "James Bond", "Black Widow", "Agent J", "Ethan Hunt"] },
+  { id: "aliens", kind: "specific", clue: "Both of you are aliens.",
+    members: ["Grogu", "Stitch", "Marvin the Martian", "E.T.", "Superman", "Megamind", "Rocky", "Groot",
+              "The Little Green Men"] },
+  { id: "stripes", kind: "generic", clue: "Both of you wear stripes.",
+    members: ["Wally", "Freddy Krueger", "Beetlejuice", "Pugsley Addams", "Obelix", "Charlie Brown",
+              "Jack Skellington"] },
+  { id: "dogs", kind: "specific", clue: "Both of you are dogs.",
+    members: ["Scooby-Doo", "Snoopy", "Courage", "Odie", "Bluey", "Dug", "Bolt", "Goofy",
+              "Slinky", "Lady", "Gromit", "Dog"] },
+  { id: "henchmen", kind: "specific", clue: "Both of you are henchmen.",
+    members: ["The Minions", "Stormtroopers", "Kronk", "Mr. Smee", "Pain and Panic", "The Hyenas",
+              "The Flying Monkeys", "Team Rocket", "Foot Soldiers"] },
+  { id: "scientists", kind: "specific", clue: "Both of you are scientists.",
+    members: ["Dexter", "Jimmy Neutron", "Doofenshmirtz", "Rick Sanchez", "Doc Brown", "Flint Lockwood",
+              "Sheldon Cooper", "Ross Geller", "Oppenheimer", "Ryland Grace", "Hiro Hamada",
+              "Victor Frankenstein"] },
+  { id: "babies", kind: "specific", clue: "Both of you are babies.",
+    members: ["Tommy Pickles", "Stewie Griffin", "Maggie Simpson", "Jack-Jack", "The Boss Baby", "Grogu",
+              "Boo", "Baby Herman"] },
+  { id: "bald", kind: "generic", clue: "Both of you are bald.",
+    members: ["Aang", "Professor X", "Voldemort", "Gru", "Megamind", "Kratos", "Thanos", "Dr. Evil",
+              "Lex Luthor", "The Ancient One", "Mr. Potato Head"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
