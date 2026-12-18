@@ -1,6 +1,6 @@
 # Backlog and roadmap
 
-**Current phase: 0, Foundations** · last updated 2026-12-18
+**Current phase: 1, Engine v2** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
 
 ## North star
 
@@ -50,6 +50,7 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
   - *Done 2026-12-18:* `deckCode(deck)` in game.js hashes the deck data **plus the source of the dealing functions**, so it changes when either changes. CRLF/LF is normalised, so a Windows checkout and the live site agree (checked). The alphabet has no I/O/0/1. The code is shown under the Reveal button and in `tools/deal.js`'s header. Current code: **NLHR**.
   - *Decided against `?v=`:* GitHub Pages caches files for 10 minutes (`max-age=600`, checked on the live site). The deck code makes a mismatch visible and a reload fixes it, so manual version bumps aren't worth the risk of forgetting one.
 - [ ] **0.5 Bug: stale image.** `fetchCharacterImage()` doesn't cancel or ignore older requests. If you go back and reveal again quickly, a slow response from the *previous* reveal can show the wrong picture under the current name, which can also leak the earlier round's character. Found while checking 0.2 in headless Edge. Fix: keep a request counter and ignore any response that isn't the latest.
+  - *Done 2026-12-18:* `fetchCharacterImage()` takes a ticket, and only the latest ticket may touch the image. In headless Edge with a controlled fake `fetch`, the bug reproduced before the fix (Patrick Star showed round 1's picture) and both race cases pass after it. Real Wikipedia pictures still load, and the 400-deal baseline is unchanged.
 
 ## Phase 1: Engine v2 (the new data model)
 
@@ -79,7 +80,7 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   - Warnings: a clue over 8 words; banned filler words (CLUE_GUIDE §3); a character in only one category.
   - Prints the scoreboard metrics.
 - [ ] **1.5 Gold fixtures.** Implement the user's 8 gold categories from the CLUE_GUIDE (≥ 6 members each), so the engine is exercised on real target content.
-- [ ] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only.
+- [ ] **1.6 `tools/check-images.js`.** Checks each character's Wikipedia thumbnail (generic User-Agent, polite delay) and lists the misses, so we can add `wiki` overrides or accept text-only. Known miss: "Iceman" lands on a disambiguation page and needs `wiki: "Iceman (Marvel Comics)"`. Treat `type: "disambiguation"` as a miss.
 
 ## Phase 2: Migrate and rewrite the legacy deck
 
@@ -140,6 +141,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
   - Show **"from X" under every character** (Phase 1.3).
   - The players are **the user and Cande** for now, so SOURCES (their watched lists) is the main guide to who they know.
   - **Argentine folklore and pop culture are OK to add.** The user isn't sure every candidate is wanted, so add them sparingly and let playtests decide.
+- **2026-12-18:** Phase 0 complete (0.4 deck code, 0.5 stale-image fix). `roadmap-phase-0` keeps today's gameplay, so it can be merged to `main` whenever the user likes. Phase 1 continues on `engine-v2`, branched from it, because Engine v2 changes what seeds deal and mustn't go live before Phase 2.
 - **2026-12-18:** Phase 0.3 done: `tools/deal.js`. Its first runs already show the Phase 2 problems. "banana" round 1 pairs Dexter with Jimmy Neutron (two boy geniuses: seeing one gives away the other), and "dulce de leche" round 7 pairs Scooby-Doo with Snoopy under a joke clue.
 - **2026-12-18:** Phase 0.2 done. The page is split into `index.html` (UI), `deck.js` (`DECK`), and `game.js` (`deal`), with no gameplay change. Found the stale-image bug (0.5).
 - **2026-12-18:** Clue style = short, literal categories following the user's 8 gold examples (see CLUE_GUIDE). Pairs must come from different worlds. The data model moves from fixed pairs to category membership. Work proceeds one backlog item per session.

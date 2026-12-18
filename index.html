@@ -305,11 +305,17 @@
     document.getElementById('roundCount').textContent = 'Round ' + round;
   }
 
+  // Each lookup takes a ticket. A slow response from an earlier reveal must not
+  // put the wrong picture under the current name (that would also leak who the
+  // earlier character was), so only the latest ticket may touch the image.
+  let imageTicket = 0;
+
   async function fetchCharacterImage(name){
+    const ticket = ++imageTicket;
     const imgWrap = document.getElementById('charImgWrap');
     const img = document.getElementById('charImg');
     imgWrap.classList.add('hidden');
-    img.src = '';
+    img.removeAttribute('src');
 
     const searchTerm = DECK.SEARCH_OVERRIDES[name] || name;
     const query = encodeURIComponent(searchTerm.trim());
@@ -317,8 +323,9 @@
 
     try{
       const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-      if(!res.ok) return;
+      if(ticket !== imageTicket || !res.ok) return;
       const data = await res.json();
+      if(ticket !== imageTicket) return;
       const thumb = data.thumbnail && data.thumbnail.source;
       if(thumb){
         img.src = thumb;
