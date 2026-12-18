@@ -10,13 +10,16 @@ A two-phone "who am I?" guessing game in one static page ([index.html](index.htm
 
 **What a player knows = the clue + their partner's character.** Every clue and pairing decision follows from this. If either one points straight at your character, the round is ruined.
 
-## Code map (all in index.html today)
+## Code map
 
-- `GROUPS`: `[{clue, pairs: [[A, B], ...]}]`, about 141 groups with fixed pairs. Being replaced by `CHARACTERS` + `CATEGORIES` (see the backlog, Phase 1).
-- `CONTEXT_LABELS`: the "from ___" subtitle, only for ambiguous names.
-- `SEARCH_OVERRIDES`: the Wikipedia title when it differs from the display name.
-- `reveal()`: `hashCode(seed + '-' + round) % GROUPS.length` picks the group, and `hashCode(key + '-pair')` picks the pair. Player 1 sees `pair[1]` (so Player 1 *is* `pair[0]`); Player 2 sees `pair[0]`.
-- `fetchCharacterImage()`: thumbnail from the Wikipedia REST summary API; fails silently.
+Three files, loaded in order with plain `<script src>`. Both JS files also work with Node's `require()`.
+
+- [deck.js](deck.js): all content, exported as `DECK`.
+  - `GROUPS`: `[{clue, pairs: [[A, B], ...]}]`, 141 groups with fixed pairs. Being replaced by `CHARACTERS` + `CATEGORIES` (see the backlog, Phase 1).
+  - `CONTEXT_LABELS`: the "from ___" subtitle, only for ambiguous names.
+  - `SEARCH_OVERRIDES`: the Wikipedia title when it differs from the display name.
+- [game.js](game.js): `deal(seed, round, deck) → {clue, p1, p2}`. A pure, deterministic function. The seed is trimmed and lowercased; `hashCode(seed + '-' + round)` picks the group, and `hashCode(key + '-pair')` picks the pair. Player 1 *is* `p1` (their screen shows `p2`); Player 2 *is* `p2`.
+- [index.html](index.html): UI only. `reveal()` calls `deal()` and shows the partner's character. `fetchCharacterImage()` gets a thumbnail from the Wikipedia REST summary API and fails silently.
 
 ## Hard rules
 
@@ -32,7 +35,7 @@ The user's verdict on the current deck: **clues are too easy and too long.** Tar
 - **Broad:** you should be able to name 10+ characters the players know that fit. If one character comes to mind instantly, the clue is too narrow.
 - **Mismatched pairs from different worlds:** Jesus + Dr. Hibbert, Polyphemus + King Kong. Never the same franchise, a famous duo, rivals, family, or an actor and their role. Exception: meta categories (studio, actor), whose members come from different films.
 - **Plainly true for both**, so the partner can answer yes/no without hesitating.
-- **Known to the players**: see [docs/SOURCES.md](docs/SOURCES.md).
+- **Known to the players.** For now the players are the user and Cande; see [docs/SOURCES.md](docs/SOURCES.md). The game stays in English. Real people and fictional characters can share a category.
 - Mix **specific** clues (`are from DreamWorks`) with **generic** ones (`eat a lot`, `have four fingers`).
 
 The user's gold examples:

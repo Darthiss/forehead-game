@@ -114,5 +114,5 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you were played by Zendaya.` [S]: MJ · Chani · Anne Wheeler (The Greatest Showman)
 - `Both of you are from Greek mythology.` [S]: Zeus · Hades · Medusa · Polyphemus · Pegasus · the Minotaur · Odysseus · Hercules · Orpheus
 - `Both of you are from the Bible.` [S]: Jesus · Moses · Noah · Goliath · Adam · Eve · Samson · Jonah
-- `Both of you are Argentine.` [S]: Messi · Maradona · Ricardo Darín · Lali · Bizarrap · Gustavo Cerati · Marcos (Nine Queens) · *(ask the user: Mafalda, Pope Francis, Evita)*
+- `Both of you are Argentine.` [S]: Messi · Maradona · Ricardo Darín · Lali · Bizarrap · Gustavo Cerati · Marcos (Nine Queens) · Mafalda · Pope Francis · Evita · Patoruzú · El Lobizón
 - `Both of you have "man" in your name.` [G]: Iron Man · Pac-Man · Gary Oldman · Spider-Man · Aquaman · Batman · Ant-Man · Nicole Kidman · the Michelin Man *(cap how many superheroes go in, or every pair turns out to be two heroes)*

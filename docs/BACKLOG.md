@@ -41,10 +41,12 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
 ## Phase 0: Foundations (no gameplay change)
 
 - [x] **0.1 Docs.** CLAUDE.md, CLUE_GUIDE, BACKLOG, SOURCES (TV screenshots transcribed, movies grouped), CATEGORY_BANK, PLAYTEST. Raw inputs moved to `sources/`.
-- [ ] **0.2 Split index.html** into `index.html` (UI only), `deck.js` (`GROUPS`, `CONTEXT_LABELS`, `SEARCH_OVERRIDES`) and `game.js` (a pure `deal(seed, round, deck) → {clue, p1, p2}`, where Player 1 *is* `p1` and sees `p2`). Load them with plain `<script src>`. End each JS file with `if (typeof module !== 'undefined') module.exports = ...` so Node can load it too.
+- [x] **0.2 Split index.html** into `index.html` (UI only), `deck.js` (`GROUPS`, `CONTEXT_LABELS`, `SEARCH_OVERRIDES`) and `game.js` (a pure `deal(seed, round, deck) → {clue, p1, p2}`, where Player 1 *is* `p1` and sees `p2`). Load them with plain `<script src>`. End each JS file with `if (typeof module !== 'undefined') module.exports = ...` so Node can load it too.
   - *Done when:* before splitting, a scratch script that evals the old inline code records 20 seeds × rounds 1–10; after splitting, `deal()` reproduces that exactly. The page also still works when opened from disk.
+  - *Done 2026-12-18:* all 400 deals (20 seeds × 10 rounds × both roles) plus the empty-seed alert are identical; the data deep-equals the original; Node `require()` works. Headless Edge from `file://` showed 5/5 rounds matching, no page errors, and images loading.
 - [ ] **0.3 `tools/deal.js`.** `node tools/deal.js <seed> [from-to]` prints `round | clue | Player 1 is | Player 2 is`. This is the main way to judge rounds without two phones.
-- [ ] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version.
+- [ ] **0.4 Deck code.** Show a 4-character hash of the deck data on the setup screen ("Deck A3F9: both phones should show the same code"). This protects against one phone running a cached old version. Now that the content lives in `deck.js`, a phone can cache it separately from the page, so consider adding a `?v=` suffix to the script tags as well.
+- [ ] **0.5 Bug: stale image.** `fetchCharacterImage()` doesn't cancel or ignore older requests. If you go back and reveal again quickly, a slow response from the *previous* reveal can show the wrong picture under the current name, which can also leak the earlier round's character. Found while checking 0.2 in headless Edge. Fix: keep a request counter and ignore any response that isn't the latest.
 
 ## Phase 1: Engine v2 (the new data model)
 
@@ -68,7 +70,7 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   - `s = seed.trim().toLowerCase()`; PRNG = mulberry32 seeded from `hashCode`.
   - Category order = seeded shuffle of the category ids, using `hashCode(s + '#' + cycle)`, where `cycle = floor((round - 1) / n)`. **No clue repeats until the deck is exhausted.**
   - Pair: from `mulberry32(hashCode(s + '|' + round))`, pick `a`, then pick `b` among the members ≠ `a` whose world differs from `a`'s (`u ?? from`, skipped when `u === false`).
-- [ ] **1.3 UI.** Always show "from X" under the partner's character. The answering player must know exactly who it is.
+- [ ] **1.3 UI.** Always show "from X" under the partner's character. The answering player must know exactly who it is. (Confirmed by the user, 2026-12-18.)
 - [ ] **1.4 `tools/validate.js`.**
   - Errors: duplicate ids; a member missing from `CHARACTERS`; a character with no `from`; a category with < 6 members or < 4 worlds; a clue that doesn't start "Both of you".
   - Warnings: a clue over 8 words; banned filler words (CLUE_GUIDE §3); a character in only one category.
@@ -107,7 +109,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 - [ ] **4.4** Movies: Pixar, Disney, DreamWorks, Illumination, Sony, Ghibli, stop-motion.
 - [ ] **4.5** Movies: franchises, musicals, horror, comedies, classics.
 - [ ] **4.6** Beyond the lists: childhood TV, video games, mascots, myth, religion, real animals.
-- [ ] **4.7** Argentina and LatAm (confirm the candidates with the user first; see Open questions).
+- [ ] **4.7** Argentina and LatAm: Argentine folklore and pop culture are approved (see SOURCES). Add them sparingly and let playtests decide which ones land.
 
 ## Phase 5: Gameplay and fun features (ideas; prioritise with the user)
 
@@ -124,12 +126,15 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Open questions (for the user)
 
-- Keep the game in English, or switch to Spanish?
-- Is it OK to mix real people (Messi, Susana Giménez, actors) with fictional characters in the same category?
-- Show "from X" under every character? (Recommended: it helps the answering player.)
-- Is it always the same two players? If friends join, SOURCES should lean more on universal picks.
-- Argentine / LatAm childhood picks: are Mafalda, El Chavo del 8, El Chapulín Colorado, Patoruzú, Manuelita, and Topo Gigio known and wanted?
+*None open.* Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user answered the first round of questions:
+  - The game stays **in English**.
+  - Real people and fictional characters **can share a category**.
+  - Show **"from X" under every character** (Phase 1.3).
+  - The players are **the user and Cande** for now, so SOURCES (their watched lists) is the main guide to who they know.
+  - **Argentine folklore and pop culture are OK to add.** The user isn't sure every candidate is wanted, so add them sparingly and let playtests decide.
+- **2026-12-18:** Phase 0.2 done. The page is split into `index.html` (UI), `deck.js` (`DECK`), and `game.js` (`deal`), with no gameplay change. Found the stale-image bug (0.5).
 - **2026-12-18:** Clue style = short, literal categories following the user's 8 gold examples (see CLUE_GUIDE). Pairs must come from different worlds. The data model moves from fixed pairs to category membership. Work proceeds one backlog item per session.

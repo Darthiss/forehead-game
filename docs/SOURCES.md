@@ -1,6 +1,8 @@
 # Sources: who the players know
 
-The game only works if both players recognise the characters. Pick characters from these sources, roughly in order of priority:
+The game only works if both players recognise the characters. **For now the players are always the user and Cande**, so the user's watched lists are the best guide. If friends join later, lean on universal picks.
+
+Pick characters from these sources, roughly in order of priority:
 
 1. **The user's watched lists** (below). Strongest signal.
 2. **Universal pop culture and childhood**, which the user clearly knows even though it isn't listed. Their own gold examples use The Simpsons, Pokémon, LazyTown, Bob the Builder, King Kong, The Odyssey, and the Bible.
@@ -79,4 +81,7 @@ Only titles with recognisable characters. Studio groupings matter because studio
 - **Myth and religion:** Greek gods and monsters (Zeus, Hades, Medusa, Polyphemus, Pegasus, the Minotaur) · Norse gods · Bible figures (Jesus, Moses, Noah, Goliath, Adam and Eve)
 - **Real animals:** sea urchin, seahorse, octopus, platypus, sloth, penguin, chameleon...
 - **Argentina (in the current deck):** Messi, Maradona, Di María, Batistuta · Cerati, Charly García, Fito Páez, Calamaro · Darín, Francella · Susana Giménez, Mirtha Legrand, Tinelli · Lali, Tini, Emilia, María Becerra, Duki, Bizarrap, Trueno, Nicki Nicole
-- **Argentina / LatAm candidates. Ask the user before adding:** Mafalda · El Chavo del 8 & co. · El Chapulín Colorado · Patoruzú · Manuelita · Topo Gigio · Pope Francis · Evita · Che Guevara · El Eternauta
+- **Argentine folklore and pop culture: approved by the user (2026-12-18).** The user isn't sure every pick is wanted, so add them sparingly and let PLAYTEST notes decide.
+  - Pop characters: Mafalda · Patoruzú · Manuelita · Topo Gigio · El Eternauta · El Chavo del 8 & co. · El Chapulín Colorado
+  - Folk legends: El Lobizón (werewolf) · El Pombero · La Luz Mala · La Llorona · El Familiar
+  - Real figures: Pope Francis · Evita · Che Guevara · San Martín
