@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.4. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 3, Category expansion.** The user's two gameplay requests (**5.1 game controls**, **5.2 secret-word dice**) were moved ahead of 3.2 and are done and live. Next: 3.5. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
 **Live on `main`:** everything through 3.3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **2WGA** (115 categories, 601 characters, 4,754 pairs), merged 2026-12-18 with the user's OK. Checked on the live site: deck code 2WGA, no round stepper, the dice works, a rolled word deals the same as `deal.js`, and the picture loads with no errors.
 
-**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (52%, target 80%); generic clues are at 30% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (57%, target 80%); generic clues are at 28% (target ~33%), so 3.5's habits (generic) should help, so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -214,7 +214,15 @@ Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per bat
   - Kept apart: Ronald McDonald has red hair but Wendy doesn't join him (rival mascots). Real animals stay out of "tail"; the only real one is the snail in "antennae", which has no cartoon snail next to it.
   - Pictures: 603/603, none needed fixing.
   - Scoreboard: 115 categories (35 generic = 30%), 603 characters (314 in 2+ = **52%**, up from 43%), 4,782 pairs, 115/115 clues ≤ 8 words. Deck code **MCD8**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **3.4** Powers and story events. *Already shipped:* fly, invisible, super strong, magic, prison, cursed, see the future, never grow old, changed name, adopted, survive the apocalypse, chosen one, rescue a princess, live underground. *Left:* turned into an animal, came back from the dead, frozen for years, been to space, twin, London, New York, castle, move things with your mind.
+- [x] **3.4** Powers and story events. *Already shipped:* fly, invisible, super strong, magic, prison, cursed, see the future, never grow old, changed name, adopted, survive the apocalypse, chosen one, rescue a princess, live underground. *Left:* turned into an animal, came back from the dead, frozen for years, been to space, twin, London, New York, castle, move things with your mind.
+  - *Done 2026-12-18:* all nine. Two clues changed wording:
+    - "Frozen for years" became **"Both of you were frozen."**, which is plainly true for all its members: Captain America, Han Solo, Austin Powers, Dr. Evil, Jack Torrance and a woolly mammoth. Anna stays out because her film is called Frozen.
+    - "Can move things with your mind" was 9 words, so it shipped as **"Both of you move things with your mind."**
+  - Built mostly from one-category characters, so **29 of them got a second one**: Sherlock, Mary Poppins and James Bond live in London; Monica, Ross, Marshall, Miranda and Gatsby in New York; Howl, Mavis, Bean, King Candy and Joffrey in castles; Aslan and Dark Phoenix came back from the dead; Leia, Phoebe and Sheldon have a twin; Rocky, Ryland Grace, Marvin and the Man in the Moon have been to space.
+  - 11 new characters, 8 of them in a second category too: Kuzco (rich), Sparky (dogs), Imhotep (cursed, bald), Neil Armstrong (real people), Fred Weasley and Hallie (red hair), Tweedledum (round), Eleven (bald). Laika was left out: a real dog can't join "dogs" next to the cartoon dogs.
+  - Left out because they aren't plainly true: Harry Potter and Superman (came back from the dead), Buzz Lightyear (the toy never went to space).
+  - Pictures: 612/612 after fixing 1 title (Fred Weasley uses a photo of the Phelps twins).
+  - Scoreboard: 124 categories (35 generic = 28%), 612 characters (350 in 2+ = **57%**, up from 52%), 5,131 pairs, 124/124 clues ≤ 8 words. Deck code **QXLD**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
 - [ ] **3.6** Meta. *Already shipped:* DreamWorks, video games, played by Johnny Depp, played by Robin Williams, Argentine, Christmas, "man" in your name. *Left:* Pixar, Ghibli, stop-motion, more "played by" (Tom Hanks...), Greek myth, Bible. Musicals need care: half the deck sings.
 

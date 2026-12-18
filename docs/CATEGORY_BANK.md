@@ -65,7 +65,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are writers.`~~ [S]: Alan Wake · Jack Torrance (The Shining) · Diane Nguyen (BoJack Horseman) · Rita Skeeter · William Shakespeare · Edgar Allan Poe *(check the last two are known as characters)*
 - ~~`Both of you are painters.`~~ [S]: Jack Dawson · Rapunzel · Bob Ross · Van Gogh · Frida Kahlo · Picasso · Leonardo da Vinci
 - ~~`Both of you are soldiers.`~~ [S]: Captain America · Mulan · Forrest Gump · Aldo Raine · Stormtroopers · Master Chief · the Green Army Men (Toy Story) · the Foot Soldiers (TMNT)
-- `Both of you are astronauts.` [S]: Howard Wolowitz · Buzz Lightyear · Neil Armstrong · Ryland Grace · Cooper (Interstellar) · Laika *(overlaps "have been to space": pick one)*
+- `Both of you are astronauts.` *(covered by `have been to space`, shipped in 3.4)* [S]: Howard Wolowitz · Buzz Lightyear · Neil Armstrong · Ryland Grace · Cooper (Interstellar) · Laika
 - ~~`Both of you are explorers.`~~ [S]: Lara Croft · Indiana Jones · Dora · Russell (Up) · Charles Muntz · Milo Thatch · Christopher Columbus · Moana
 - ~~`Both of you are thieves or con artists.`~~ *(shipped as `are thieves`)* [S]: Frank Abagnale · Aladdin · Robin Hood · Flynn Rider · Mr. Wolf (The Bad Guys) · the Professor (Money Heist) · Marcos (Nine Queens) · Catwoman · Swiper · Carmen Sandiego
 - ~~`Both of you are the boss.`~~ *(shipped as `are bosses`, with Willy Wonka, Gru, Zuckerberg and the Boss Baby)* [S]: Michael Scott · Miranda Priestly · Mr. Krabs · Mr. Burns · Harmony Cobel · Mr. Waternoose · President Business
@@ -105,7 +105,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 ## Powers / story events
 
 - ~~`Both of you can fly.`~~ [S]: Superman · Peter Pan · Toothless · Mary Poppins · Howl · Captain Marvel · Falcon · Doctor Strange · Haku *(not Buzz: "falling with style" starts arguments)*
-- `Both of you can move things with your mind.` [S]: Jesse Faden (Control) · Eleven (Stranger Things) · Dark Phoenix · Darth Vader · Yoda · Matilda *(check)* · Carrie White *(check)*
+- ~~`Both of you can move things with your mind.`~~ *(shipped as `move things with your mind`, 8 words)* [S]: Jesse Faden (Control) · Eleven · Dark Phoenix · Wanda · Yoda · Darth Vader · Mewtwo
 - ~~`Both of you can turn invisible.`~~ [S]: Sue Storm · Violet Parr · Frodo · Harry Potter · Randall Boggs · the Cheshire Cat
 - ~~`Both of you are the chosen one.`~~ [S]: Neo · Harry Potter · Po · Aang · Moana · Emmet · Paul Atreides
 - `Both of you can stretch.` [S]: Reed Richards · Elastigirl · Slinky · Inspector Gadget · Flubber *(only 5 so far)*
@@ -113,20 +113,20 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you rescue a princess.`~~ [S]: Mario · Link · Shrek · Westley · Luke Skywalker · Aladdin · Wreck-It Ralph
 - ~~`Both of you are super strong.`~~ [S]: Hercules · Hulk · Superman · Wonder Woman · Popeye · Mr. Incredible · Luke Cage · Jessica Jones · Ginormica
 - ~~`Both of you can do magic.`~~ [S]: Harry Potter · Gandalf · Doctor Strange · Wanda · Winifred Sanderson · Howl · Merlin · Ursula · Maleficent · Elsa · Constantine
-- `Both of you were turned into an animal.` [S]: Kuzco · Kenai · Tiana · Mei Lee · Elinor (Brave) · Chihiro's parents · the Beast
-- `Both of you came back from the dead.` [S]: Jesus · Gandalf · Jon Snow · Sparky (Frankenweenie) · Bella Baxter (Poor Things) · Harry Potter · Barbossa · Frankenstein's monster
+- ~~`Both of you were turned into an animal.`~~ [S]: Kuzco · Kenai · Tiana · Prince Naveen · Mei Lee · Queen Elinor · the Beast
+- ~~`Both of you came back from the dead.`~~ [S]: Jesus · Gandalf · Aslan · Barbossa · Neo · Dark Phoenix · Sparky (Frankenweenie) · Imhotep (The Mummy) *(Harry Potter and Superman left out: not plainly true)*
 - ~~`Both of you can see the future.`~~ [S]: Bruno Madrigal · Professor Trelawney · the Oracle · Doctor Strange · Paul Atreides · Nostradamus
 - ~~`Both of you were cursed.`~~ [S]: the Beast · Fiona · Davy Jones · Barbossa · Aurora · Sophie (Howl's Moving Castle) · Prince Naveen
 - ~~`Both of you live after the end of the world.`~~ *(shipped as `survive the apocalypse`)* [S]: Joel · Ellie (The Last of Us) · Rick Grimes (The Walking Dead) · WALL-E · Furiosa · Neo · John Connor · Katniss Everdeen
 - ~~`Both of you have been to prison.`~~ [S]: Jean Valjean · Andy Dufresne · Sirius Black · Luke Cage · Hannibal Lecter · the Minions · Loki · the Joker
 - `Both of you are in a love triangle.` [S]: Christine Daaé · Satine · Bella Swan · Katniss Everdeen · Rose (Titanic)
 - ~~`Both of you live underground.`~~ [S]: the Phantom · Hades · Splinter · Gollum · Pennywise · Mr. Fox · a mole · an earthworm
-- `Both of you were frozen for years.` [S]: Captain America · Han Solo · Scrat · The Thing · Austin Powers
-- `Both of you have been to space.` [S]: Ryland Grace · Cooper (Interstellar) · WALL-E · Elio · Gary Goodspeed · Buzz Lightyear · Rick Sanchez
-- `Both of you have a twin.` [S]: Dipper Pines · Luke Skywalker · Hallie / Annie (The Parent Trap) · the Grady twins · Fred Weasley · Jaime Lannister · Tweedledum
-- `Both of you live in London.` [S]: Paddington · Sherlock · Sweeney Todd · Mary Poppins · Ebenezer Scrooge · Will Thacker (Notting Hill)
-- `Both of you live in New York.` [S]: Spider-Man · Monica Geller · Ted Mosby · Alex the Lion · Miranda Priestly · Daredevil · Jessica Jones
-- `Both of you live in a castle.` [S]: the Beast · Dracula · Howl · Elsa · Bean · Princess Peach
+- ~~`Both of you were frozen for years.`~~ *(shipped as `were frozen`)* [S]: Captain America · Han Solo · Austin Powers · Dr. Evil · Jack Torrance · a woolly mammoth *(not Anna: her film is called Frozen)*
+- ~~`Both of you have been to space.`~~ [S]: Ryland Grace · Rocky · Cooper (Interstellar) · WALL-E · Rick Sanchez · Neil Armstrong · E.T. · Marvin the Martian · an Among Us crewmate · the Man in the Moon *(not Buzz: the toy never went)*
+- ~~`Both of you have a twin.`~~ [S]: Luke · Leia · Cersei · Phoebe Buffay · Sheldon Cooper · Fred Weasley · Hallie (The Parent Trap) · Tweedledum
+- ~~`Both of you live in London.`~~ [S]: Paddington · Sherlock · Sweeney Todd · Mary Poppins · Ebenezer Scrooge · Elizabeth II · James Bond · Austin Powers
+- ~~`Both of you live in New York.`~~ [S]: Spider-Man · Daredevil · Monica Geller · Ross Geller · Alex the Lion · Miranda Priestly · Marshall Eriksen · Splinter · Stuart Little · Jay Gatsby
+- ~~`Both of you live in a castle.`~~ [S]: the Beast · Dracula · Mavis · Howl · Elsa · Bean · Princess Peach · Bowser · King Candy · Dumbledore · Joffrey
 - ~~`Both of you are in high school.`~~ [S]: Laura Palmer · Regina George · Troy Bolton · Mia Thermopolis · Kat Stratford · Bella Swan
 - `Both of you have a pet.` [G]: Lilo · Dorothy · Harry Potter · Charlie Brown · Jon Arbuckle · Ash Ketchum · Rapunzel · Phineas & Ferb
 
