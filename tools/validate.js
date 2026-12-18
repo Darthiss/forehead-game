@@ -110,6 +110,5 @@ row('Characters', `${chars} (${multi} in 2+ categories = ${pct(multi, chars)}, t
 row('Dealable pairs', `${dealablePairs} (target 3,000+)`);
 row('Clues of 8 words or fewer', `${wordCounts.filter(w => w <= MAX_WORDS).length}/${wordCounts.length}` +
   (sorted.length ? `, median ${sorted[Math.floor(sorted.length / 2)]}, longest ${sorted[sorted.length - 1]}` : ''));
-row('Legacy groups left', `${(DECK.GROUPS || []).length} (Phase 2 takes this to 0)`);
 
 process.exitCode = errors.length ? 1 : 0;

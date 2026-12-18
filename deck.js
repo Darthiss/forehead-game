@@ -1,74 +1,9 @@
-// deck.js: all game content (clues, character pairs, display and lookup metadata).
+// deck.js: all game content: the characters and the clue categories they belong to.
 // Loaded by index.html via <script src> and by Node tools via require().
 // Changing anything here changes what a seed deals, so both phones must run the same version.
 
 // ============================================================================
-// LEGACY DECK (pre engine v2): GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES.
-// Phase 2 audits these and moves what survives into CHARACTERS / CATEGORIES
-// below, so this section shrinks to nothing. See docs/BACKLOG.md.
-// ============================================================================
-
-// Each entry is a shared CLUE plus a pool of at least 2 character pairs that fit it.
-// A pair is a [nameA, nameB] tuple.
-const GROUPS = [
-
-
-
-
-
-
-
-
-
-
-
-
-
-];
-
-// Short "from ___" labels shown under a character's name when the name
-// alone is too generic or ambiguous to place (e.g. "Tom", "Rey", "Data").
-// Characters that are already unambiguous (Harry Potter, Gandalf, etc.)
-// simply aren't in this map, so no subtitle appears for them.
-const CONTEXT_LABELS = {
-  "Tom":"Tom and Jerry", "Jerry":"Tom and Jerry",
-  "Alice":"Alice in Wonderland", "Maria":"West Side Story",
-  "Tony":"West Side Story", "Kim":"Miss Saigon",
-  "The Genie":"Aladdin", "Data":"Star Trek",
-  "Backpack":"Dora the Explorer", "Chip the Teacup":"Beauty and the Beast",
-  "The Beast":"Beauty and the Beast", "The Red Bird":"Angry Birds",
-  "The Brown M&M":"M&M's mascots", "Green M&M":"M&M's mascots",
-  "A Smurf":"The Smurfs", "The Eye of Sauron":"The Lord of the Rings",
-  "Stuart the Minion":"Despicable Me", "King Candy":"Wreck-It Ralph",
-  "Foot Soldier":"Teenage Mutant Ninja Turtles", "Storm":"X-Men",
-  "Scar":"The Lion King", "Donkey":"Shrek", "Olaf":"Frozen",
-  "Paul":"a 2011 sci-fi comedy", "Rey":"Star Wars",
-  "Momo":"an internet horror legend", "Cyborg":"Teen Titans / DC Comics",
-  "Cyclops":"X-Men", "Odie":"Garfield", "Neo":"The Matrix"
-};
-
-// For a handful of names, appending "(Context)" to the plain name still
-// wouldn't match how Wikipedia actually titles the article, so we give
-// those a fully custom search string instead.
-const SEARCH_OVERRIDES = {
-  "The Eye of Sauron":"Sauron", "Stuart the Minion":"Minions (film)",
-  "Jerry":"Jerry Mouse", "Tom":"Tom Cat (Tom and Jerry)",
-  "Rey":"Rey (Star Wars)", "Storm":"Storm (Marvel Comics)",
-  "Scar":"Scar (The Lion King)", "Donkey":"Donkey (Shrek)",
-  "Olaf":"Olaf (Frozen)", "Cyborg":"Cyborg (DC Comics)",
-  "Cyclops":"Cyclops (Marvel Comics)", "Foot Soldier":"Foot Clan",
-  "Momo":"Momo Challenge", "Backpack":"Backpack (Dora the Explorer)",
-  "The Beast":"Beast (Beauty and the Beast)",
-  "Chip the Teacup":"Chip (Beauty and the Beast)",
-  "The Genie":"Genie (Aladdin)", "Data":"Data (Star Trek)",
-  "Alice":"Alice (Alice's Adventures in Wonderland)",
-  "Maria":"Maria (West Side Story)", "Tony":"Tony (West Side Story)",
-  "Kim":"Kim (Miss Saigon)", "The Red Bird":"Red (Angry Birds)",
-  "Paul":"Paul (2011 film)"
-};
-
-// ============================================================================
-// ENGINE V2 DECK. Rules for clues and members: docs/CLUE_GUIDE.md.
+// THE DECK. Rules for clues and members: docs/CLUE_GUIDE.md.
 // Check after every edit: node tools/validate.js
 // ============================================================================
 
@@ -882,5 +817,5 @@ const CATEGORIES = [
     members: ["Gollum", "Scrooge McDuck", "Mr. Krabs", "Mr. Burns", "King Midas", "Veruca Salt"] },
 ];
 
-const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
+const DECK = { CHARACTERS, CATEGORIES };
 if (typeof module !== 'undefined') module.exports = DECK;
