@@ -2,6 +2,12 @@
 // Loaded by index.html via <script src> and by Node tools via require().
 // Changing anything here changes what a seed deals, so both phones must run the same version.
 
+// ============================================================================
+// LEGACY DECK (pre engine v2): GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES.
+// Phase 2 audits these and moves what survives into CHARACTERS / CATEGORIES
+// below, so this section shrinks to nothing. See docs/BACKLOG.md.
+// ============================================================================
+
 // Each entry is a shared CLUE plus a pool of at least 2 character pairs that fit it.
 // A pair is a [nameA, nameB] tuple.
 const GROUPS = [
@@ -497,5 +503,135 @@ const SEARCH_OVERRIDES = {
   "Paul":"Paul (2011 film)"
 };
 
-const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES };
+// ============================================================================
+// ENGINE V2 DECK. Rules for clues and members: docs/CLUE_GUIDE.md.
+// Check after every edit: node tools/validate.js
+// ============================================================================
+
+// Every character that can be dealt: display name -> details.
+//   from: where they're from, shown as "from X" (reads after the word "from":
+//         "Shrek", "the Bible", "the animal kingdom", "Super Mario").
+//   u:    the shared world used to keep pairs apart; defaults to `from`.
+//         Characters of one world never pair (all Marvel = "Marvel").
+//         u: false means no world at all (real animals): pairs with anyone.
+//   wiki: the Wikipedia article title for the picture, when it isn't the name.
+const CHARACTERS = {
+  // Real animals
+  "Seahorse":       { from: "the animal kingdom", u: false },
+  "Sea urchin":     { from: "the animal kingdom", u: false },
+  "Octopus":        { from: "the animal kingdom", u: false },
+  "Jellyfish":      { from: "the animal kingdom", u: false },
+  "Shark":          { from: "the animal kingdom", u: false },
+  "Dolphin":        { from: "the animal kingdom", u: false },
+
+  // Myth, religion, real people
+  "Jesus":          { from: "the Bible" },
+  "Goliath":        { from: "the Bible" },
+  "Polyphemus":     { from: "The Odyssey", u: "Greek mythology" },
+  "Frank Abagnale": { from: "Catch Me If You Can" },
+
+  // Animation: films
+  "Nemo":           { from: "Finding Nemo", wiki: "Finding Nemo" },
+  "Dory":           { from: "Finding Nemo", wiki: "Dory (Finding Nemo)" },
+  "Hank":           { from: "Finding Dory", u: "Finding Nemo", wiki: "Finding Dory" },
+  "Sebastian":      { from: "The Little Mermaid", wiki: "Sebastian (The Little Mermaid)" },
+  "Baymax":         { from: "Big Hero 6" },
+  "Rapunzel":       { from: "Tangled", wiki: "Rapunzel (Disney)" },
+  "Ginormica":      { from: "Monsters vs Aliens", wiki: "Monsters vs. Aliens" },
+  "B.O.B.":         { from: "Monsters vs Aliens", wiki: "Monsters vs. Aliens" },
+  "Vanellope von Schweetz": { from: "Wreck-It Ralph" },
+  "Fiona":          { from: "Shrek", wiki: "Princess Fiona" },
+  "Shrek":          { from: "Shrek", wiki: "Shrek (character)" },
+  "Puss in Boots":  { from: "Puss in Boots", u: "Shrek", wiki: "Puss in Boots (Shrek)" },
+  "Merida":         { from: "Brave", wiki: "Merida (Brave)" },
+  "Tiana":          { from: "The Princess and the Frog", wiki: "Tiana (Disney)" },
+  "Jasmine":        { from: "Aladdin", wiki: "Princess Jasmine" },
+  "Mulan":          { from: "Mulan", wiki: "Fa Mulan" },
+  "San":            { from: "Princess Mononoke", wiki: "Princess Mononoke" },
+  "Hiccup":         { from: "How to Train Your Dragon", wiki: "Hiccup Horrendous Haddock III" },
+  "Po":             { from: "Kung Fu Panda", wiki: "Po (Kung Fu Panda)" },
+  "Megamind":       { from: "Megamind" },
+  "Alex the Lion":  { from: "Madagascar", wiki: "Madagascar (2005 film)" },
+  "Mr. Wolf":       { from: "The Bad Guys", wiki: "The Bad Guys (film)" },
+  "Barry B. Benson": { from: "Bee Movie" },
+  "Roz":            { from: "The Wild Robot", wiki: "The Wild Robot (film)" },
+  "The Grinch":     { from: "How the Grinch Stole Christmas" },
+  "Godzilla":       { from: "Godzilla" },
+  "King Kong":      { from: "King Kong" },
+  "The Iron Giant": { from: "The Iron Giant" },
+  "E.T.":           { from: "E.T. the Extra-Terrestrial", wiki: "E.T. the Extra-Terrestrial (character)" },
+
+  // Animation: TV and classic cartoons
+  "Squidward Tentacles": { from: "SpongeBob SquarePants" },
+  "Patrick Star":   { from: "SpongeBob SquarePants" },
+  "Dr. Hibbert":    { from: "The Simpsons" },
+  "Homer Simpson":  { from: "The Simpsons" },
+  "Katara":         { from: "Avatar: The Last Airbender", wiki: "Katara (Avatar: The Last Airbender)" },
+  "Azula":          { from: "Avatar: The Last Airbender", wiki: "Azula" },
+  "Bean":           { from: "Disenchantment", wiki: "Disenchantment (TV series)" },
+  "Rick Sanchez":   { from: "Rick and Morty" },
+  "Team Rocket":    { from: "Pokémon" },
+  "Snorlax":        { from: "Pokémon" },
+  "Robbie Rotten":  { from: "LazyTown" },
+  "Bob the Builder": { from: "Bob the Builder" },
+  "Mickey Mouse":   { from: "Disney cartoons" },
+  "Bugs Bunny":     { from: "Looney Tunes" },
+  "Garfield":       { from: "the Garfield comics" },
+  "Shaggy":         { from: "Scooby-Doo", wiki: "Shaggy Rogers" },
+  "Cookie Monster": { from: "Sesame Street" },
+  "Kermit the Frog": { from: "The Muppets" },
+  "Winnie the Pooh": { from: "The Many Adventures of Winnie the Pooh", wiki: "Winnie-the-Pooh" },
+
+  // Live action
+  "Dr. House":      { from: "House", wiki: "Gregory House" },
+  "Joey Tribbiani": { from: "Friends" },
+  "Princess Leia":  { from: "Star Wars" },
+  "Mia Thermopolis": { from: "The Princess Diaries", wiki: "The Princess Diaries (film)" },
+  "Buttercup":      { from: "The Princess Bride", wiki: "The Princess Bride (film)" },
+  "Fezzik":         { from: "The Princess Bride", wiki: "The Princess Bride (film)" },
+  "Hagrid":         { from: "Harry Potter", u: "Wizarding World", wiki: "Rubeus Hagrid" },
+  "Doctor Strange": { from: "Doctor Strange", u: "Marvel" },
+  "Loki":           { from: "Thor", u: "Marvel", wiki: "Loki (Marvel Cinematic Universe)" },
+  "Mrs. Doubtfire": { from: "Mrs. Doubtfire" },
+  "The Copeland brothers": { from: "White Chicks", wiki: "White Chicks" },
+  "Augustus Gloop": { from: "Charlie and the Chocolate Factory" },
+
+  // Video games
+  "Princess Peach": { from: "Super Mario", u: "Nintendo" },
+  "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
+  "Pac-Man":        { from: "classic arcade games", wiki: "Pac-Man (character)" },
+};
+
+// One shared clue + every character it fits. Each category needs at least
+// 6 members from at least 4 different worlds (checked by tools/validate.js).
+//   kind: "specific" (clear membership: princesses, from DreamWorks)
+//      or "generic" (a trait lots of characters share: eat a lot).
+const CATEGORIES = [
+  // The user's gold examples (docs/CLUE_GUIDE.md section 2).
+  { id: "underwater-animals", kind: "specific", clue: "Both of you are animals that live underwater.",
+    members: ["Seahorse", "Sea urchin", "Octopus", "Jellyfish", "Shark", "Dolphin",
+              "Nemo", "Dory", "Hank", "Squidward Tentacles", "Patrick Star", "Sebastian"] },
+  { id: "healers", kind: "specific", clue: "Both of you are healers.",
+    members: ["Jesus", "Dr. Hibbert", "Dr. House", "Baymax", "Katara", "Doctor Strange", "Rapunzel"] },
+  { id: "giants", kind: "specific", clue: "Both of you are giants.",
+    members: ["Polyphemus", "King Kong", "Hagrid", "The Iron Giant", "Godzilla", "Ginormica",
+              "Fezzik", "Goliath"] },
+  { id: "eat-a-lot", kind: "generic", clue: "Both of you eat a lot.",
+    members: ["Homer Simpson", "Kirby", "Garfield", "Cookie Monster", "Winnie the Pooh", "Snorlax",
+              "Shaggy", "Joey Tribbiani", "Po", "Augustus Gloop", "Pac-Man"] },
+  { id: "princesses", kind: "specific", clue: "Both of you are princesses.",
+    members: ["Azula", "Vanellope von Schweetz", "Princess Leia", "Fiona", "Mia Thermopolis",
+              "Merida", "Tiana", "Jasmine", "Bean", "Princess Peach", "San", "Buttercup"] },
+  { id: "disguises", kind: "specific", clue: "Both of you wear disguises.",
+    members: ["Team Rocket", "Robbie Rotten", "Mrs. Doubtfire", "Mulan", "Frank Abagnale",
+              "The Copeland brothers", "Loki", "The Grinch"] },
+  { id: "dreamworks", kind: "specific", clue: "Both of you are from DreamWorks movies.",
+    members: ["B.O.B.", "Hiccup", "Shrek", "Po", "Megamind", "Alex the Lion", "Mr. Wolf",
+              "Barry B. Benson", "Roz", "Puss in Boots"] },
+  { id: "four-fingers", kind: "generic", clue: "Both of you have four fingers.",
+    members: ["Bob the Builder", "E.T.", "Homer Simpson", "Mickey Mouse", "Bugs Bunny",
+              "Rick Sanchez", "Kermit the Frog"] },
+];
+
+const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
 if (typeof module !== 'undefined') module.exports = DECK;

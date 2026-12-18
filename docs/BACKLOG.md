@@ -56,7 +56,7 @@ Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was mea
 
 Ship rule: don't put this live until Phase 2 has at least 40 categories. Build it on a branch (the user decides on branch, commit, and push).
 
-- [ ] **1.1 Data model** in `deck.js`:
+- [x] **1.1 Data model** in `deck.js`:
   ```js
   const CHARACTERS = {
     "Azula": { from: "Avatar: The Last Airbender" },
@@ -70,6 +70,7 @@ Ship rule: don't put this live until Phase 2 has at least 40 categories. Build i
   ];
   ```
   `CONTEXT_LABELS` folds into `from`, and `SEARCH_OVERRIDES` into `wiki`. An optional `sameUniverseOk: true` exists for rare franchise-level categories.
+  - *Done 2026-12-18:* `CHARACTERS` and `CATEGORIES` added below a clearly marked LEGACY section. The legacy `GROUPS` / `CONTEXT_LABELS` / `SEARCH_OVERRIDES` stay until the Phase 2 audit has moved everything over, and `deal()` keeps using them until 1.2. The first content is the 8 gold categories (73 characters), which is 1.5's content; 1.5 gets ticked once the validator passes it.
 - [ ] **1.2 Selection** in `game.js`. Fully deterministic, no `Math.random`:
   - `s = seed.trim().toLowerCase()`; PRNG = mulberry32 seeded from `hashCode`.
   - Category order = seeded shuffle of the category ids, using `hashCode(s + '#' + cycle)`, where `cycle = floor((round - 1) / n)`. **No clue repeats until the deck is exhausted.**
