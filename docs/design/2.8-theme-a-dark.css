@@ -1,0 +1,50 @@
+/* A, dark: chunky outlines + hard shadows + tilted stickers, on a dark page.
+   Palettes swap the variables (html.pal-*). Photos are shown whole, never cropped. */
+html.pal-acid   { --bg:#1B1530; --surface:#2A2246; --ink:#07050D; --text:#F7F4FF; --muted:#ADA4CC; --p1:#C8F53B; --p2:#FF4FA0; }
+html.pal-arcade { --bg:#0F1428; --surface:#1B2340; --ink:#04060E; --text:#F2F5FF; --muted:#9AA6CC; --p1:#FF8A2A; --p2:#4F7BFF; }
+html.pal-red    { --bg:#151313; --surface:#242020; --ink:#000000; --text:#FFF4E6; --muted:#B8AA9C; --p1:#FFE6C2; --p2:#FF3B47; }
+body{
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(70% 40% at 50% -5%, color-mix(in srgb, var(--p2) 22%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1.3px);
+  background-size: 100% 100%, 16px 16px;
+  color: var(--text);
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+label, .sub, .round-row, .role-btn, input[type=text], .cta, .deck-code, .instructions, .rate, .feedback-row,
+.small-btn, .clue-note, .sticker .label, .sticker .name, .sticker .char-context, .warning, .feedback-status{ font-family: inherit; }
+h1{ font-size: 2.1rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; color: var(--text); }
+h1 span{ color: var(--ink); background: var(--p2); padding: 0 12px 4px; border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink); display:inline-block; transform: rotate(-2deg); }
+.sub{ color: var(--muted); font-weight: 700; }
+.panel{ background: var(--surface); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+label{ color: var(--muted); font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.7px; }
+input[type=text]{ background: var(--bg); color: var(--text); border: 3px solid var(--ink); border-radius: 14px; font-weight: 700; }
+input[type=text]:focus{ outline:none; box-shadow: 4px 4px 0 var(--p1); }
+.role-btn{ background: var(--bg); color: var(--text); border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; }
+.role-btn.active{ background: var(--p2); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.round-row button{ width: 50px; height: 50px; background: var(--p1); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 900; font-size: 1.4rem; }
+.round-row .count{ color: var(--text); font-weight: 900; font-size: 1.35rem; }
+.cta{ background: var(--p1); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); font-weight: 900; font-size: 1.2rem; padding: 17px; }
+.deck-code{ color: var(--muted); font-weight: 700; } .deck-code b{ color: var(--p1); }
+.clue-note{ background: var(--p1); color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink);
+  font-size: 1.45rem; font-weight: 900; padding: 18px; transform: rotate(-2deg); line-height: 1.2; }
+.clue-note b{ font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 6px; }
+.sticker{ background: var(--surface); color: var(--text); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(1.5deg); }
+.sticker .label{ color: var(--p2); font-weight: 900; letter-spacing: 0.6px; }
+.sticker .name{ font-size: 2.3rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1.05; }
+/* Whole picture, at its own shape: no circle, no crop. */
+.sticker .char-img-wrap{ width: fit-content; height: auto; max-width: 100%; margin: 0 auto 18px; border: 3px solid var(--ink);
+  border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); background: var(--bg); display: block; transform: rotate(-1.5deg); }
+.sticker .char-img-wrap img{ display:block; width:auto; height:auto; max-width:100%; max-height: 270px; object-fit: contain; }
+.sticker .char-context{ color: var(--p1); font-style: normal; font-weight: 800; font-size: 0.95rem; margin-top: 6px; }
+.warning{ color: var(--p2); font-weight: 800; }
+.instructions{ color: var(--muted); } .instructions b{ color: var(--text); }
+.rate-title{ color: var(--text); font-weight: 900; } .rate-q{ color: var(--muted); font-weight: 800; }
+.chip{ background: var(--bg); color: var(--text); border: 2px solid var(--ink); font-weight: 800; }
+.chip.on{ background: var(--p1); color: var(--ink); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.rate-saved{ color: var(--p1); font-weight: 900; }
+.small-btn{ background: var(--bg); color: var(--text); border: 2px solid var(--ink); font-weight: 800; }
+.small-btn.primary{ background: var(--p2); color: var(--ink); border-color: var(--ink); }
+.feedback-row{ color: var(--text); font-weight: 800; border-top: 2px dashed color-mix(in srgb, var(--muted) 50%, transparent); }

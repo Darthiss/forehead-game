@@ -2,275 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#151313">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Guess the Character — Forehead Game</title>
 <style>
+  /* Look: direction A (chunky outlines, hard shadows, tilted stickers), always dark,
+     "game show" palette. The user wants few colours: charcoal, cream and red only. */
   :root{
-    --ink: #241536;
-    --paper: #FBF3E7;
-    --bg: #1B1036;
-    --bg2: #2A1B4A;
-    --coral: #FF6B5B;
-    --gold: #FFC857;
-    --muted: #C9BEDD;
+    --bg: #151313;
+    --surface: #242020;
+    --ink: #000000;       /* outlines and hard shadows */
+    --text: #FFF4E6;
+    --muted: #B8AA9C;
+    --cream: #FFE6C2;     /* main buttons, the clue */
+    --red: #FF3B47;       /* accents */
+    color-scheme: dark;
   }
-  *{box-sizing:border-box;}
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust: 100%; }
   body{
     margin:0;
     min-height:100vh;
-    background: radial-gradient(circle at 50% -10%, var(--bg2), var(--bg) 60%);
-    color: var(--paper);
-    font-family: Georgia, 'Times New Roman', serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(70% 40% at 50% -5%, rgba(255,59,71,0.22), transparent 70%),
+      radial-gradient(rgba(255,244,230,0.07) 1px, transparent 1.3px);
+    background-size: 100% 100%, 16px 16px;
+    color: var(--text);
+    font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     display:flex;
     justify-content:center;
-    padding: 28px 16px 60px;
+    padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(60px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
+  button, input, textarea{ font-family: inherit; }
   .wrap{ width:100%; max-width:440px; }
-  h1{
-    font-size: 1.5rem;
-    line-height:1.2;
-    text-align:center;
-    margin: 4px 0 2px;
-    letter-spacing: 0.3px;
+  .hidden{ display:none !important; }
+
+  h1{ font-size: 2.1rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1.2; text-align:center; margin: 4px 0 8px; }
+  h1 span{
+    display:inline-block;
+    color: var(--ink);
+    background: var(--red);
+    padding: 0 12px 4px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-2deg);
   }
-  h1 span{ color: var(--gold); }
-  .sub{
-    text-align:center;
-    color: var(--muted);
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    margin: 0 0 24px;
-  }
+  .sub{ text-align:center; color: var(--muted); font-weight: 700; font-size: 0.85rem; margin: 0 0 24px; }
+
   .panel{
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 18px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
     padding: 20px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
-  label{
-    display:block;
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
+  label{ display:block; color: var(--muted); font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
   input[type=text]{
     width:100%;
     padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(0,0,0,0.2);
-    color: var(--paper);
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 1rem;
-    margin-bottom: 16px;
+    background: var(--bg);
+    color: var(--text);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    font-size: 1rem;           /* 16px or more, so iPhones don't zoom in */
+    font-weight: 700;
+    margin-bottom: 18px;
   }
-  input[type=text]:focus{ outline: 2px solid var(--gold); }
+  input[type=text]::placeholder{ color: var(--muted); opacity: 0.7; font-weight: 600; }
+  input[type=text]:focus{ outline:none; box-shadow: 4px 4px 0 var(--red); }
 
-  .role-row{ display:flex; gap:10px; margin-bottom: 16px; }
+  .round-row{ display:flex; align-items:center; justify-content:center; gap: 16px; margin-bottom: 18px; }
+  .round-row button{
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor:pointer;
+  }
+  .round-row .count{ color: var(--text); font-weight: 900; font-size: 1.35rem; min-width: 100px; text-align:center; }
+
+  .role-row{ display:flex; gap:10px; margin-bottom: 18px; }
   .role-btn{
     flex:1;
     padding: 12px 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(0,0,0,0.15);
-    color: var(--paper);
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
     text-align:center;
+    background: var(--bg);
+    color: var(--text);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.95rem;
     cursor:pointer;
   }
-  .role-btn.active{
-    background: var(--coral);
-    border-color: var(--coral);
-    color: var(--ink);
-    font-weight:bold;
-  }
-
-  .round-row{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap: 14px;
-    margin-bottom: 18px;
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-  }
-  .round-row button{
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(0,0,0,0.2);
-    color: var(--paper);
-    font-size: 1.1rem;
-    cursor:pointer;
-  }
-  .round-row .count{ font-size: 1rem; color: var(--muted); min-width: 70px; text-align:center; }
+  .role-btn.active{ background: var(--red); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 
   .cta{
     width:100%;
-    padding: 15px;
-    border-radius: 14px;
-    border: none;
-    background: var(--gold);
+    padding: 17px;
+    background: var(--cream);
     color: var(--ink);
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-weight:bold;
-    font-size: 1rem;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+    font-weight: 900;
+    font-size: 1.2rem;
     cursor:pointer;
   }
-  .cta:active{ transform: scale(0.98); }
+  .cta:active, .round-row button:active, .chip:active, .small-btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
-  .deck-code{
-    margin: 14px 0 0;
-    text-align:center;
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  .deck-code b{
-    color: var(--gold);
-    font-family: 'Courier New', monospace;
-    font-size: 0.95rem;
-    letter-spacing: 2px;
-  }
+  .deck-code{ margin: 14px 0 0; text-align:center; color: var(--muted); font-weight: 700; font-size: 0.75rem; }
+  .deck-code b{ color: var(--cream); font-family: ui-monospace, "SF Mono", "Courier New", monospace; font-size: 0.95rem; letter-spacing: 2px; }
 
-  .hidden{ display:none; }
+  /* How it works: open on the first visit, folded once you've played. */
+  .instructions{ color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  .instructions summary{ list-style: none; display:flex; justify-content:space-between; align-items:center; color: var(--text); font-weight: 900; font-size: 0.95rem; cursor:pointer; }
+  .instructions summary::-webkit-details-marker{ display:none; }
+  .instructions summary::after{ content:"+"; color: var(--cream); font-size: 1.4rem; line-height: 1; }
+  .instructions[open] summary::after{ content:"\2212"; }
+  .instructions ul{ margin: 12px 0 0; padding-left: 20px; }
+  .instructions li{ margin-bottom: 6px; }
+  .instructions b{ color: var(--text); }
 
+  /* Reveal screen: the clue and the character are two tilted stickers. */
   .clue-note{
-    background: var(--gold);
+    --tilt: -2deg;
+    background: var(--cream);
     color: var(--ink);
-    border-radius: 4px;
-    padding: 14px 16px;
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 1rem;
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 18px;
     text-align:center;
-    transform: rotate(-1.5deg);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.2;
+    transform: rotate(var(--tilt));
     margin: 6px 0 26px;
   }
-  .clue-note b{ display:block; font-size:0.68rem; letter-spacing:0.5px; margin-bottom:4px; opacity:0.7; }
-
+  .clue-note b{ display:block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.65; margin-bottom: 6px; }
   .sticker{
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 16px;
-    padding: 28px 18px;
+    --tilt: 1.5deg;
+    background: var(--surface);
+    color: var(--text);
+    border: 3px solid var(--ink);
+    border-radius: 26px;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 24px 18px;
     text-align:center;
-    transform: rotate(1.2deg);
-    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-    margin-bottom: 18px;
+    transform: rotate(var(--tilt));
+    margin-bottom: 22px;
   }
-  .sticker .label{
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.5px;
-    color: #7a6a56;
-    margin-bottom: 10px;
-  }
-  .sticker .name{
-    font-size: 1.6rem;
-    line-height: 1.25;
-    font-weight: bold;
-  }
+  .sticker .label{ color: var(--red); font-weight: 900; font-size: 0.72rem; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 14px; }
+  .sticker .name{ font-size: 2.3rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1.05; }
+  /* The whole picture at its own shape: never cropped. */
   .sticker .char-img-wrap{
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 16px;
-    border-radius: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 18px;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
     overflow: hidden;
-    background: rgba(36,21,54,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    box-shadow: 5px 5px 0 var(--ink);
+    background: var(--bg);
+    transform: rotate(-1.5deg);
   }
-  .sticker .char-img-wrap img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .sticker .char-img-wrap.hidden{ display:none; }
-  .sticker .img-fallback{
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.68rem;
-    color: #a3927a;
-  }
-  .sticker .char-context{
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.75rem;
-    font-style: italic;
-    color: #8a7a63;
-    margin-top: 4px;
-  }
+  .sticker .char-img-wrap img{ display:block; width:auto; height:auto; max-width:100%; max-height: 270px; }
+  .sticker .char-context{ color: var(--cream); font-weight: 800; font-size: 0.95rem; margin-top: 6px; }
+  .warning{ text-align:center; color: var(--red); font-weight: 800; font-size: 0.85rem; margin: 0 0 20px; }
 
-  .warning{
-    text-align:center;
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    color: var(--coral);
-    margin-bottom: 20px;
+  @keyframes drop-in{
+    from{ opacity: 0; transform: translateY(28px) rotate(var(--tilt)) scale(0.95); }
+    to{ opacity: 1; transform: rotate(var(--tilt)); }
   }
-
-  .instructions{
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.5;
+  #revealScreen:not(.hidden) .clue-note{ animation: drop-in 0.35s ease-out both; }
+  #revealScreen:not(.hidden) .sticker{ animation: drop-in 0.45s 0.08s ease-out both; }
+  @media (prefers-reduced-motion: reduce){
+    #revealScreen:not(.hidden) .clue-note, #revealScreen:not(.hidden) .sticker{ animation: none; }
   }
-  .instructions li{ margin-bottom: 6px; }
 
   /* Round feedback (Backlog 2.6) */
-  .rate{ font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif; }
-  .rate-title{ display:flex; justify-content:space-between; align-items:baseline; font-weight:bold; font-size:0.9rem; }
-  .rate-saved{ font-weight:normal; font-size:0.72rem; color: var(--gold); }
-  .rate-q{ font-size:0.75rem; color: var(--muted); margin: 12px 0 6px; }
+  .rate-title{ display:flex; justify-content:space-between; align-items:baseline; font-weight: 900; font-size: 0.95rem; }
+  .rate-saved{ font-weight: 900; font-size: 0.72rem; color: var(--cream); }
+  .rate-q{ font-size: 0.75rem; color: var(--muted); font-weight: 800; margin: 14px 0 8px; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; }
   .chip{
     padding: 8px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(0,0,0,0.15);
-    color: var(--paper);
-    font-family: inherit;
-    font-size: 0.82rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--ink);
+    font-weight: 800;
+    font-size: 0.85rem;
     cursor:pointer;
   }
-  .chip.on{ background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight:bold; }
-  .rate input[type=text]{ margin: 14px 0 0; }
+  .chip.on{ background: var(--cream); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+  .rate input[type=text]{ margin: 16px 0 0; }
   .feedback-row{
     display:flex; align-items:center; gap:8px;
-    margin-top: 14px; padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
+    margin-top: 16px; padding-top: 16px;
+    border-top: 2px dashed rgba(184,170,156,0.4);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.82rem;
   }
   .feedback-row .grow{ flex:1; }
   .small-btn{
     padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(0,0,0,0.2);
-    color: var(--paper);
-    font-family: inherit;
-    font-size: 0.8rem;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--ink);
+    font-weight: 800;
+    font-size: 0.82rem;
     cursor:pointer;
   }
-  .small-btn.primary{ background: var(--coral); border-color: var(--coral); color: var(--ink); font-weight:bold; }
-  .feedback-status{
-    font-family: 'Trebuchet MS', Helvetica, Arial, sans-serif;
-    font-size: 0.75rem;
-    color: var(--gold);
-    margin-top: 8px;
-  }
+  .small-btn.primary{ background: var(--red); color: var(--ink); }
+  .feedback-status{ font-size: 0.78rem; color: var(--cream); font-weight: 700; margin-top: 8px; }
   .feedback-status:empty{ display:none; }
   #feedbackText{
     width:100%; height: 150px; margin-top: 10px; padding: 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(0,0,0,0.3);
-    color: var(--paper);
-    font-family: 'Courier New', monospace;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", "Courier New", monospace;
     font-size: 0.72rem;
   }
 </style>
@@ -283,8 +249,8 @@
 
   <!-- SETUP SCREEN -->
   <div id="setup" class="panel">
-    <label for="seed">Secret word (agree on this together, then each type it on your own phone)</label>
-    <input type="text" id="seed" placeholder="e.g. banana, tuesday, anything">
+    <label for="seed">Secret word</label>
+    <input type="text" id="seed" placeholder="Agree on one together, e.g. banana" autocomplete="off" autocapitalize="none" spellcheck="false">
 
     <label>Round</label>
     <div class="round-row">
@@ -311,8 +277,8 @@
     <textarea id="feedbackText" class="hidden" readonly></textarea>
   </div>
 
-  <div id="setupInstructions" class="panel instructions">
-    <b>How it works:</b>
+  <details id="setupInstructions" class="panel instructions" open>
+    <summary>How it works</summary>
     <ul>
       <li>Agree on a secret word out loud, then each type it into your own phone.</li>
       <li>Pick different roles (one Player 1, one Player 2).</li>
@@ -325,7 +291,7 @@
       <li>When a round ends, rate it at the bottom of the screen. After a few rounds, tap <b>Send feedback</b> and paste it to Claude, so the clues and characters keep getting better.</li>
       <li>For another round, both bump the round number by the same amount and reveal again.</li>
     </ul>
-  </div>
+  </details>
 
   <!-- REVEAL SCREEN -->
   <div id="revealScreen" class="hidden">
@@ -382,6 +348,10 @@
   const DECK_CODE = deckCode(DECK);
 
   document.getElementById('deckCode').textContent = DECK_CODE;
+
+  // "How it works" starts open on a phone's first visit and folded after that.
+  const HOWTO_KEY = 'forehead-howto-seen';
+  try{ if(localStorage.getItem(HOWTO_KEY)) document.getElementById('setupInstructions').removeAttribute('open'); }catch(e){}
 
   function setRole(r){
     role = r;
@@ -450,6 +420,9 @@
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('setupInstructions').classList.add('hidden');
     document.getElementById('revealScreen').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    if(navigator.vibrate) navigator.vibrate(25);
+    try{ localStorage.setItem(HOWTO_KEY, '1'); }catch(e){}
 
     fetchCharacterImage(otherCharacter);
   }
@@ -457,6 +430,7 @@
   function backToSetup(){
     document.getElementById('setup').classList.remove('hidden');
     document.getElementById('setupInstructions').classList.remove('hidden');
+    document.getElementById('setupInstructions').removeAttribute('open');
     document.getElementById('revealScreen').classList.add('hidden');
     refreshFeedbackRow();
   }

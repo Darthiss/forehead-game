@@ -136,7 +136,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
 - [x] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
   - *Ready 2026-12-18; waiting for the user's OK to merge.* Read 30 rounds of "empanada" on deck **J8YZ**. No giveaways, every clue is plainly true for both characters, and no character repeats. One guess is flagged under Open questions (Nancy Drew); the feedback buttons will catch others like it.
   - *Live 2026-12-18:* with the user's OK, `main` was fast-forwarded to `engine-v2` (e85599d) and pushed. Checked on darthiss.github.io/forehead-game: deck code **AVFB**, 42 categories, the rating strip is there, and a revealed round shows its picture with no errors. The only failed request is `/favicon.ico`, which the site never had; 2.8 adds one. Next: the user and Cande play, send feedback, and it goes into PLAYTEST.md.
-- [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
+- [x] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
   - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:
     - **Party game:** bold, saturated colours, chunky rounded cards, big playful type, the clue as a sticker.
     - **Late-night show:** a deep dark background with soft aurora gradients, glassy cards, and a neon accent on the clue.
@@ -149,6 +149,13 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - Add a favicon and app icon (the live site 404s on `/favicon.ico`).
   - Constraints: plain CSS, no frameworks and no CDNs. A self-hosted font file in the repo is fine. It must work on mobile Safari and Chrome, and dealing must not change, so the deck code stays the same.
   - *Step 1 done 2026-12-18:* [design/2.8-directions.jpg](design/2.8-directions.jpg) shows today's look next to A, B and C on the real setup and reveal screens (round 8 of "empanada"). The draft stylesheets are next to it: `2.8-theme-a-party.css`, `2.8-theme-b-late-night.css` and `2.8-theme-c-trading-card.css`. They only restyle today's markup. The real build also restructures it (the card flip, the folding "How it works", and so on). Waiting for the user's pick.
+  - *Done 2026-12-18:* the user picked **A**, but **always dark**, with **whole photos (no round crop)** and **fewer colours**. Of the three dark palettes in [design/2.8-palettes.jpg](design/2.8-palettes.jpg), they chose **"game show"**: charcoal, cream and red, because the others had too many colours. The page now has:
+    - Chunky black outlines, hard shadows and tilted stickers, with the CSS variables at the top of index.html.
+    - The cards drop in on Reveal (skipped with reduced motion), and Android phones give a short vibration.
+    - Photos shown whole at their own shape, up to 270px tall.
+    - "How it works" open on a phone's first visit and folded after a round. The secret-word label is shorter.
+    - Room for the iPhone notch, `theme-color`, a favicon (`favicon.svg`) and a home-screen icon (`apple-touch-icon.png`).
+    - Tests: the new headless Edge check passes 12/12 (fold, animation, uncropped photo, a portrait photo fitting the card, no failed requests), the feedback test passes 18/18, and the browser and Node still deal the same 42/42 rounds. The deck code is unchanged (AVFB), because only the UI changed.
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
@@ -196,6 +203,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Decision log
 
+- **2026-12-18:** Look: direction A, **always dark**, whole uncropped photos, and the **"game show" palette (charcoal, cream, red)**. The user dislikes busy palettes ("too many colours"), so new UI keeps to those three plus black outlines.
 - **2026-12-18:** The user answered:
   - **Go live:** yes, merge `engine-v2` into `main` (2.7).
   - **Look:** direction **A, party game**, though they don't love everything about it; B and C look "too cheap or generic".
