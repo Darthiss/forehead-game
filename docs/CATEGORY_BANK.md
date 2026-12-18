@@ -41,14 +41,16 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 
 - ★ ~~`Both of you are princesses.`~~ [S]: Azula · Vanellope · Princess Leia · Fiona · Mia Thermopolis · Merida · Tiana · Jasmine · Bean (Disenchantment) · Princess Peach · San (Princess Mononoke) · Buttercup
 - ~~`Both of you are kings or queens.`~~ *(shipped as `are kings`)* [S]: Elsa · Simba · Aragorn · King Julien · the Queen of Hearts · Joffrey · King Candy · T'Challa · Padmé · Mufasa
-- `Both of you are queens.` [S]: Elsa · the Queen of Hearts · Cersei · Padmé · Queen Elinor · Elizabeth II
+- ~~`Both of you are queens.`~~ [S]: Elsa · the Queen of Hearts · Cersei · Padmé · Queen Elinor · Elizabeth II · the Evil Queen · Cleopatra
+- ~~`Both of you are princes.`~~ [S]: Prince Naveen · Simba · Zuko · Prince Eric · Prince Charming · Hans · the Beast · Prince Harry
+- ~~`Both of you are presidents.`~~ [S]: Abraham Lincoln · Barack Obama · JFK · Teddy Roosevelt (Night at the Museum) · President Snow · President Business
 - ★ ~~`Both of you are healers.`~~ [S]: Jesus · Dr. Hibbert · Dr. House · Baymax · Katara · Doctor Strange · Rapunzel · Madam Pomfrey
 - ~~`Both of you are teachers.`~~ [S]: Dewey Finn · John Keating · Dumbledore · Snape · Master Shifu · Mr. Miyagi · Yoda · Edna Krabappel
-- `Both of you are lawyers.` [S]: She-Hulk · Matt Murdock · Elle Woods · Marshall Eriksen · Mitchell Pritchett · Lionel Hutz
+- ~~`Both of you are lawyers.`~~ [S]: She-Hulk · Matt Murdock · Elle Woods · Marshall Eriksen · Mitchell Pritchett · Lionel Hutz
 - ~~`Both of you are detectives.`~~ [S]: Sherlock Holmes · Benoit Blanc · Dale Cooper · Batman · Detective Pikachu · Velma · Inspector Gadget
-- `Both of you are cops.` [S]: Judy Hopps · Chief Hopper · Marge Gunderson · Rick Grimes · Chief Wiggum
-- `Both of you are servants.` [S]: Dobby · Alfred · Lumière · Cinderella · C-3PO · Igor *(check "servant" is plainly true for each)*
-- `Both of you are pilots.` [S]: Han Solo · Captain Marvel · Cooper (Interstellar) · Amelia Earhart · Snoopy (the Flying Ace) *(one more needed)*
+- ~~`Both of you are cops.`~~ [S]: Judy Hopps · Chief Hopper · Marge Gunderson · Rick Grimes · Chief Wiggum · Inspector Gadget
+- ~~`Both of you are servants.`~~ [S]: Dobby · Alfred · Lumière · Mrs. Potts · Cinderella · the Genie *(C-3PO and Igor left out: not plainly servants)*
+- ~~`Both of you are pilots.`~~ [S]: Han Solo · Luke Skywalker · Captain Marvel · Cooper (Interstellar) · Amelia Earhart · the Wright brothers *(Snoopy left out: he only imagines it)*
 - `Both of you are cooks.` [S]: Remy · Bob Belcher · Tiana · Monica Geller · SpongeBob · Mrs. Lovett · Mr. Ping
 - ~~`Both of you work in a restaurant.`~~ [S]: Rachel Green · Monica Geller · Penny · Tiana · SpongeBob · Mr. Krabs · Remy · Bob Belcher
 - ~~`Both of you are scientists.`~~ [S]: Rick Sanchez · Doc Brown · Flint Lockwood · Doofenshmirtz · Sheldon Cooper · Ross Geller · Oppenheimer · Ryland Grace · Dexter · Hiro Hamada · Bruce Banner
@@ -62,14 +64,14 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you play the guitar.`~~ [S]: Phoebe Buffay · Dewey Finn · Miguel (Coco) · Marty McFly · Elvis Presley · Gustavo Cerati · Jimi Hendrix
 - ~~`Both of you are writers.`~~ [S]: Alan Wake · Jack Torrance (The Shining) · Diane Nguyen (BoJack Horseman) · Rita Skeeter · William Shakespeare · Edgar Allan Poe *(check the last two are known as characters)*
 - ~~`Both of you are painters.`~~ [S]: Jack Dawson · Rapunzel · Bob Ross · Van Gogh · Frida Kahlo · Picasso · Leonardo da Vinci
-- `Both of you are soldiers.` [S]: Captain America · Mulan · Forrest Gump · Aldo Raine · the Bad Batch · Bucky Barnes · Furiosa
+- ~~`Both of you are soldiers.`~~ [S]: Captain America · Mulan · Forrest Gump · Aldo Raine · Stormtroopers · Master Chief · the Green Army Men (Toy Story) · the Foot Soldiers (TMNT)
 - `Both of you are astronauts.` [S]: Howard Wolowitz · Buzz Lightyear · Neil Armstrong · Ryland Grace · Cooper (Interstellar) · Laika *(overlaps "have been to space": pick one)*
 - ~~`Both of you are explorers.`~~ [S]: Lara Croft · Indiana Jones · Dora · Russell (Up) · Charles Muntz · Milo Thatch · Christopher Columbus · Moana
 - ~~`Both of you are thieves or con artists.`~~ *(shipped as `are thieves`)* [S]: Frank Abagnale · Aladdin · Robin Hood · Flynn Rider · Mr. Wolf (The Bad Guys) · the Professor (Money Heist) · Marcos (Nine Queens) · Catwoman · Swiper · Carmen Sandiego
-- `Both of you are the boss.` [S]: Michael Scott · Miranda Priestly · Mr. Krabs · Mr. Burns · Harmony Cobel · Mr. Waternoose · President Business
+- ~~`Both of you are the boss.`~~ *(shipped as `are bosses`, with Willy Wonka, Gru, Zuckerberg and the Boss Baby)* [S]: Michael Scott · Miranda Priestly · Mr. Krabs · Mr. Burns · Harmony Cobel · Mr. Waternoose · President Business
 - ~~`Both of you are dads.`~~ [S]: Bob Belcher · Phil Dunphy · Homer Simpson · Bandit Heeler · Marlin · Mr. Incredible · Darth Vader · Gru · Mufasa · Joel (The Last of Us) · Kratos (God of War)
 - ~~`Both of you are moms.`~~ [G]: Elastigirl · Marge Simpson · Molly Weasley · Linda Belcher · Morticia Addams · Sarah Connor · Joyce Byers · Cersei Lannister · Gloria Pritchett · Mrs. Potts · Queen Elinor
-- `Both of you are orphans.` [S]: Harry Potter · Bruce Wayne · Peter Parker · Luke Skywalker · Frodo · Superman · Mowgli · Tarzan · Beth Harmon · Annie
+- ~~`Both of you are orphans.`~~ [S]: Harry Potter · Bruce Wayne · Peter Parker · Superman · Mowgli · Tarzan · Beth Harmon · Cinderella *(Luke left out: his father is alive; Frodo: the films never say)*
 
 ## Body / look
 

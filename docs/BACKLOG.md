@@ -4,9 +4,9 @@
 
 **Order from here (set 2026-12-18):** 5.1 → 5.2 → 3.2 → 3.3 → 3.4 → 3.5 → 3.6. The two UI items go first because they change every game the players start, and they only touch index.html, so the deck (and the deck code) stays as it is.
 
-**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1 (deck **SPLJ**), 5.1 and 5.2, waiting for the user's OK to merge.
+**Live on `main`:** everything through Phase 2, deck **38RM** (87 categories, 529 characters, 3,283 pairs), merged 2026-12-18 with the user's OK. `engine-v2` is ahead with 3.1, 3.2 (deck **KCQU**), 5.1 and 5.2, waiting for the user's OK to merge.
 
-**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (38%, target 80%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** take the next unchecked item in the order above. For Phase 3 batches, the weakest number is characters in 2+ categories (43%, target 80%), and generic clues are down to 23% (target ~33%), so every batch also tags existing characters into the new categories, not only adds new ones. Read PLAYTEST.md first in case the players have sent feedback.
 
 ## North star
 
@@ -198,7 +198,14 @@ Pull from [CATEGORY_BANK.md](CATEGORY_BANK.md), about 10–15 categories per bat
   - Kept apart: Donkey Kong is out of monkeys, because King Kong would give him away. No real polar bear next to Ice Bear.
   - Pictures: 558/558 after fixing 6 titles. Marcel uses a photo of a capuchin monkey; Shadowfax uses the Two Towers poster.
   - Scoreboard: 94 categories (24 generic = 26%), 558 characters (214 in 2+ = 38%, up from 32%), 3728 pairs, 94/94 clues ≤ 8 words. Deck code **SPLJ**. Dealing tests pass.
-- [ ] **3.2** Titles and jobs. *Already shipped:* princesses, kings, healers, teachers, detectives, scientists, thieves, dads, moms, spies, henchmen, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, guitar, piano. *Left:* queens, lawyers, cops, soldiers, bosses, orphans, servants, pilots.
+- [x] **3.2** Titles and jobs. *Already shipped:* princesses, kings, healers, teachers, detectives, scientists, thieves, dads, moms, spies, henchmen, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, guitar, piano. *Left:* queens, lawyers, cops, soldiers, bosses, orphans, servants, pilots.
+  - *Done 2026-12-18:* the eight that were left (**queens, lawyers, cops, soldiers, bosses, orphans, servants, pilots**) plus **princes** and **presidents**, which fit "titles" and have plenty of well-known members.
+  - 38 new characters, 22 of them in a second category too: Mitchell, Hopper, Wiggum and Cooper are dads; Padmé is a mom; Elizabeth II, Prince Harry, Cleopatra, Amelia Earhart, the Wright brothers, Lincoln, Obama and JFK are real people; She-Hulk, Captain America and Captain Marvel are super strong; Dobby and the Evil Queen do magic.
+  - 21 existing characters who were in only one category got a second one through the new clues, among them Mulan, Forrest Gump, Cinderella, Mowgli, Tarzan, Elsa, Cersei, Simba, the Beast, Teddy Roosevelt, the Boss Baby, Inspector Gadget and Rick Grimes. Vanellope joins really fast.
+  - Left out because they aren't plainly true: Luke as an orphan (his father is alive), Frodo as an orphan (the films never say), Snoopy as a pilot (he only imagines it), C-3PO and Igor as servants.
+  - Family and similar real people share a world, so they never pair: Elizabeth II and Prince Harry; Lincoln, Obama and JFK ("US history"); Amelia Earhart and the Wright brothers ("aviation history").
+  - Pictures: 596/596 after fixing 7 titles. Judy Hopps uses the Zootopia poster, Dobby the Chamber of Secrets poster, and Marge Gunderson the Fargo poster.
+  - Scoreboard: 104 categories (24 generic = 23%), 596 characters (257 in 2+ = 43%, up from 38%), 4,282 pairs, 104/104 clues ≤ 8 words. Deck code **KCQU**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. All ten new clues are jobs and titles, so the generic share dipped; 3.3 (body and look, mostly generic) is next and brings it back up.
 - [ ] **3.3** Body and look (mostly generic, so it lifts the generic share). *Already shipped:* four fingers, bald, blue, green, glasses, mask, hat, one eye, stripes, gloves, spikes, no bones, round. *Left:* red hair, mustache, beard, cape, scar, missing a body part, extra arms, tail, antennae, pointy ears.
 - [ ] **3.4** Powers and story events. *Already shipped:* fly, invisible, super strong, magic, prison, cursed, see the future, never grow old, changed name, adopted, survive the apocalypse, chosen one, rescue a princess, live underground. *Left:* turned into an animal, came back from the dead, frozen for years, been to space, twin, London, New York, castle, move things with your mind.
 - [ ] **3.5** Habits. *Already shipped:* eat a lot, disguises, never talk, grumpy, lazy, greedy, really fast. *Left:* clumsy, clean a lot.
