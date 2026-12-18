@@ -77,21 +77,6 @@
   input[type=text]::placeholder{ color: var(--muted); opacity: 0.7; font-weight: 600; }
   input[type=text]:focus{ outline:none; box-shadow: 4px 4px 0 var(--red); }
 
-  .round-row{ display:flex; align-items:center; justify-content:center; gap: 16px; margin-bottom: 18px; }
-  .round-row button{
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: var(--cream);
-    color: var(--ink);
-    border: 3px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
-    font-weight: 900;
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor:pointer;
-  }
-  .round-row .count{ color: var(--text); font-weight: 900; font-size: 1.35rem; min-width: 100px; text-align:center; }
-
   .role-row{ display:flex; gap:10px; margin-bottom: 18px; }
   .role-btn{
     flex:1;
@@ -119,7 +104,7 @@
     font-size: 1.2rem;
     cursor:pointer;
   }
-  .cta:active, .round-row button:active, .chip:active, .small-btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .cta:active, .chip:active, .small-btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
   .deck-code{ margin: 14px 0 0; text-align:center; color: var(--muted); font-weight: 700; font-size: 0.75rem; }
   .deck-code b{ color: var(--cream); font-family: ui-monospace, "SF Mono", "Courier New", monospace; font-size: 0.95rem; letter-spacing: 2px; }
@@ -180,6 +165,37 @@
   .sticker .char-img-wrap img{ display:block; width:auto; height:auto; max-width:100%; max-height: 270px; }
   .sticker .char-context{ color: var(--cream); font-weight: 800; font-size: 0.95rem; margin-top: 6px; }
   .warning{ text-align:center; color: var(--red); font-weight: 800; font-size: 0.85rem; margin: 0 0 20px; }
+
+  /* Game controls (Backlog 5.1): the round badge on top, Next round / Exit at the bottom. */
+  .round-badge{
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 3px 16px 5px;
+    background: var(--red);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+    font-weight: 900;
+    font-size: 1.15rem;
+    transform: rotate(2deg);
+  }
+  .game-buttons{ display:flex; gap: 12px; }
+  .game-buttons .next{ flex: 2; }
+  .game-buttons .exit{ flex: 1; background: var(--surface); color: var(--text); }
+  .game-buttons .exit.armed{ background: var(--red); color: var(--ink); }
+  .exit-hint{ text-align:center; color: var(--red); font-weight: 800; font-size: 0.82rem; margin: 12px 0 0; }
+  .back-round{
+    display:block;
+    margin: 18px auto 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    cursor:pointer;
+  }
 
   @keyframes drop-in{
     from{ opacity: 0; transform: translateY(28px) rotate(var(--tilt)) scale(0.95); }
@@ -252,20 +268,13 @@
     <label for="seed">Secret word</label>
     <input type="text" id="seed" placeholder="Agree on one together, e.g. banana" autocomplete="off" autocapitalize="none" spellcheck="false">
 
-    <label>Round</label>
-    <div class="round-row">
-      <button onclick="changeRound(-1)">−</button>
-      <div class="count" id="roundCount">Round 1</div>
-      <button onclick="changeRound(1)">+</button>
-    </div>
-
     <label>You are</label>
     <div class="role-row">
       <div class="role-btn active" id="roleBtn1" onclick="setRole(1)">Player 1</div>
       <div class="role-btn" id="roleBtn2" onclick="setRole(2)">Player 2</div>
     </div>
 
-    <button class="cta" onclick="reveal()">Reveal my screen</button>
+    <button class="cta" onclick="startGame()">Start game</button>
     <p class="deck-code">Deck code <b id="deckCode"></b> · both phones should match</p>
 
     <div id="feedbackRow" class="feedback-row hidden">
@@ -283,18 +292,21 @@
       <li>Agree on a secret word out loud, then each type it into your own phone.</li>
       <li>Pick different roles (one Player 1, one Player 2).</li>
       <li>Check that both phones show the same deck code under the button. If they don't, reload the page on both.</li>
-      <li>Tap Reveal. You'll see a short clue that's true for both characters (like "Both of you are giants.") plus a character — but it's not yours, it's the one your partner has to guess.</li>
+      <li>Tap <b>Start game</b>. You'll see a short clue that's true for both characters (like "Both of you are giants.") plus a character — but it's not yours, it's the one your partner has to guess.</li>
       <li>Your two characters always come from different movies, shows or games.</li>
       <li><b>Keep your screen private.</b> Don't show it to your partner — that's the character they're trying to figure out.</li>
       <li>Your partner asks you yes/no questions about their own identity, and you answer based on what's on your screen (without saying the name!).</li>
       <li>Meanwhile, they can see your character on their screen, so you ask them yes/no questions to figure out who YOU are.</li>
       <li>When a round ends, rate it at the bottom of the screen. After a few rounds, tap <b>Send feedback</b> and paste it to Claude, so the clues and characters keep getting better.</li>
-      <li>For another round, both bump the round number by the same amount and reveal again.</li>
+      <li>For another round, both tap <b>Next round</b>. The round number at the top should be the same on both phones.</li>
+      <li>Tap <b>Exit</b> when you're done. Use a new secret word for your next game, or you'll get the same rounds again.</li>
     </ul>
   </details>
 
   <!-- REVEAL SCREEN -->
   <div id="revealScreen" class="hidden">
+    <div class="round-badge" id="roundBadge">Round 1</div>
+
     <div class="clue-note">
       <b>Both characters share this</b>
       <span id="clueText"></span>
@@ -334,7 +346,12 @@
       <input type="text" id="rateNote" placeholder="Anything else? (optional)" autocomplete="off">
     </div>
 
-    <button class="cta" onclick="backToSetup()">Back / New round</button>
+    <div class="game-buttons">
+      <button class="cta exit" id="exitBtn" onclick="exitTap()">Exit</button>
+      <button class="cta next" onclick="nextRound()">Next round</button>
+    </div>
+    <p class="exit-hint hidden" id="exitHint">Tap Exit again to end this game.</p>
+    <button class="back-round hidden" id="backRound" onclick="previousRound()"></button>
   </div>
 
 </div>
@@ -344,7 +361,8 @@
 <script>
   // UI only. Content lives in deck.js (DECK), dealing logic in game.js (deal).
   let role = 1;
-  let round = 1;
+  let word = '';  // the secret word of the game being played
+  let round = 1;  // every game starts at round 1
   const DECK_CODE = deckCode(DECK);
 
   document.getElementById('deckCode').textContent = DECK_CODE;
@@ -357,11 +375,6 @@
     role = r;
     document.getElementById('roleBtn1').classList.toggle('active', r===1);
     document.getElementById('roleBtn2').classList.toggle('active', r===2);
-  }
-
-  function changeRound(delta){
-    round = Math.max(1, round + delta);
-    document.getElementById('roundCount').textContent = 'Round ' + round;
   }
 
   // Each lookup takes a ticket. A slow response from an earlier reveal must not
@@ -399,39 +412,104 @@
     }
   }
 
-  async function reveal(){
-    const seedInput = document.getElementById('seed').value.trim().toLowerCase();
-    if(!seedInput){
+  // ---- A game (Backlog 5.1) ----
+  // Start game → round 1. Next round → round + 1. Exit ends the game. Both phones
+  // stay in step by tapping Next round together; the badge shows the round number.
+  // The running game is kept on this phone so a reload (mobile Safari reloads tabs
+  // after switching apps) comes back to the same round. Dealing never reads it:
+  // deal() only ever gets the word and the round.
+  const GAME_KEY = 'forehead-game-v1';
+  const RESUME_HOURS = 12;
+
+  function saveGame(){
+    try{ localStorage.setItem(GAME_KEY, JSON.stringify({ word, round, role, t: Date.now() })); }catch(e){}
+  }
+  function clearGame(){
+    try{ localStorage.removeItem(GAME_KEY); }catch(e){}
+  }
+
+  function startGame(){
+    const w = document.getElementById('seed').value.trim().toLowerCase();
+    if(!w){
       alert("Type the secret word you both agreed on first.");
       return;
     }
-    const dealt = deal(seedInput, round, DECK);
+    word = w;
+    round = 1;
+    showRound();
+  }
+
+  function nextRound(){ round++; showRound(); }
+  function previousRound(){ if(round > 1){ round--; showRound(); } }
+
+  function showRound(opts){
+    const quiet = opts && opts.quiet;
+    const dealt = deal(word, round, DECK);
     // Show the PARTNER's character, never your own.
     const otherCharacter = role === 1 ? dealt.p2 : dealt.p1;
-    current = { code: DECK_CODE, word: seedInput, round, role, clue: dealt.clue, shown: otherCharacter };
+    current = { code: DECK_CODE, word, round, role, clue: dealt.clue, shown: otherCharacter };
     showRating();
+    disarmExit();
 
+    document.getElementById('roundBadge').textContent = 'Round ' + round;
     document.getElementById('clueText').textContent = dealt.clue;
     document.getElementById('charName').textContent = otherCharacter;
 
     // "from X" helps the answering player know exactly who this is.
     document.getElementById('charContext').textContent = fromLabel(otherCharacter, DECK);
 
+    // For when one phone tapped Next round once too often.
+    const back = document.getElementById('backRound');
+    back.textContent = 'One phone went ahead? Back to round ' + (round - 1);
+    back.classList.toggle('hidden', round === 1);
+
     document.getElementById('setup').classList.add('hidden');
     document.getElementById('setupInstructions').classList.add('hidden');
-    document.getElementById('revealScreen').classList.remove('hidden');
+    // Hide and show again so the cards drop in for every new round.
+    const screen = document.getElementById('revealScreen');
+    screen.classList.add('hidden');
+    void screen.offsetWidth;
+    screen.classList.remove('hidden');
     window.scrollTo(0, 0);
-    if(navigator.vibrate) navigator.vibrate(25);
+    if(!quiet && navigator.vibrate) navigator.vibrate(25);
     try{ localStorage.setItem(HOWTO_KEY, '1'); }catch(e){}
+    saveGame();
 
     fetchCharacterImage(otherCharacter);
   }
 
-  function backToSetup(){
+  // Exit takes two taps: with no round stepper, a game that ends by mistake
+  // can't be picked up again at the same round.
+  let exitTimer = null;
+  function exitTap(){
+    const btn = document.getElementById('exitBtn');
+    if(btn.classList.contains('armed')){ endGame(); return; }
+    btn.classList.add('armed');
+    btn.textContent = 'Exit?';
+    document.getElementById('exitHint').classList.remove('hidden');
+    exitTimer = setTimeout(disarmExit, 3000);
+  }
+  function disarmExit(){
+    clearTimeout(exitTimer);
+    const btn = document.getElementById('exitBtn');
+    btn.classList.remove('armed');
+    btn.textContent = 'Exit';
+    document.getElementById('exitHint').classList.add('hidden');
+  }
+
+  function endGame(){
+    disarmExit();
+    clearGame();
+    current = null;
+    word = '';
+    round = 1;
+    imageTicket++; // a picture still loading must not appear later
+    document.getElementById('seed').value = ''; // the next game needs a new word
     document.getElementById('setup').classList.remove('hidden');
     document.getElementById('setupInstructions').classList.remove('hidden');
     document.getElementById('setupInstructions').removeAttribute('open');
     document.getElementById('revealScreen').classList.add('hidden');
+    window.scrollTo(0, 0);
     refreshFeedbackRow();
   }
 
@@ -544,6 +622,23 @@
   }
 
   refreshFeedbackRow();
+
+  // Back into a game that was running when the page reloaded.
+  (function resumeGame(){
+    let g = null;
+    try{ g = JSON.parse(localStorage.getItem(GAME_KEY)); }catch(e){ clearGame(); return; }
+    if(!g) return;
+    const fresh = typeof g.t === 'number' && Date.now() - g.t < RESUME_HOURS * 3600 * 1000;
+    if(!fresh || typeof g.word !== 'string' || !g.word || !(g.round >= 1) || (g.role !== 1 && g.role !== 2)){
+      clearGame();
+      return;
+    }
+    document.getElementById('seed').value = g.word;
+    setRole(g.role);
+    word = g.word;
+    round = Math.floor(g.round);
+    showRound({ quiet: true });
+  })();
 </script>
 </body>
 </html>

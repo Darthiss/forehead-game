@@ -220,7 +220,7 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order at the top). Ship both before the next merge to `main`: once every game starts at round 1, a reused secret word deals the same rounds again, so the dice is what keeps each game fresh.
 
-- [ ] **5.1 Game controls: EXIT, NEXT ROUND and a round counter** (the user's request).
+- [x] **5.1 Game controls: EXIT, NEXT ROUND and a round counter** (the user's request).
   - Setup loses the − Round N + stepper. Every game starts at round 1, and the Reveal button starts it.
   - The game screen shows a **round counter** ("Round 3") above the clue.
   - The "Back / New round" button becomes two buttons:
@@ -232,6 +232,11 @@ The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order 
   - Update "How it works", which still tells players to set the round number.
   - Rules: UI only. Dealing never reads storage, the deck code stays the same, and a player still never sees their own character.
   - *Done when:* in headless Edge, start → next ×3 → back → next shows rounds 1, 2, 3, 4, 3, 4 with the same deals as `tools/deal.js`. A reload mid-game resumes at the same round, EXIT needs two taps and clears the saved game, the setup screen has no stepper, ratings attach to the right round, and there are no page errors.
+  - *Done 2026-12-18:* built as planned. Setup's button says **Start game**. The game screen has a red "Round N" badge above the clue and **Exit | Next round** at the bottom, under the rating strip, with Next round the bigger button. The first tap on Exit turns it red ("Exit?") with "Tap Exit again to end this game." for 3 seconds. Under the buttons, "One phone went ahead? Back to round N" undoes an extra tap. Each new round drops in with the same animation and vibration.
+    - Exit clears the secret word too, so the next game starts with a fresh one.
+    - A saved game resumes after a reload for up to 12 hours; an older or broken one is dropped.
+    - "How it works" now explains Next round and Exit.
+    - A headless Edge check passes 27/27: the round sequence and every deal match `deal()` in Node; reload resumes round 4 with its word, role and rating; Exit's two taps and 3-second reset work; old, broken and invalid saved games are dropped; there are no page errors. Deck code unchanged (**SPLJ**), and the dealing tests still pass.
 - [ ] **5.2 Secret-word dice** (the user's request).
   - A 🎲 button next to the secret-word field fills in a random word that is easy to say aloud and type on a phone. Two short, plain words (`purple taco`, `brave llama`) from fixed lists of about 60 each give about 3,600 different words. Players can still type their own word or roll again.
   - `Math.random` is fine here. It only picks the word, and both phones then deal from the word they typed, so dealing stays deterministic.
