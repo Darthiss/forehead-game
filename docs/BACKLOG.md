@@ -1,6 +1,6 @@
 # Backlog and roadmap
 
-**Current phase: 2, Migrate the legacy deck, add feedback, go live** (branch `engine-v2`; Phase 0 is complete on `roadmap-phase-0` and safe to merge) · last updated 2026-12-18
+**Current phase: 2, Migrate the legacy deck, add feedback, go live** (work on branch `engine-v2`; Engine v2 went live on `main` 2026-12-18, and later merges need the user's OK) · last updated 2026-12-18
 
 ## North star
 
@@ -133,8 +133,9 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - The first round of every cycle deals exactly what it did before; only the 6.5% of rounds 2–10 that would have repeated someone changed.
     - `test-game.js` has the new rule: run against the old code, it flags 182 of 1,004 sessions.
     - Speed is about 0.03 ms a deal. The browser and Node deal the same 42/42 rounds. Deck code **J8YZ**.
-- [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
+- [x] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
   - *Ready 2026-12-18; waiting for the user's OK to merge.* Read 30 rounds of "empanada" on deck **J8YZ**. No giveaways, every clue is plainly true for both characters, and no character repeats. One guess is flagged under Open questions (Nancy Drew); the feedback buttons will catch others like it.
+  - *Live 2026-12-18:* with the user's OK, `main` was fast-forwarded to `engine-v2` (e85599d) and pushed. Checked on darthiss.github.io/forehead-game: deck code **AVFB**, 42 categories, the rating strip is there, and a revealed round shows its picture with no errors. The only failed request is `/favicon.ico`, which the site never had; 2.8 adds one. Next: the user and Cande play, send feedback, and it goes into PLAYTEST.md.
 - [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
   - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:
     - **Party game:** bold, saturated colours, chunky rounded cards, big playful type, the clue as a sticker.
@@ -145,6 +146,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - The photo is the hero, and the clue is big and comes first.
     - "How it works" folds away after the first game, the round stepper gets big +/− buttons, and the feedback strip from 2.6 is restyled to match.
     - Follow the system light/dark mode and `prefers-reduced-motion`. Leave room for the iPhone notch, and set `theme-color` so the browser bar matches.
+  - Add a favicon and app icon (the live site 404s on `/favicon.ico`).
   - Constraints: plain CSS, no frameworks and no CDNs. A self-hosted font file in the repo is fine. It must work on mobile Safari and Chrome, and dealing must not change, so the deck code stays the same.
   - *Step 1 done 2026-12-18:* [design/2.8-directions.jpg](design/2.8-directions.jpg) shows today's look next to A, B and C on the real setup and reveal screens (round 8 of "empanada"). The draft stylesheets are next to it: `2.8-theme-a-party.css`, `2.8-theme-b-late-night.css` and `2.8-theme-c-trading-card.css`. They only restyle today's markup. The real build also restructures it (the card flip, the folding "How it works", and so on). Waiting for the user's pick.
 - [ ] **2.2** Audit sitcoms, video games, movies.
