@@ -1,6 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 2, Migrate the legacy deck, add feedback, go live** (work on branch `engine-v2`; Engine v2 went live on `main` 2026-12-18, and later merges need the user's OK) · last updated 2026-12-18
+**Current phase: 2 done → 3 next** (branch `engine-v2`; merges to `main` need the user's OK) · last updated 2026-12-18
+
+> **Resume here (session stopped for usage limits):**
+> 1. Run `node tools/check-images.js`; it should say 520/520. Fix any title it flags.
+> 2. Small cleanup commit: `GROUPS` is empty, so delete `GROUPS`, `CONTEXT_LABELS` and `SEARCH_OVERRIDES` from deck.js (and from the `DECK` export), drop the "Legacy groups left" row in tools/validate.js, and update CLAUDE.md's code map.
+> 3. Ask the user to OK merging `engine-v2` into `main`: 2.2–2.4b (87 categories) aren't live yet. Also ask the Open questions below.
+> 4. Then Phase 3 from CATEGORY_BANK.md (many 3.x clues already shipped in Phase 2: check the strikethroughs first).
 
 ## North star
 
@@ -17,15 +23,15 @@ The two goals, and the lever for each:
 
 Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was measured from the inline `GROUPS` on 2026-12-18.
 
-| Metric | Baseline | Target |
-|---|---|---|
-| Clues of 8 words or fewer | 4 / 141 (3%) | 100% |
-| Median clue length | 14 words | ≤ 6 |
-| Clue categories | 141 groups with fixed pairs | 80+ categories |
-| Distinct pairs the game can deal | 285 | 3,000+ |
-| Unique characters | 429 (most appear in a single pair) | 400+, ≥ 80% of them in 2+ categories |
-| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0, enforced by code |
-| Generic clues (`eat a lot`, `four fingers`) | ~0 | about 1/3 |
+| Metric | Baseline | End of Phase 2 | Target |
+|---|---|---|---|
+| Clues of 8 words or fewer | 4 / 141 (3%) | 87 / 87 (100%) | 100% |
+| Median clue length | 14 words | 5 words | ≤ 6 |
+| Clue categories | 141 groups with fixed pairs | 87 categories | 80+ categories |
+| Distinct pairs the game can deal | 285 | 3,081 | 3,000+ |
+| Unique characters | 429 (most appear in a single pair) | 520, 31% in 2+ categories | 400+, ≥ 80% of them in 2+ categories |
+| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0 | 0, enforced by code |
+| Generic clues (`eat a lot`, `four fingers`) | ~0 | 24 / 87 (28%) | about 1/3 |
 
 ## The session loop (do this every time)
 
@@ -176,7 +182,11 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
   - People from the same scene share a world so they never pair: Messi and Maradona, Susana and Mirtha, Lali and Tini, Duki and Trueno, Cerati and Charly. Seeing one would point straight at the other.
   - Pictures: 464/464 after fixing 1 title. Caesar Flickerman uses a photo of Stanley Tucci, who plays him.
   - Scoreboard: 73 categories (19 generic = 26%), 464 characters (132 in 2+ = 28%), 2,740 pairs, 73/73 clues ≤ 8 words, 28 legacy groups left. Deck code **FRNS**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **2.4b** Audit the rest: new batch, Bob's Burgers, more from the film list, more shows and worlds (28 groups).
+- [x] **2.4b** Audit the rest: new batch, Bob's Burgers, more from the film list, more shows and worlds (28 groups).
+  - *Done 2026-12-18:* all 28 groups have a row in [AUDIT.md](AUDIT.md). 14 new categories: round, wear glasses, talking objects, were cursed, dinosaurs, can see the future, in high school, writers, kings, have only one eye, dragons, pets, wear a hat, greedy. Héctor joins play the guitar and Jafar joins magic.
+  - Left out rather than guessed: Smaug (The Hobbit isn't in the watched list), the Angry Birds, Dino (The Flintstones), Napoleon Dynamite. Cops, pilots, servants, horses and elves went to the bank with what they still need.
+  - Pictures: 9 titles fixed (King Julien, Aragorn, Odin, Drogon and others); the final full check-images run was still going when the session stopped, so rerun it first.
+  - Scoreboard: 87 categories (24 generic = 28%), 520 characters (161 in 2+ = 31%), 3,081 pairs, 87/87 clues ≤ 8 words, **0 legacy groups left**. Deck code **YZ63**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 
 ## Phase 3: Category expansion (the main content engine)
 
@@ -224,6 +234,7 @@ Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** Phase 2's migration is finished: all 141 legacy groups are audited in AUDIT.md and the deck reaches its targets for categories (87), pairs (3,081) and clue length. The weak spot left is characters in only one category (69%), which is what Phase 3 grows. 2.2–2.4b are on `engine-v2` only; they go live when the user OKs a merge to `main`.
 - **2026-12-18:** 2.2: video-game characters outside SOURCES (the user's list plus the six games they added) are left out rather than guessed; the famous ones are under Open questions. The players' sitcoms (Friends, The Big Bang Theory, Modern Family) now feed literal categories like moms, dads and work in a restaurant.
 - **2026-12-18:** Look: direction A, **always dark**, whole uncropped photos, and the **"game show" palette (charcoal, cream, red)**. The user dislikes busy palettes ("too many colours"), so new UI keeps to those three plus black outlines.
 - **2026-12-18:** The user answered:

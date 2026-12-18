@@ -27,18 +27,25 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are rodents.`~~ *(shipped as `are mice or rats`)* [S]: Remy · Mickey Mouse · Jerry · Stuart Little · Scrat · Alvin · Hammy (Over the Hedge) · Speedy Gonzales
 - `Both of you are monkeys or apes.` [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong
 - `Both of you are horses.` [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
+- ~~`Both of you are talking objects.`~~ [S]: the Sorting Hat · Backpack · Mr. Potato Head · Mrs. Potts · Lumière · the Magic Mirror · Forky
+- ~~`Both of you are pets.`~~ [S]: Darwin · Perry · Scooby-Doo · Pascal · Hedwig · Abu · Gary · Santa's Little Helper · Garfield
+- ~~`Both of you are dragons.`~~ [S]: Mushu · Toothless · Spyro · Dragon (Shrek) · Drogon · Haku
+- ~~`Both of you are dinosaurs.`~~ [S]: Velociraptor · Stegosaurus · Rex · Barney · Aladar (Dinosaur) · Reptar *(no real T-Rex, so Rex never meets one)*
 - ~~`Both of you are mascots.`~~ [S]: Ronald McDonald · the Michelin Man · Mr. Peanut · the green M&M · Leo the MGM Lion · Duff Man · the Stay Puft Marshmallow Man
 - ~~`Both of you are birds that can't fly.`~~ [S]: Ostrich · Kiwi · Emu · Dodo · Mumble (Happy Feet) · Skipper (Madagascar) · Kevin (Up) *(no real penguin, so the cartoon penguins never meet one)*
 
 ## Title / role / job
 
 - ★ ~~`Both of you are princesses.`~~ [S]: Azula · Vanellope · Princess Leia · Fiona · Mia Thermopolis · Merida · Tiana · Jasmine · Bean (Disenchantment) · Princess Peach · San (Princess Mononoke) · Buttercup
-- `Both of you are kings or queens.` [S]: Elsa · Simba · Aragorn · King Julien · the Queen of Hearts · Joffrey · King Candy · T'Challa · Padmé · Mufasa
+- ~~`Both of you are kings or queens.`~~ *(shipped as `are kings`)* [S]: Elsa · Simba · Aragorn · King Julien · the Queen of Hearts · Joffrey · King Candy · T'Challa · Padmé · Mufasa
+- `Both of you are queens.` [S]: Elsa · the Queen of Hearts · Cersei · Padmé · Queen Elinor · Elizabeth II
 - ★ ~~`Both of you are healers.`~~ [S]: Jesus · Dr. Hibbert · Dr. House · Baymax · Katara · Doctor Strange · Rapunzel · Madam Pomfrey
 - ~~`Both of you are teachers.`~~ [S]: Dewey Finn · John Keating · Dumbledore · Snape · Master Shifu · Mr. Miyagi · Yoda · Edna Krabappel
 - `Both of you are lawyers.` [S]: She-Hulk · Matt Murdock · Elle Woods · Marshall Eriksen · Mitchell Pritchett · Lionel Hutz
 - ~~`Both of you are detectives.`~~ [S]: Sherlock Holmes · Benoit Blanc · Dale Cooper · Batman · Detective Pikachu · Velma · Inspector Gadget
 - `Both of you are cops.` [S]: Judy Hopps · Chief Hopper · Marge Gunderson · Rick Grimes · Chief Wiggum
+- `Both of you are servants.` [S]: Dobby · Alfred · Lumière · Cinderella · C-3PO · Igor *(check "servant" is plainly true for each)*
+- `Both of you are pilots.` [S]: Han Solo · Captain Marvel · Cooper (Interstellar) · Amelia Earhart · Snoopy (the Flying Ace) *(one more needed)*
 - `Both of you are cooks.` [S]: Remy · Bob Belcher · Tiana · Monica Geller · SpongeBob · Mrs. Lovett · Mr. Ping
 - ~~`Both of you work in a restaurant.`~~ [S]: Rachel Green · Monica Geller · Penny · Tiana · SpongeBob · Mr. Krabs · Remy · Bob Belcher
 - ~~`Both of you are scientists.`~~ [S]: Rick Sanchez · Doc Brown · Flint Lockwood · Doofenshmirtz · Sheldon Cooper · Ross Geller · Oppenheimer · Ryland Grace · Dexter · Hiro Hamada · Bruce Banner
@@ -50,7 +57,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are pop stars.`~~ [S]: Lali · Tini · Michael Jackson · Taylor Swift · Lady Gaga · Robbie Williams · Rumi
 - ~~`Both of you play the piano.`~~ [S]: Charly García · Fito Páez · Schroeder · Sebastian (La La Land) · Joe Gardner · Beethoven · Mozart
 - ~~`Both of you play the guitar.`~~ [S]: Phoebe Buffay · Dewey Finn · Miguel (Coco) · Marty McFly · Elvis Presley · Gustavo Cerati · Jimi Hendrix
-- `Both of you are writers.` [S]: Alan Wake · Jack Torrance (The Shining) · Diane Nguyen (BoJack Horseman) · Rita Skeeter · William Shakespeare · Edgar Allan Poe *(check the last two are known as characters)*
+- ~~`Both of you are writers.`~~ [S]: Alan Wake · Jack Torrance (The Shining) · Diane Nguyen (BoJack Horseman) · Rita Skeeter · William Shakespeare · Edgar Allan Poe *(check the last two are known as characters)*
 - ~~`Both of you are painters.`~~ [S]: Jack Dawson · Rapunzel · Bob Ross · Van Gogh · Frida Kahlo · Picasso · Leonardo da Vinci
 - `Both of you are soldiers.` [S]: Captain America · Mulan · Forrest Gump · Aldo Raine · the Bad Batch · Bucky Barnes · Furiosa
 - `Both of you are astronauts.` [S]: Howard Wolowitz · Buzz Lightyear · Neil Armstrong · Ryland Grace · Cooper (Interstellar) · Laika *(overlaps "have been to space": pick one)*
@@ -69,15 +76,16 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are green.`~~ [G]: Shrek · Hulk · She-Hulk · Yoda · the Grinch · Kermit · Mike Wazowski · Disgust · Rex · Gamora · Plankton · Slimer
 - `Both of you have red hair.` [G]: Ariel · Merida · Ron Weasley · Fiona · Jessie · Anna · Mary Jane · Black Widow · Beth Harmon · Ronald McDonald
 - `Both of you are orange.` [G]: Crash Bandicoot · Garfield · Nemo · Tigger · Charmander · the Orange M&M · Hobbes *(check)*
-- `Both of you wear glasses.` [G]: Harry Potter · Velma · Clark Kent · Edna Mode · Carl Fredricksen · Tina Belcher · Dwight Schrute · Wally · Milhouse · Leonard Hofstadter · Dumbledore
+- ~~`Both of you wear glasses.`~~ [G]: Harry Potter · Velma · Clark Kent · Edna Mode · Carl Fredricksen · Tina Belcher · Dwight Schrute · Wally · Milhouse · Leonard Hofstadter · Dumbledore
 - `Both of you have a mustache.` [G]: Mario · Bob Belcher · Ned Flanders · Hercule Poirot · Gomez Addams · Mr. Monopoly · Tony Stark
 - `Both of you have a beard.` [G]: Gandalf · Dumbledore · Hagrid · Santa Claus · Zeus · Jesus · Obi-Wan · Gimli · The Dude · Kratos
 - ~~`Both of you wear a mask.`~~ [G]: Darth Vader · Batman · Spider-Man · Deadpool · the Mandalorian · Ghostface · the Phantom of the Opera · Bane · Moon Knight · Boba Fett
 - `Both of you wear a cape.` [G]: Superman · Batman · Dracula · Doctor Strange · Thor · Megamind · Darth Vader · Little Red Riding Hood
-- `Both of you always wear a hat.` [G]: Indiana Jones · Perry the Platypus · Dipper Pines · Woody · Ash Ketchum · Mario · Wally · Freddy Krueger · Willy Wonka
+- ~~`Both of you always wear a hat.`~~ *(shipped as `wear a hat`)* [G]: Indiana Jones · Perry the Platypus · Dipper Pines · Woody · Ash Ketchum · Mario · Wally · Freddy Krueger · Willy Wonka
 - `Both of you have a scar.` [G]: Harry Potter · Zuko · Scar · Two-Face · the Joker · Kylo Ren · Jon Snow
 - `Both of you are missing a body part.` [S]: Luke Skywalker · Captain Hook · Hiccup · Toothless · Jaime Lannister · Bucky Barnes · Furiosa · Darth Maul · Odin
-- `Both of you have only one eye.` [S]: Mike Wazowski · Polyphemus · Odin · Nick Fury · the Eye of Sauron · Stuart the Minion
+- ~~`Both of you have only one eye.`~~ [S]: Mike Wazowski · Polyphemus · Odin · Nick Fury · the Eye of Sauron · Stuart the Minion
+- ~~`Both of you are round.`~~ [G]: Kirby · BB-8 · Pac-Man · Mike Wazowski · the green M&M · the Man in the Moon
 - `Both of you have more than two arms.` [S]: Kamaji (Spirited Away) · General Grievous · Doc Ock · Hank (Finding Dory) · Squidward · Ursula
 - `Both of you have a tail.` [G]: Puss in Boots · Gumball · Toothless · Remy · BoJack · Bluey · Pikachu · Eeyore · Monkey (Kubo)
 - `Both of you have antennae.` [S]: Plankton · Stitch · Barry B. Benson · Flik · the Teletubbies
@@ -101,6 +109,8 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you can do magic.`~~ [S]: Harry Potter · Gandalf · Doctor Strange · Wanda · Winifred Sanderson · Howl · Merlin · Ursula · Maleficent · Elsa · Constantine
 - `Both of you were turned into an animal.` [S]: Kuzco · Kenai · Tiana · Mei Lee · Elinor (Brave) · Chihiro's parents · the Beast
 - `Both of you came back from the dead.` [S]: Jesus · Gandalf · Jon Snow · Sparky (Frankenweenie) · Bella Baxter (Poor Things) · Harry Potter · Barbossa · Frankenstein's monster
+- ~~`Both of you can see the future.`~~ [S]: Bruno Madrigal · Professor Trelawney · the Oracle · Doctor Strange · Paul Atreides · Nostradamus
+- ~~`Both of you were cursed.`~~ [S]: the Beast · Fiona · Davy Jones · Barbossa · Aurora · Sophie (Howl's Moving Castle) · Prince Naveen
 - ~~`Both of you live after the end of the world.`~~ *(shipped as `survive the apocalypse`)* [S]: Joel · Ellie (The Last of Us) · Rick Grimes (The Walking Dead) · WALL-E · Furiosa · Neo · John Connor · Katniss Everdeen
 - ~~`Both of you have been to prison.`~~ [S]: Jean Valjean · Andy Dufresne · Sirius Black · Luke Cage · Hannibal Lecter · the Minions · Loki · the Joker
 - `Both of you are in a love triangle.` [S]: Christine Daaé · Satine · Bella Swan · Katniss Everdeen · Rose (Titanic)
@@ -111,6 +121,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you live in London.` [S]: Paddington · Sherlock · Sweeney Todd · Mary Poppins · Ebenezer Scrooge · Will Thacker (Notting Hill)
 - `Both of you live in New York.` [S]: Spider-Man · Monica Geller · Ted Mosby · Alex the Lion · Miranda Priestly · Daredevil · Jessica Jones
 - `Both of you live in a castle.` [S]: the Beast · Dracula · Howl · Elsa · Bean · Princess Peach
+- ~~`Both of you are in high school.`~~ [S]: Laura Palmer · Regina George · Troy Bolton · Mia Thermopolis · Kat Stratford · Bella Swan
 - `Both of you have a pet.` [G]: Lilo · Dorothy · Harry Potter · Charlie Brown · Jon Arbuckle · Ash Ketchum · Rapunzel · Phineas & Ferb
 
 ## Habits / personality (generic, but iconic)
@@ -123,6 +134,8 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you clean a lot.` [G]: Monica Geller · Cinderella · Snow White · WALL-E · Mary Poppins · Chihiro · Filch
 - ~~`Both of you are lazy.`~~ [G]: Garfield · Homer · Shaggy · The Dude · Rigby · Patrick Star · Snorlax
 - `Both of you are clumsy.` [G]: Mr. Bean · Goofy · Jar Jar Binks · Sid (Ice Age) · Po · Inspector Gadget · Mia Thermopolis · Bella Swan
+- `Both of you are elves.` [S]: Legolas · Dobby · Elfo (Disenchantment) · Galadriel *(needs more worlds)*
+- ~~`Both of you are greedy.`~~ [G]: Gollum · Scrooge McDuck · Mr. Krabs · Mr. Burns · King Midas · Veruca Salt
 
 ## Meta / production
 

@@ -21,97 +21,9 @@ const GROUPS = [
 
 
 
-  // ---- NEW BATCH ----
-  {clue:"Both of your characters are perfectly round.", pairs:[
-    ["The Death Star","The Red Bird"], ["BB-8","Kirby"]
-  ]},
-  {clue:"Both of your characters wear glasses.", pairs:[
-    ["Mandark","The Brown M&M"], ["Velma Dinkley","Clark Kent"]
-  ]},
-  {clue:"Both of your characters are talking inanimate objects.", pairs:[
-    ["The Sorting Hat","Backpack"], ["Mr. Potato Head","Chip the Teacup"]
-  ]},
-  {clue:"Both of your characters star in a video game named entirely after them.", pairs:[
-    ["Spyro the Dragon","Pac-Man"], ["Kirby","Sonic the Hedgehog"]
-  ]},
 
-  // ---- BOB'S BURGERS ----
-  {clue:"Both of your characters are painfully awkward and weirdly proud of it.", pairs:[
-    ["Tina Belcher","Napoleon Dynamite"], ["Luna Lovegood","Squidward Tentacles"]
-  ]},
-  {clue:"Both of your characters are loud, a little ridiculous, and somehow the best part of every scene.", pairs:[
-    ["Gene Belcher","Kronk"], ["Donkey","Olaf"]
-  ]},
-  {clue:"Both of your characters are far too clever and scheming for their actual age.", pairs:[
-    ["Louise Belcher","Stewie Griffin"], ["Vanellope von Schweetz","Angelica Pickles"]
-  ]},
-  {clue:"Both of your characters break into song like it's the most natural thing in the world.", pairs:[
-    ["Linda Belcher","Ursula"], ["The Genie","Elsa"]
-  ]},
 
-  // ---- MORE FROM THE FILM LIST ----
-  {clue:"Both of your characters prove that anyone can do the big city job everyone said they couldn't.", pairs:[
-    ["Judy Hopps","Remy"], ["Vanellope von Schweetz","Nemo"]
-  ]},
-  {clue:"Both of your characters refuse to let anything ruin their good mood.", pairs:[
-    ["Joy (Inside Out)","SpongeBob SquarePants"], ["Olaf","Po"]
-  ]},
-  {clue:"Both of your characters' whole arc is about needing a bigger heart.", pairs:[
-    ["The Tin Man","The Grinch"], ["The Beast","The Iron Giant"]
-  ]},
-  {clue:"Both of your characters are ancient, terrifying, and honestly shouldn't still be alive.", pairs:[
-    ["The T-Rex","Godzilla"], ["Velociraptor","The Kraken"]
-  ]},
-  {clue:"Both of your characters are dead and handling it remarkably well.", pairs:[
-    ["Hector Rivera","The Corpse Bride"], ["Beetlejuice","Casper"]
-  ]},
-  {clue:"Both of your characters are the family member nobody wants to bring up.", pairs:[
-    ["Bruno Madrigal","Voldemort"], ["Beetlejuice","Bloody Mary"]
-  ]},
 
-  // ---- MORE SHOWS AND WORLDS ----
-  {clue:"Both of your characters investigate every mystery with an almost unsettling amount of enthusiasm.", pairs:[
-    ["Agent Dale Cooper","Dora the Explorer"], ["Sherlock Holmes","SpongeBob SquarePants"]
-  ]},
-  {clue:"Both of your characters seem perfect on the outside, but everyone in town has a secret about them.", pairs:[
-    ["Laura Palmer","Regina George"], ["Dorian Gray","Two-Face"]
-  ]},
-  {clue:"Both of your characters got a little too trapped in a story that wasn't supposed to be real.", pairs:[
-    ["Alan Wake","Jack Torrance"], ["Truman Burbank","Neo"]
-  ]},
-  {clue:"Both of your characters run their entire operation from a throne they never bother getting up from.", pairs:[
-    ["Jabba the Hutt","King Candy"], ["Jafar","Scar"]
-  ]},
-  {clue:"Both of your characters are lovable scoundrels who somehow always come through in the end.", pairs:[
-    ["Han Solo","Jack Sparrow"], ["Lando Calrissian","Danny Ocean"]
-  ]},
-  {clue:"Both of your characters only need one eye to see the whole picture.", pairs:[
-    ["Mike Wazowski","The Eye of Sauron"], ["Stuart the Minion","Cyclops"]
-  ]},
-  {clue:"Both of your characters can turn into (or already are) a massive, fire-breathing problem.", pairs:[
-    ["Maleficent","Smaug"], ["Mushu","Toothless"]
-  ]},
-  {clue:"Both of your characters will do anything to get out of doing their actual job.", pairs:[
-    ["Rigby","Garfield"], ["Mordecai","Shaggy"]
-  ]},
-  {clue:"Both of your characters are technically just the family pet, but nobody treats them that way.", pairs:[
-    ["Darwin Watterson","Perry the Platypus"], ["Scooby-Doo","Pascal"]
-  ]},
-  {clue:"Both of your characters are talented, self-destructive, and their own worst enemy.", pairs:[
-    ["BoJack Horseman","Tony Stark"], ["Walter White","Anakin Skywalker"]
-  ]},
-  {clue:"Both of your characters love a good riddle way more than is socially acceptable.", pairs:[
-    ["The Riddler","The Mad Hatter"], ["Willy Wonka","The Cheshire Cat"]
-  ]},
-  {clue:"Both of your characters are magical beings whose entire existence revolves around serving someone else.", pairs:[
-    ["Dobby","The Genie"], ["R2-D2","Alfred Pennyworth"]
-  ]},
-  {clue:"Both of your characters would do anything to protect their one precious treasure.", pairs:[
-    ["Gollum","Scrooge McDuck"], ["Smaug","King Midas"]
-  ]},
-  {clue:"Both of your characters are a fiercely loyal animal companion who'd do anything for their human.", pairs:[
-    ["Toothless","Maximus"], ["Falkor","Pascal"]
-  ]}
 ];
 
 // Short "from ___" labels shown under a character's name when the name
@@ -658,6 +570,64 @@ const CHARACTERS = {
   "The Nutcracker": { from: "The Nutcracker" },
   "Among Us Crewmate": { from: "Among Us", wiki: "Among Us" },
 
+  // ---- Added in Phase 2.4b (new batch, Bob's Burgers, film list, shows) ----
+  "The Man in the Moon": { from: "A Trip to the Moon", wiki: "A Trip to the Moon" },
+  "Velma":          { from: "Scooby-Doo", wiki: "Velma Dinkley" },
+  "Edna Mode":      { from: "The Incredibles" },
+  "Milhouse":       { from: "The Simpsons", wiki: "Milhouse Van Houten" },
+  "Leonard Hofstadter": { from: "The Big Bang Theory" },
+  "Dwight Schrute": { from: "The Office" },
+  "Tina Belcher":   { from: "Bob's Burgers", wiki: "List of Bob's Burgers characters" },
+  "Louise Belcher": { from: "Bob's Burgers", wiki: "List of Bob's Burgers characters" },
+  "The Sorting Hat": { from: "Harry Potter", u: "Wizarding World", wiki: "Hogwarts" },
+  "Backpack":       { from: "Dora the Explorer", wiki: "Dora the Explorer" },
+  "Lumière":        { from: "Beauty and the Beast", wiki: "Beauty and the Beast (1991 film)" },
+  "The Magic Mirror": { from: "Snow White and the Seven Dwarfs", wiki: "Magic Mirror (Snow White)" },
+  "Forky":          { from: "Toy Story", wiki: "Toy Story 4" },
+  "The Beast":      { from: "Beauty and the Beast", wiki: "Beauty and the Beast (1991 film)" },
+  "Sophie Hatter":  { from: "Howl's Moving Castle", wiki: "Howl's Moving Castle (film)" },
+  "Prince Naveen":  { from: "The Princess and the Frog", wiki: "The Princess and the Frog" },
+  "Velociraptor":   { from: "prehistory", u: false },
+  "Barney":         { from: "Barney & Friends", wiki: "Barney the Dinosaur" },
+  "Aladar":         { from: "Dinosaur", wiki: "Dinosaur (2000 film)" },
+  "Reptar":         { from: "Rugrats", wiki: "Rugrats" },
+  "Bruno Madrigal": { from: "Encanto", wiki: "Encanto" },
+  "Professor Trelawney": { from: "Harry Potter", u: "Wizarding World", wiki: "Emma Thompson" },
+  "The Oracle":     { from: "The Matrix", wiki: "The Oracle (The Matrix)" },
+  "Nostradamus":    { from: "history" },
+  "Regina George":  { from: "Mean Girls", wiki: "Mean Girls" },
+  "Troy Bolton":    { from: "High School Musical", wiki: "High School Musical" },
+  "Kat Stratford":  { from: "10 Things I Hate About You", wiki: "10 Things I Hate About You" },
+  "Laura Palmer":   { from: "Twin Peaks" },
+  "Bella Swan":     { from: "Twilight" },
+  "Jack Torrance":  { from: "The Shining" },
+  "William Shakespeare": { from: "English literature" },
+  "Diane Nguyen":   { from: "BoJack Horseman", wiki: "BoJack Horseman" },
+  "Theodore Twombly": { from: "Her", wiki: "Her (2013 film)" },
+  "Jorge Luis Borges": { from: "Argentine literature" },
+  "King Candy":     { from: "Wreck-It Ralph", wiki: "Wreck-It Ralph" },
+  "Scar":           { from: "The Lion King", wiki: "Scar (The Lion King)" },
+  "King Julien":    { from: "Madagascar", wiki: "Madagascar (2005 film)" },
+  "Aragorn":        { from: "The Lord of the Rings", wiki: "Viggo Mortensen" },
+  "Joffrey":        { from: "Game of Thrones", wiki: "Joffrey Baratheon" },
+  "The Eye of Sauron": { from: "The Lord of the Rings", wiki: "Sauron" },
+  "Stuart the Minion": { from: "Despicable Me", wiki: "Minions (Despicable Me)" },
+  "Odin":           { from: "Thor", u: "Marvel", wiki: "Anthony Hopkins" },
+  "Nick Fury":      { from: "The Avengers", u: "Marvel" },
+  "Mushu":          { from: "Mulan", wiki: "Mulan (1998 film)" },
+  "Dragon":         { from: "Shrek", wiki: "Shrek" },
+  "Drogon":         { from: "Game of Thrones", wiki: "Daenerys Targaryen" },
+  "Haku":           { from: "Spirited Away", wiki: "Spirited Away" },
+  "Gary the Snail": { from: "SpongeBob SquarePants", wiki: "List of SpongeBob SquarePants characters" },
+  "Santa's Little Helper": { from: "The Simpsons" },
+  "Abu":            { from: "Aladdin", wiki: "Aladdin (1992 Disney film)" },
+  "Darwin":         { from: "The Amazing World of Gumball", wiki: "The Amazing World of Gumball" },
+  "The Mad Hatter": { from: "Alice in Wonderland", wiki: "Mad Hatter" },
+  "King Midas":     { from: "Greek mythology", wiki: "Midas" },
+  "Veruca Salt":    { from: "Charlie and the Chocolate Factory", wiki: "Charlie and the Chocolate Factory (film)" },
+  "Héctor":         { from: "Coco", wiki: "Coco (2017 film)" },
+  "Jafar":          { from: "Aladdin", wiki: "Jafar (Aladdin)" },
+
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
   "Kirby":          { from: "the Kirby games", u: "Nintendo", wiki: "Kirby (character)" },
@@ -699,7 +669,7 @@ const CATEGORIES = [
   { id: "magic", kind: "specific", clue: "Both of you can do magic.",
     members: ["Harry Potter", "Gandalf", "Doctor Strange", "Merlin", "Wanda Maximoff", "Winifred Sanderson",
               "Howl", "Ursula", "Maleficent", "Elsa", "John Constantine", "The Genie", "The Fairy Godmother",
-              "The Blue Fairy", "Hermione Granger"] },
+              "The Blue Fairy", "Hermione Granger", "Jafar"] },
   { id: "live-underwater", kind: "specific", clue: "Both of you live underwater.",
     members: ["Ariel", "Flounder", "Sebastian", "Nemo", "Dory", "SpongeBob SquarePants", "Patrick Star",
               "Squidward Tentacles", "Aquaman", "Ponyo", "Luca", "Oscar"] },
@@ -828,7 +798,7 @@ const CATEGORIES = [
               "Bob Belcher"] },
   { id: "play-guitar", kind: "specific", clue: "Both of you play the guitar.",
     members: ["Phoebe Buffay", "Dewey Finn", "Miguel", "Marty McFly", "Elvis Presley", "Gustavo Cerati",
-              "Jimi Hendrix"] },
+              "Jimi Hendrix", "Héctor"] },
   // Phase 2.3: rewritten or merged from the mascot, animal, actor and musical groups (see docs/AUDIT.md).
   { id: "mascots", kind: "specific", clue: "Both of you are mascots.",
     members: ["Ronald McDonald", "The Michelin Man", "Mr. Peanut", "Green M&M", "Leo the MGM Lion", "Duff Man",
@@ -877,6 +847,39 @@ const CATEGORIES = [
   { id: "christmas", kind: "specific", clue: "Both of you are from Christmas stories.",
     members: ["Santa Claus", "The Grinch", "Jack Skellington", "Rudolph", "Ebenezer Scrooge", "Kevin McCallister",
               "The Nutcracker"] },
+  // Phase 2.4b: rewritten or merged from the last legacy groups (see docs/AUDIT.md).
+  { id: "round", kind: "generic", clue: "Both of you are round.",
+    members: ["Kirby", "BB-8", "Pac-Man", "Mike Wazowski", "Green M&M", "The Man in the Moon"] },
+  { id: "glasses", kind: "generic", clue: "Both of you wear glasses.",
+    members: ["Velma", "Harry Potter", "Edna Mode", "Carl Fredricksen", "Dexter", "Wally", "Milhouse",
+              "Leonard Hofstadter", "Dwight Schrute", "Tina Belcher"] },
+  { id: "talking-objects", kind: "specific", clue: "Both of you are talking objects.",
+    members: ["The Sorting Hat", "Backpack", "Mr. Potato Head", "Mrs. Potts", "Lumière", "The Magic Mirror", "Forky"] },
+  { id: "cursed", kind: "specific", clue: "Both of you were cursed.",
+    members: ["The Beast", "Fiona", "Davy Jones", "Captain Barbossa", "Aurora", "Sophie Hatter", "Prince Naveen"] },
+  { id: "dinosaurs", kind: "specific", clue: "Both of you are dinosaurs.",
+    members: ["Velociraptor", "Stegosaurus", "Rex", "Barney", "Aladar", "Reptar"] },
+  { id: "see-future", kind: "specific", clue: "Both of you can see the future.",
+    members: ["Bruno Madrigal", "Professor Trelawney", "The Oracle", "Doctor Strange", "Paul Atreides", "Nostradamus"] },
+  { id: "high-school", kind: "specific", clue: "Both of you are in high school.",
+    members: ["Laura Palmer", "Regina George", "Troy Bolton", "Mia Thermopolis", "Kat Stratford", "Bella Swan"] },
+  { id: "writers", kind: "specific", clue: "Both of you are writers.",
+    members: ["Alan Wake", "Jack Torrance", "Alexander Hamilton", "William Shakespeare", "Diane Nguyen",
+              "Theodore Twombly", "Jorge Luis Borges"] },
+  { id: "kings", kind: "specific", clue: "Both of you are kings.",
+    members: ["King Candy", "Scar", "King Triton", "King Julien", "Aragorn", "Joffrey", "Bowser"] },
+  { id: "one-eye", kind: "generic", clue: "Both of you have only one eye.",
+    members: ["Mike Wazowski", "The Eye of Sauron", "Stuart the Minion", "Polyphemus", "Odin", "Nick Fury"] },
+  { id: "dragons", kind: "specific", clue: "Both of you are dragons.",
+    members: ["Mushu", "Toothless", "Spyro", "Dragon", "Drogon", "Haku"] },
+  { id: "pets", kind: "specific", clue: "Both of you are pets.",
+    members: ["Darwin", "Perry the Platypus", "Scooby-Doo", "Pascal", "Hedwig", "Abu", "Gary the Snail",
+              "Santa's Little Helper", "Garfield"] },
+  { id: "wear-hat", kind: "generic", clue: "Both of you wear a hat.",
+    members: ["The Mad Hatter", "Willy Wonka", "Indiana Jones", "Woody", "Mario", "Wally", "Freddy Krueger",
+              "Jack Sparrow", "Mr. Peanut", "Carmen Sandiego", "Louise Belcher"] },
+  { id: "greedy", kind: "generic", clue: "Both of you are greedy.",
+    members: ["Gollum", "Scrooge McDuck", "Mr. Krabs", "Mr. Burns", "King Midas", "Veruca Salt"] },
 ];
 
 const DECK = { GROUPS, CONTEXT_LABELS, SEARCH_OVERRIDES, CHARACTERS, CATEGORIES };
