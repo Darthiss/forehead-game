@@ -1,0 +1,43 @@
+/* C · Trading card: the partner's character is a collectible card */
+:root{ --ink:#13203F; --paper:#FFFDF7; --muted:#9FB0D9; --gold:#F2C14E; --coral:#F25C54; --navy:#0E1838; }
+body{
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(90% 55% at 50% 0%, #253A7A, transparent 70%);
+  background-size: 18px 18px, 100% 100%;
+  color: var(--paper);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+label, .sub, .round-row, .role-btn, input[type=text], .cta, .deck-code, .instructions, .rate, .feedback-row,
+.small-btn, .sticker .label, .sticker .char-context, .warning, .feedback-status{ font-family: inherit; }
+h1{ font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.1rem; }
+h1 span{ color: var(--gold); }
+.sub{ color: var(--muted); }
+.panel{ background: #16244B; border: 1px solid rgba(242,193,78,0.28); border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+label{ color: var(--muted); font-size: 0.7rem; letter-spacing: 1.1px; text-transform: uppercase; }
+input[type=text]{ background: #0E1838; border: 1px solid rgba(159,176,217,0.3); border-radius: 12px; color: var(--paper); }
+input[type=text]:focus{ outline: 2px solid var(--gold); }
+.role-btn{ background: #0E1838; border: 1px solid rgba(159,176,217,0.3); }
+.role-btn.active{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.round-row button{ width: 46px; height: 46px; background: #0E1838; border: 1px solid rgba(242,193,78,0.6); color: var(--gold); }
+.round-row .count{ color: var(--paper); font-weight: 700; font-size: 1.15rem; }
+.cta{ background: linear-gradient(180deg, #F9DC85, #E2A93A); color: var(--ink); border-radius: 14px; font-weight: 800; font-size: 1.05rem; box-shadow: 0 5px 0 #9C7322; }
+.deck-code b{ color: var(--gold); }
+/* The clue and the character become one card with a gold frame. */
+.clue-note{ background: linear-gradient(100deg, #D9A93A, #FFF0B5 45%, #D9A93A); color: var(--ink); transform:none; border-radius: 22px 22px 0 0;
+  margin: 6px 0 0; padding: 14px 16px 12px; box-shadow: none; border: 6px solid #D9A93A; border-bottom: 0;
+  font-family: Georgia, serif; font-size: 1.25rem; font-weight: bold; }
+.clue-note b{ font-family: system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.65; }
+.sticker{ background: var(--paper); color: var(--ink); transform:none; border-radius: 0 0 22px 22px; border: 6px solid #D9A93A; border-top: 0;
+  padding: 0 0 18px; display:flex; flex-direction:column; box-shadow: 0 24px 60px rgba(0,0,0,0.5); overflow:hidden; }
+.sticker .char-img-wrap{ order: 1; width: 100%; height: 300px; margin: 0 0 14px; border-radius: 0; position: relative; background: #DCE3F5; }
+.sticker .char-img-wrap::after{ content:""; position:absolute; inset:0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.45) 45%, transparent 60%); mix-blend-mode: soft-light; }
+.sticker .name{ order: 2; font-family: Georgia, serif; font-size: 2.1rem; padding: 0 14px; }
+.sticker .char-context{ order: 3; align-self: center; background: var(--coral); color:#fff; font-style: normal; font-weight: 700; font-size: 0.8rem;
+  padding: 5px 14px; border-radius: 999px; margin-top: 10px; }
+.sticker .label{ order: 4; margin: 14px 0 0; color: #8A93AE; font-size: 0.62rem; letter-spacing: 1.2px; }
+.warning{ color: #FF9B94; }
+.instructions{ color: var(--muted); }
+.rate-q{ color: var(--muted); }
+.chip{ background: #0E1838; border: 1px solid rgba(159,176,217,0.3); }
+.chip.on{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.small-btn.primary{ background: var(--gold); color: var(--ink); border-color: var(--gold); }

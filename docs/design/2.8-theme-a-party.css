@@ -1,0 +1,43 @@
+/* A · Party game: light, chunky, sticker-like (neo-brutalist) */
+:root{ --ink:#17131F; --paper:#FFFFFF; --bg:#FFF4E6; --coral:#FF5A4E; --gold:#FFD23F; --teal:#2EC4B6; --violet:#7B5CFF; --muted:#5B5566; }
+body{
+  background:
+    radial-gradient(520px 380px at -10% -5%, #FFD3C2 0, transparent 60%),
+    radial-gradient(460px 380px at 110% 18%, #C9F3EC 0, transparent 60%),
+    radial-gradient(520px 520px at 50% 115%, #E1D8FF 0, transparent 60%), var(--bg);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+label, .sub, .round-row, .role-btn, input[type=text], .cta, .deck-code, .instructions, .rate, .feedback-row,
+.small-btn, .clue-note, .sticker .label, .sticker .name, .sticker .char-context, .warning, .feedback-status{ font-family: inherit; }
+h1{ font-size: 2.1rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+h1 span{ color:#fff; background: var(--violet); padding: 0 12px 4px; border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink); display:inline-block; transform: rotate(-2deg); }
+.sub{ color: var(--muted); font-weight: 700; }
+.panel{ background: var(--paper); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+label{ color: var(--ink); font-weight: 800; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.7px; }
+input[type=text]{ background:#fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; font-weight: 700; }
+input[type=text]:focus{ outline:none; box-shadow: 4px 4px 0 var(--violet); }
+.role-btn{ background:#fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; font-weight: 800; }
+.role-btn.active{ background: var(--teal); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.round-row button{ width: 50px; height: 50px; background: var(--gold); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 900; font-size: 1.4rem; }
+.round-row .count{ color: var(--ink); font-weight: 900; font-size: 1.35rem; }
+.cta{ background: var(--coral); color:#fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); font-weight: 900; font-size: 1.2rem; padding: 17px; }
+.deck-code{ color: var(--muted); font-weight: 700; } .deck-code b{ color: var(--violet); }
+.clue-note{ background: var(--gold); color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink);
+  font-size: 1.45rem; font-weight: 900; padding: 18px; transform: rotate(-2deg); line-height: 1.2; }
+.clue-note b{ font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 6px; }
+.sticker{ background:#fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(1.5deg); }
+.sticker .label{ color: var(--coral); font-weight: 900; letter-spacing: 0.6px; }
+.sticker .name{ font-size: 2.3rem; font-weight: 900; letter-spacing: -0.5px; line-height: 1.05; }
+.sticker .char-img-wrap{ width: 190px; height: 190px; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); }
+.sticker .char-context{ color: var(--muted); font-style: normal; font-weight: 800; font-size: 0.95rem; margin-top: 6px; }
+.warning{ color: var(--coral); font-weight: 800; }
+.instructions{ color: var(--ink); }
+.rate-title{ color: var(--ink); font-weight: 900; } .rate-q{ color: var(--muted); font-weight: 800; }
+.chip{ background:#fff; color: var(--ink); border: 2px solid var(--ink); font-weight: 800; }
+.chip.on{ background: var(--teal); color: var(--ink); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.rate-saved{ color: var(--violet); font-weight: 900; }
+.small-btn{ background:#fff; color: var(--ink); border: 2px solid var(--ink); font-weight: 800; }
+.small-btn.primary{ background: var(--coral); color:#fff; border-color: var(--ink); }
+.feedback-row{ color: var(--ink); font-weight: 800; border-top: 2px dashed var(--ink); }

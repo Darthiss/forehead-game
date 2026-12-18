@@ -134,6 +134,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - `test-game.js` has the new rule: run against the old code, it flags 182 of 1,004 sessions.
     - Speed is about 0.03 ms a deal. The browser and Node deal the same 42/42 rounds. Deck code **J8YZ**.
 - [ ] **2.7 Go live.** 2.1b brings the deck to 42 categories, past the ≥ 40 goal. Read 30 rounds with `deal.js`. Then ask the user to playtest with the feedback buttons and merge `engine-v2` into `main` **only with their OK**. After they play, turn their feedback into PLAYTEST.md notes and deck fixes.
+  - *Ready 2026-12-18; waiting for the user's OK to merge.* Read 30 rounds of "empanada" on deck **J8YZ**. No giveaways, every clue is plainly true for both characters, and no character repeats. One guess is flagged under Open questions (Nancy Drew); the feedback buttons will catch others like it.
 - [ ] **2.8 UI refresh: a fresher 2026/27 look** (the user's request: "more contemporary and less boring").
   - First show the user 2–3 directions as real screenshots of the setup and reveal screens, and let them pick before building:
     - **Party game:** bold, saturated colours, chunky rounded cards, big playful type, the clue as a sticker.
@@ -145,6 +146,7 @@ For each of the 141 legacy groups, decide **KEEP** (shorten into a category), **
     - "How it works" folds away after the first game, the round stepper gets big +/− buttons, and the feedback strip from 2.6 is restyled to match.
     - Follow the system light/dark mode and `prefers-reduced-motion`. Leave room for the iPhone notch, and set `theme-color` so the browser bar matches.
   - Constraints: plain CSS, no frameworks and no CDNs. A self-hosted font file in the repo is fine. It must work on mobile Safari and Chrome, and dealing must not change, so the deck code stays the same.
+  - *Step 1 done 2026-12-18:* [design/2.8-directions.jpg](design/2.8-directions.jpg) shows today's look next to A, B and C on the real setup and reveal screens (round 8 of "empanada"). The draft stylesheets are next to it: `2.8-theme-a-party.css`, `2.8-theme-b-late-night.css` and `2.8-theme-c-trading-card.css`. They only restyle today's markup. The real build also restructures it (the card flip, the folding "How it works", and so on). Waiting for the user's pick.
 - [ ] **2.2** Audit sitcoms, video games, movies.
 - [ ] **2.3** Audit mascots, animals, actors, musicals.
 - [ ] **2.4** Audit Argentina, weird internet combos, new batch, Bob's Burgers, film list, shows.
@@ -188,7 +190,11 @@ Walk [SOURCES.md](SOURCES.md) title by title. For each show or film the players 
 
 ## Open questions (for the user)
 
-*None open.* Add "does the player know X?" doubts here as they come up.
+- **Go live?** Merge `engine-v2` into `main` so the phones get the new deck, the ratings and no repeats (2.7).
+- **Which look for 2.8?** A (party game), B (late-night show) or C (trading card), or a mix. See [design/2.8-directions.jpg](design/2.8-directions.jpg).
+- **Do you know Nancy Drew?** She's in "detectives" (from the books), but she isn't in SOURCES and is American-only, like the ones you didn't know.
+
+Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
