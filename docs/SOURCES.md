@@ -100,3 +100,4 @@ The user checked this file on 2026-12-18 and doesn't know these. Keep them out o
 - **Nancy Drew** (removed from detectives on 2026-12-18)
 - **Geralt** (The Witcher), **Arthur Morgan** (Red Dead Redemption 2), **Samus Aran** (Metroid): answered 2026-12-18
 - **Coco the Monkey** (Choco Krispis): answered 2026-12-18
+- **Star Trek**, all of it (Spock, Data): removed at the user's request on 2026-12-18

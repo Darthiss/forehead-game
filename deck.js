@@ -232,7 +232,6 @@ const CHARACTERS = {
   "Chucky":         { from: "Child's Play", wiki: "Chucky (Child's Play)" },
   "Annabelle":      { from: "The Conjuring", wiki: "Annabelle (doll)" },
   "The Terminator": { from: "The Terminator" },
-  "Data":           { from: "Star Trek", wiki: "Data (Star Trek)" },
 
   // Video games
   "Mario":          { from: "Super Mario", u: "Nintendo" },
@@ -652,7 +651,6 @@ const CHARACTERS = {
   "Kamaji":           { from: "Spirited Away", wiki: "Spirited Away" },
   "Shiva":            { from: "Hindu mythology" },
   "The Teletubbies":  { from: "Teletubbies", wiki: "Teletubbies" },
-  "Spock":            { from: "Star Trek" },
 
   // Video games (gold)
   "Princess Peach": { from: "Super Mario", u: "Nintendo" },
@@ -739,7 +737,7 @@ const CATEGORIES = [
               "Billy the Puppet"] },
   { id: "robots", kind: "specific", clue: "Both of you are robots.",
     members: ["WALL-E", "BB-8", "R2-D2", "Baymax", "Roz", "The Iron Giant", "The Terminator",
-              "Rodney Copperbottom", "Data", "Ultron", "Robot", "GLaDOS"] },
+              "Rodney Copperbottom", "Ultron", "Robot", "GLaDOS"] },
   { id: "never-talk", kind: "generic", clue: "Both of you never talk.",
     members: ["Totoro", "Toothless", "Maximus", "Pascal", "Gromit", "The Cat", "Dog", "Grogu", "Hedwig", "Chell", "Link", "Chewbacca"] },
   { id: "video-games", kind: "specific", clue: "Both of you are from video games.",
@@ -769,7 +767,7 @@ const CATEGORIES = [
     members: ["Perry the Platypus", "Austin Powers", "James Bond", "Black Widow", "Agent J", "Ethan Hunt", "Solid Snake"] },
   { id: "aliens", kind: "specific", clue: "Both of you are aliens.",
     members: ["Grogu", "Stitch", "Marvin the Martian", "E.T.", "Superman", "Megamind", "Rocky", "Groot",
-              "The Little Green Men", "Spock"] },
+              "The Little Green Men"] },
   { id: "stripes", kind: "generic", clue: "Both of you wear stripes.",
     members: ["Wally", "Freddy Krueger", "Beetlejuice", "Pugsley Addams", "Obelix", "Charlie Brown",
               "Jack Skellington"] },
@@ -977,7 +975,7 @@ const CATEGORIES = [
     members: ["Plankton", "Barry B. Benson", "Flik", "Mantis", "Ray", "The Little Green Men", "Snail",
               "The Teletubbies"] },
   { id: "pointy-ears", kind: "generic", clue: "Both of you have pointy ears.",
-    members: ["Yoda", "Grogu", "Legolas", "Dobby", "Batman", "Catwoman", "Tinker Bell", "Link", "Spock"] },
+    members: ["Yoda", "Grogu", "Legolas", "Dobby", "Batman", "Catwoman", "Tinker Bell", "Link"] },
   { id: "horns", kind: "generic", clue: "Both of you have horns.",
     members: ["Maleficent", "Minotaur", "The Beast", "Bowser", "Sulley", "Mike Wazowski"] },
 ];

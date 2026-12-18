@@ -99,7 +99,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you can change color.` [G]: Chameleon · Octopus · Cuttlefish · Pascal · Randall · Hank · Rango *(too many chameleons and octopuses: find more variety first)*
 - ~~`Both of you have spikes.`~~ [G]: Sea urchin · Porcupine · Pufferfish · Stegosaurus · Sonic · Bowser · Godzilla *(no real hedgehog, so Sonic never meets one)*
 - ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber
-- ~~`Both of you have pointy ears.`~~ [G]: Yoda · Grogu · Legolas · Dobby · Batman · Catwoman · Tinker Bell · Link · Spock
+- ~~`Both of you have pointy ears.`~~ [G]: Yoda · Grogu · Legolas · Dobby · Batman · Catwoman · Tinker Bell · Link *(no Spock: the players don't watch Star Trek)*
 - ~~`Both of you have horns.`~~ [G]: Maleficent · the Minotaur · the Beast · Bowser · Sulley · Mike Wazowski
 
 ## Powers / story events

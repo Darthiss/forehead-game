@@ -285,6 +285,7 @@ The user asked for 5.1 and 5.2 on 2026-12-18, and they come next (see the order 
 
 ## Decision log
 
+- **2026-12-18:** The user asked to **remove Star Trek**: Data (robots) and Spock (aliens, pointy ears) are out, and Star Trek is under "Not known" in SOURCES. Then they OK'd merging `engine-v2` (3.1–3.3, 5.1, 5.2) into `main`.
 - **2026-12-18:** The user asked for in-game **EXIT / NEXT ROUND** buttons with a round counter (removing the round stepper from setup) and a **secret-word dice** that is easy to share with the other phone. Both are in Phase 5 as 5.1 and 5.2, ahead of 3.2, because they change every game and touch only the UI.
 - **2026-12-18:** The user answered the open questions. **Not known:** Geralt, Arthur Morgan, Samus, Coco the Monkey (now under "Not known" in SOURCES). The rest of both lists counts as known, so Yoshi (eat a lot, dinosaurs), Nathan Drake (explorers), Solid Snake (spies), Ezio, Agent 47 (bald), Colonel Sanders (glasses), the Burger King (kings), Wendy and Chester Cheetah (big cats) joined the deck, all of them in video games or mascots too. Then the user OK'd merging `engine-v2` into `main`.
 - **2026-12-18:** Phase 2's migration is finished: all 141 legacy groups are audited in AUDIT.md and the deck reaches its targets for categories (87), pairs (3,081) and clue length. The weak spot left is characters in only one category (69%), which is what Phase 3 grows. 2.2–2.4b are on `engine-v2` only; they go live when the user OKs a merge to `main`.
