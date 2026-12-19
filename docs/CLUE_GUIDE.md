@@ -112,4 +112,5 @@ Sort each member into one of three kinds:
 - **Curveballs are the mischief.** When the partner's card is a curveball (you see Woody under "no bones"), the guesser has to throw away their first idea of the clue, and every question counts. The user's gold pairs work this way: Azula and Vanellope are princesses, Bob the Builder has four fingers.
 - **A curveball must still be plainly true** (§6). "Woody has no bones" is a fact nobody would argue with once they think of it; "Buzz can fly" is an argument. If the partner would say "wait, really?" and need to check, leave it out.
 - **Species clues** (`are pigs`, `are monkeys`) are all headliners by nature, because the clue names what you are. Keep one only if its pool is big and holds curveballs (Goofy and Slinky are dogs); otherwise retire it. `Monkeys or apes` was retired for this reason.
+- Give curveballs to characters in few categories. Someone in 6 or more (Darth Vader, Sonic, Po) is usually dealt early in a session, so a new tag on them is rarely seen.
 - Don't make members obscure to dodge the obvious: a curveball is a character everyone knows, with a link to the clue nobody expects.

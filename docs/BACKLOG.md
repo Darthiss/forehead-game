@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.6 are on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.7 are on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -309,6 +309,7 @@ For every batch:
 - The done note gets a short table: category, headliners out, curveballs in.
 - validate shows 0 errors, test-game passes, and the changed clues are read in `deal.js` rounds.
 - Split a batch if it would touch more than about 30 characters.
+- Don't tag a character who is already in 6 or more categories (Darth Vader, Sonic, Po, Superman, Mario). Within a cycle they're usually dealt before a clue comes round, so a new tag on them is rarely seen, and it makes their pairs in big clues rarer still (see 6.7).
 
 - [x] **6.1 Playtest fixes and the rule.** The four clues the players rated, plus CLUE_GUIDE §9 and its checklist line.
   - *Done 2026-12-18:*
@@ -420,7 +421,24 @@ For every batch:
 
   - **Kept as they were:** the other 16 already lean on curveballs, as the backlog expected (Bob the Builder and SpongeBob have four fingers, Eleven and Tommy Pickles are bald, Colonel Sanders wears glasses, Freddy Krueger wears a hat, the Minions wear gloves, BB-8 and the Man in the Moon are round, Prince Harry and Chucky have red hair, Iron Man and Mr. Potato Head have a mustache, Little Red Riding Hood wears a cape, Dr. Evil has a scar, van Gogh and Toothless are missing a body part, Ariel has a tail, the Teletubbies have antennae, Batman has pointy ears, Mike Wazowski has horns).
   - Scoreboard: 134 categories (40 generic = 30%), 643 characters (414 in 2+ = 64%, up from 412), 5,958 pairs, 134/134 clues ≤ 8 words. Deck code **U92V**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. Pictures 643/643.
-- [ ] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
+- [x] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | can do magic | Harry Potter (the first wizard anyone names) | — |
+    | can fly | the Flying Monkeys (named after the clue: my slip in 6.1) | — |
+    | super strong | — | Wreck-It Ralph |
+    | never grow old | — | Maggie Simpson (a baby since 1989) |
+    | changed your name | — | Pope Francis (Jorge Bergoglio) |
+    | have been to prison | — | Elsa (Hans locks her in a cell) |
+    | missing a body part | — | Frodo (his finger) |
+    | came back from the dead | — | Winifred Sanderson (Hocus Pocus) |
+    | turned into an animal | — | Sirius Black |
+
+  - **Kept as they were:** the other 14 already lean on curveballs (Randall turns invisible, Yoda and Darth Vader move things with their minds, Doctor Strange sees the future, Davy Jones and Legolas never grow old, Annabelle is cursed, Pinocchio came back from the dead, Jack Torrance and the woolly mammoth were frozen, Phoebe and Sheldon have a twin, Mary Poppins lives in London, Splinter and the Statue of Liberty in New York, Dumbledore in a castle, Noah and the WALL-E cockroach survive the apocalypse, Loki has been to prison).
+  - **A dealing test failed once and was fixed by trimming overloaded characters.** The "every pair can be dealt" check samples 3,012 sessions, and Frank Abagnale · Pope Francis (real people) never came up: both are in several categories, so the no-repeat rule rarely has them both fresh when that clue comes round. Frank Abagnale came out of real people (he's still in 4 categories) and Sonic out of mascots (still in 6). The rarest pairs now come up once or twice in 3,012 sessions (Solid Snake · Sonic, Kratos · Yoshi in video games), so a later batch can trip this check by chance. That's the reason for the "6 or more categories" rule above; making the check itself sturdier would be a tools change for its own session.
+  - Scoreboard: 134 categories (40 generic = 30%), 643 characters (416 in 2+ = 65%, up from 414), 5,953 pairs, 134/134 clues ≤ 8 words. Deck code **HWQE**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues (studios, "played by", Argentine, Christmas, Greek myth, Bible, "man" in your name), whose members are curveballs by nature.
 - [ ] **6.9 A game twist for mischief** (needs the user's pick; UI or engine work, so its own session). Ideas:
   - **Mystery round:** about one round in five shows no clue ("Mystery round: no clue this time"), picked from word + round so both phones agree. You work from the partner's card and your questions alone. A small change in game.js (and the deck code).
