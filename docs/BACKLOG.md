@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.4 are on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.5 are on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -385,7 +385,26 @@ For every batch:
   - **Kept as they were:** princes (already led by curveballs: Zuko, Hans, the Beast, Simba, Prince Harry), kings (Bowser, the Burger King, King Candy, Scar), servants (the Genie, Zazu, Cinderella), henchmen (Iago, the Flying Monkeys), moms (Mrs. Potts, Shrek's Dragon, Cersei, Padmé). **Presidents** is thin: Lincoln, Obama and JFK share one world, so a round has at most one of them, and the other three (Teddy Roosevelt, President Snow, President Business) are curveballs; there was no seventh that the players surely know. *The Godfather* isn't in SOURCES, so no Don Corleone for bosses.
   - Pictures: 643/643. Diana and the White Witch use their own pages.
   - Scoreboard: 134 categories (40 generic = 30%), 643 characters (410 in 2+ = 64%, up from 404), 6,010 pairs, 134/134 clues ≤ 8 words. Deck code **P7UJ**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
+- [x] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | teachers | Dumbledore (the headmaster is the first guess) | Professor X (he runs a school), Professor Trelawney |
+    | detectives | Detective Pikachu (named after the clue) | Velma |
+    | scientists | Dexter, Rick Sanchez (with Jimmy Neutron, Doc Brown and Frankenstein, the boy geniuses and mad scientists were half the list) | Hulk (Bruce Banner) |
+    | soldiers | The Foot Soldiers (named after the clue) | Odysseus |
+    | pilots | — | Snoopy (the Flying Ace) |
+    | pirates | Jack Sparrow | Mr. Smee, Westley (the Dread Pirate Roberts, renamed to his real name so the card doesn't say "pirate") |
+    | explorers | Dora ("Dora the Explorer" is the first guess) | — |
+    | painters | Leonardo da Vinci, Frida Kahlo (four of seven were the world's most famous painters) | Squidward |
+    | pop stars | Michael Jackson | — |
+    | work in a restaurant | SpongeBob, Remy | Sebastian (*La La Land*: he plays piano in one) |
+
+  - **Second homes:** Westley wears a mask (the Man in Black), SpongeBob has four fingers.
+  - **Kept as they were:** healers (the gold clue: Jesus, Katara, Rapunzel, Doctor Strange), lawyers (She-Hulk, Daredevil, Marshall), cops (Rick Grimes, Chief Hopper), spies (Perry, Skipper), thieves (Gru, Abu, Meowth, Tokyo), writers, TV hosts (Kermit, Caesar Flickerman), rappers (Alexander Hamilton), guitar (Phoebe, Marty McFly) and piano (Schroeder, Joe Gardner, Sebastian). Detective Somerset keeps his title: nobody guesses him first, so it isn't a giveaway.
+  - **Still headliner-heavy:** painters (Bob Ross, van Gogh and Picasso against three curveballs) and pilots (Han Solo, Amelia Earhart and the Wright brothers against Snoopy, Cooper and Captain Marvel). Both are narrow jobs, and the players don't know other famous members for sure. If playtests mark them "too easy", retire them.
+  - Scoreboard: 134 categories (40 generic = 30%), 643 characters (412 in 2+ = 64%, up from 410), 5,998 pairs, 134/134 clues ≤ 8 words. Deck code **J8VV**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. Pictures 643/643.
 - [ ] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns. Generic clues already lean towards curveballs (four fingers is the model), so this batch is mostly a check.
 - [ ] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
 - [ ] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues (studios, "played by", Argentine, Christmas, Greek myth, Bible, "man" in your name), whose members are curveballs by nature.
