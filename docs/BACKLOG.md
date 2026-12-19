@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2 is on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2 and 6.3 are on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -345,7 +345,29 @@ For every batch:
   - **Second homes and curveballs elsewhere:** Zazu is a servant, Skipper a spy, Rajah and Azrael are pets, Shadowfax and the ostrich are really fast, Snoopy, Odie and Bullseye never talk, Drogon flies, Shrek's Dragon is a mom, Hello Kitty is a mascot, Jiminy wears a hat, Slinky and Teddy are toys, Hamm is a talking object, Meowth is a thief, Cerberus is a monster, Scabbers was turned into an animal, and the WALL-E cockroach survives the apocalypse. Scrooge McDuck now shares Donald's world (`u: "Disney cartoons"`), because they're family. Ice Bear fitted nothing else and is out.
   - Pictures: 638/638. Scabbers uses the *Prisoner of Azkaban* poster, Diego the *Ice Age* poster, Teddy the Mr. Bean photo, and the cockroach the *WALL-E* page.
   - Scoreboard: 134 categories (40 generic = 30%), 638 characters (396 in 2+ = 62%, up from 390), 5,796 pairs, 134/134 clues ≤ 8 words. Deck code **U4ZZ**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **6.3 Other kinds of being** (14): vampires, ghosts, monsters, robots, aliens, gods, giants, toys, puppets, mythical creatures, talking objects, babies, real people, mascots.
+- [x] **6.3 Other kinds of being** (14): vampires, ghosts, monsters, robots, aliens, gods, giants, toys, puppets, mythical creatures, talking objects, babies, real people, mascots.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | ghosts | — | Blinky, Pinky, Inky and Clyde (the Pac-Man ghosts, named so the card doesn't say "ghosts") |
+    | monsters | Frankenstein's Monster and the Loch Ness Monster (named after the clue); Sulley and Mike (headliners, and four of the fifteen were from Monsters, Inc.) | — |
+    | robots | — | TARS (Interstellar) |
+    | gods | God (named after the clue: "am I God?" is the first guess) | — |
+    | giants | The Iron Giant (named after the clue) | — |
+    | toys | Woody, Hamm, the Green Army Men, Slinky (six of eleven were from Toy Story, the first place anyone looks) | the Nutcracker |
+    | puppets | Kermit (the headliner) | Ziggy (LazyTown) |
+    | mythical creatures | — | Ariel (a mermaid), the Genie, Shrek (an ogre), Tinker Bell (a fairy) |
+    | talking objects | — | Lightning McQueen (a talking car) |
+    | babies | The Boss Baby (named after the clue) | Dumbo |
+    | real people | — | Frank Abagnale, Robbie Williams (a CGI chimp in *Better Man*) |
+    | mascots | — | Mario (Nintendo's), Sonic (Sega's) |
+
+  - **Kept as they were:** vampires (Dracula and Edward are the only headliners, at the ⅓ cap) and aliens (already led by curveballs: Superman, Groot, Grogu).
+  - **Curveballs for one-category characters:** Topo Gigio is a mouse, Tommy Pickles is bald, Pinocchio came back from the dead, the Lobizón was turned into an animal, Fezzik is super strong, Casper turns invisible, Annabelle is cursed, Wendy has red hair, Maggie Simpson and the Pac-Man ghosts never talk, and TARS has been to space.
+  - Seen while reading rounds: within a cycle, characters in many categories are often dealt before a clue comes round, so the no-repeat rule hands that clue its one-category members more often (the Kraken and Bigfoot for mythical creatures). This is the rule working as designed; it's another reason to give every curveball a second home.
+  - Pictures: 641/641. TARS uses the *Interstellar* poster, Ziggy the *LazyTown* page, and the ghosts the *Pac-Man* page.
+  - Scoreboard: 134 categories (40 generic = 30%), 641 characters (404 in 2+ = 63%, up from 396), 5,973 pairs, 134/134 clues ≤ 8 words. Deck code **TLFA**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **6.4 Titles and roles** (14): princesses, princes, queens, kings, presidents, bosses, servants, henchmen, orphans, dads, moms, the chosen one, in high school, rich. Orphans is the clearest case: Harry Potter and Batman are its headliners.
 - [ ] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
 - [ ] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns. Generic clues already lean towards curveballs (four fingers is the model), so this batch is mostly a check.
