@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2 and 6.3 are on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.4 are on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -368,7 +368,23 @@ For every batch:
   - Seen while reading rounds: within a cycle, characters in many categories are often dealt before a clue comes round, so the no-repeat rule hands that clue its one-category members more often (the Kraken and Bigfoot for mythical creatures). This is the rule working as designed; it's another reason to give every curveball a second home.
   - Pictures: 641/641. TARS uses the *Interstellar* poster, Ziggy the *LazyTown* page, and the ghosts the *Pac-Man* page.
   - Scoreboard: 134 categories (40 generic = 30%), 641 characters (404 in 2+ = 63%, up from 396), 5,973 pairs, 134/134 clues ≤ 8 words. Deck code **TLFA**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **6.4 Titles and roles** (14): princesses, princes, queens, kings, presidents, bosses, servants, henchmen, orphans, dads, moms, the chosen one, in high school, rich. Orphans is the clearest case: Harry Potter and Batman are its headliners.
+- [x] **6.4 Titles and roles** (14): princesses, princes, queens, kings, presidents, bosses, servants, henchmen, orphans, dads, moms, the chosen one, in high school, rich.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | princesses | Cinderella, Snow White, Aurora (with Jasmine, Rapunzel, Tiana and Merida, 7 of 16 were the classic Disney line-up; four stay) | Princess Diana |
+    | queens | Elsa (the first queen any kid names) | the White Witch (she rules Narnia) |
+    | bosses | The Boss Baby (named after the clue; moves to DreamWorks) | Nick Fury (he runs S.H.I.E.L.D.) |
+    | orphans | Harry Potter, Batman | Elsa, Voldemort (raised in an orphanage), Hiro Hamada, Lewis |
+    | dads | Homer Simpson | — |
+    | the chosen one | — | Darth Vader (Anakin is the one in the prophecy) |
+    | in high school | — | Marty McFly, Danny Phantom |
+    | rich | Scrooge McDuck, Batman, Mr. Burns (5 of 9 were famous for being rich) | Messi, Taylor Swift |
+
+  - **Kept as they were:** princes (already led by curveballs: Zuko, Hans, the Beast, Simba, Prince Harry), kings (Bowser, the Burger King, King Candy, Scar), servants (the Genie, Zazu, Cinderella), henchmen (Iago, the Flying Monkeys), moms (Mrs. Potts, Shrek's Dragon, Cersei, Padmé). **Presidents** is thin: Lincoln, Obama and JFK share one world, so a round has at most one of them, and the other three (Teddy Roosevelt, President Snow, President Business) are curveballs; there was no seventh that the players surely know. *The Godfather* isn't in SOURCES, so no Don Corleone for bosses.
+  - Pictures: 643/643. Diana and the White Witch use their own pages.
+  - Scoreboard: 134 categories (40 generic = 30%), 643 characters (410 in 2+ = 64%, up from 404), 6,010 pairs, 134/134 clues ≤ 8 words. Deck code **P7UJ**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
 - [ ] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns. Generic clues already lean towards curveballs (four fingers is the model), so this batch is mostly a check.
 - [ ] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
