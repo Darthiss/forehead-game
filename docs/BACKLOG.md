@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18): everything through Phase 3 plus 5.1 (game controls) and 5.2 (dice), without Star Trek. Deck **HTJX** (135 categories, 629 characters, 5,583 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors).
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2 is on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -323,7 +323,28 @@ For every batch:
   - Kristoff also talks to animals (Sven), and Tokyo is also a thief, so the new characters all but Olaf start in 2 categories.
   - Pictures: 631/631 (Olaf, Kristoff and Tokyo use their own Wikipedia pages).
   - Scoreboard: 134 categories (39 generic = 29%), 631 characters (390 in 2+ = 62%), 5,629 pairs, 134/134 clues ≤ 8 words. Deck code **CZ52**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **6.2 Animals** (15): underwater animals, live underwater, big cats, cats, dogs, mice or rats, bears, birds, birds that can't fly, horses, insects, pigs, dinosaurs, dragons, pets. Species clues are all headliners by nature (§9), so start with the three smallest (pigs, horses, insects: 6 members each) and retire any that can't hold curveballs. Keep the same-animal rule (no real animal next to a cartoon of the same animal).
+- [x] **6.2 Animals** (15): underwater animals, live underwater, big cats, cats, dogs, mice or rats, bears, birds, birds that can't fly, horses, insects, pigs, dinosaurs, dragons, pets.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | animals that live underwater | Nemo, Dory (headliners); the real Octopus, which broke the same-animal rule next to Hank and Squidward | Mr. Krabs |
+    | live underwater | SpongeBob ("who lives in a pineapple under the sea?"), Dory, Squidward (too many from SpongeBob) | Poseidon, Plankton, the Loch Ness Monster |
+    | big cats | Simba | Diego (Ice Age) |
+    | cats | Garfield; the Cheshire Cat and Hello Kitty (named after the clue; and Sanrio says Hello Kitty isn't a cat) | the Catbus, Meowth |
+    | dogs | Scooby-Doo, Snoopy, Odie | Cerberus |
+    | mice or rats | Mickey Mouse (named after the clue), Remy | Detective Pikachu (a mouse Pokémon), Scabbers |
+    | bears | Ice Bear (named after the clue) | Teddy (Mr. Bean's) |
+    | birds | — | Scrooge McDuck (you think "rich", not "bird") |
+    | horses | BoJack Horseman (named after the clue) | the Trojan Horse |
+    | insects | Jiminy Cricket (a headliner; moves to wear a hat) | the cockroach from WALL-E |
+    | are pigs | **retired**: Porky Pig, Miss Piggy, Piglet and Spider-Pig are all named after pigs, and Pumbaa is a warthog | — |
+
+  - **New generic clue, `Both of you wear no pants.`**: Donald Duck, Winnie the Pooh, Porky Pig, Squidward, Paddington, Sonic, Bugs Bunny. It's the same kind of surprise as Woody under no bones. Donald and Pooh are its headliners; the rest are curveballs.
+  - **Kept as they were:** birds that can't fly (the twist is already in the clue: Kevin, the kiwi), dinosaurs (Rex, Yoshi and Reptar are already curveballs), dragons (Haku, Mushu) and pets (mostly curveballs: Perry, Pascal, Heihei, Gary). Animals called only by their species (Dog in *Robot Dreams*, the Cat in *Flow*, Dragon in *Shrek*) stay: nobody guesses them first, so the name doesn't give them away.
+  - **Second homes and curveballs elsewhere:** Zazu is a servant, Skipper a spy, Rajah and Azrael are pets, Shadowfax and the ostrich are really fast, Snoopy, Odie and Bullseye never talk, Drogon flies, Shrek's Dragon is a mom, Hello Kitty is a mascot, Jiminy wears a hat, Slinky and Teddy are toys, Hamm is a talking object, Meowth is a thief, Cerberus is a monster, Scabbers was turned into an animal, and the WALL-E cockroach survives the apocalypse. Scrooge McDuck now shares Donald's world (`u: "Disney cartoons"`), because they're family. Ice Bear fitted nothing else and is out.
+  - Pictures: 638/638. Scabbers uses the *Prisoner of Azkaban* poster, Diego the *Ice Age* poster, Teddy the Mr. Bean photo, and the cockroach the *WALL-E* page.
+  - Scoreboard: 134 categories (40 generic = 30%), 638 characters (396 in 2+ = 62%, up from 390), 5,796 pairs, 134/134 clues ≤ 8 words. Deck code **U4ZZ**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
 - [ ] **6.3 Other kinds of being** (14): vampires, ghosts, monsters, robots, aliens, gods, giants, toys, puppets, mythical creatures, talking objects, babies, real people, mascots.
 - [ ] **6.4 Titles and roles** (14): princesses, princes, queens, kings, presidents, bosses, servants, henchmen, orphans, dads, moms, the chosen one, in high school, rich. Orphans is the clearest case: Harry Potter and Batman are its headliners.
 - [ ] **6.5 Jobs** (20): healers, teachers, detectives, scientists, lawyers, cops, soldiers, pilots, spies, thieves, pirates, explorers, painters, writers, TV hosts, pop stars, rappers, work in a restaurant, play the guitar, play the piano.
@@ -342,10 +363,13 @@ For every batch:
 
 - **"Played by" roles (3.6):** do you remember that **Morgan Freeman** is Thaddeus Bradley in *Now You See Me* and Vitruvius in *The Lego Movie*, and that **Steve Carell** is Frank in *Little Miss Sunshine* and Hammy in *Over the Hedge*? Voice roles count, but if you watch them dubbed you may not know. Any you don't know can be swapped or dropped.
 
+- **Sallie Gardner (horses):** she's the racehorse in *Sallie Gardner at a Gallop* (1878), which is on your Letterboxd list. "Horses" is a small clue, so she comes up in most of its rounds. Do you both know her? If not, she goes, and horses needs another member (Epona from Zelda? Khan from Mulan?).
+
 Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-18:** The user loved the 6.1 curveballs ("no bones → Woody from Toy Story. That's the style I want to see more often") and OK'd putting 6.1 live (deck CZ52, checked on the live site). Phase 6 goes on with 6.2.
 - **2026-12-18:** First playtest of v2.0 (4 rounds): "way better than before, more diversity", but some rounds were "a little obvious" and lacked "mischief or trickiness". The cause: the too-easy characters are famous *for* the clue. New **Phase 6, Trickier rounds**, goes ahead of Phase 4: CLUE_GUIDE §9 (headliners, fair, curveballs), 6.1 fixes the four rated clues and retires monkeys or apes, and 6.2–6.8 walk the rest of the deck. A game twist (6.9) waits for the user to pick one.
 - **2026-12-18:** The user OK'd putting 3.5 and 3.6 live and asked for a release: `main` is tagged **v2.0** (deck HTJX). Phase 4 waits until the user picks it up again.
 - **2026-12-18:** The user OK'd merging 3.4 into `main` (deck QXLD, checked live) and asked for 3.5 and 3.6. Phase 3 is finished on `engine-v2`.

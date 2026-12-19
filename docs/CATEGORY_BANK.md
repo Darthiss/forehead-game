@@ -26,9 +26,9 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - ~~`Both of you are birds.`~~ [S]: Mordecai · Heihei · Kevin (Up) · Zazu · Iago · Hedwig · Red (Angry Birds) · Mumble (Happy Feet) · Chicken Little · Tuca · Piper · the Grey Heron
 - ~~`Both of you are rodents.`~~ *(shipped as `are mice or rats`)* [S]: Remy · Mickey Mouse · Jerry · Stuart Little · Scrat · Alvin · Hammy (Over the Hedge) · Speedy Gonzales
 - ~~`Both of you are monkeys or apes.`~~ [S]: King Kong · Robbie Williams (Better Man) · Marcel (Friends) · Rafiki · Abu · King Louie · Kerchak · Johnny (Sing) · Monkey (Kubo) · Donkey Kong. **Retired in 6.1** (2026-12-18): both phones rated it 😐, because a species clue names what you are (CLUE_GUIDE §9).
-- ~~`Both of you are horses.`~~ [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax
+- ~~`Both of you are horses.`~~ [S]: BoJack Horseman · Maximus (Tangled) · Bullseye (Toy Story 2) · Khan (Mulan) · Philippe (Beauty and the Beast) · Shadowfax. *Since 6.2:* BoJack is out (named after the clue); the Trojan Horse is in.
 - ~~`Both of you are insects.`~~ [S]: Barry B. Benson · Flik · Jiminy Cricket · Mantis · the Caterpillar · Ray (The Princess and the Frog)
-- ~~`Both of you are pigs.`~~ [S]: Miss Piggy · Pumbaa · Hamm · Porky Pig · Piglet · Spider-Pig
+- ~~`Both of you are pigs.`~~ [S]: Miss Piggy · Pumbaa · Hamm · Porky Pig · Piglet · Spider-Pig. **Retired in 6.2:** four of the six are named after pigs, and Pumbaa is a warthog.
 - `Both of you are elephants.` [S]: Dumbo · Manny (Ice Age) · Colonel Hathi *(needs more)*
 - ~~`Both of you are talking objects.`~~ [S]: the Sorting Hat · Backpack · Mr. Potato Head · Mrs. Potts · Lumière · the Magic Mirror · Forky
 - ~~`Both of you are pets.`~~ [S]: Darwin · Perry · Scooby-Doo · Pascal · Hedwig · Abu · Gary · Santa's Little Helper · Garfield
@@ -99,6 +99,7 @@ When a category ships in the deck, strike it through here (`~~like this~~`) so t
 - `Both of you can change color.` [G]: Chameleon · Octopus · Cuttlefish · Pascal · Randall · Hank · Rango *(too many chameleons and octopuses: find more variety first)*
 - ~~`Both of you have spikes.`~~ [G]: Sea urchin · Porcupine · Pufferfish · Stegosaurus · Sonic · Bowser · Godzilla *(no real hedgehog, so Sonic never meets one)*
 - ~~`Both of you have no bones.`~~ [G]: Octopus · Jellyfish · Sea urchin · Snail · Earthworm · SpongeBob · Patrick Star · B.O.B. · Flubber. *Since 6.1:* without the earthworm and sea urchin; curveballs Olaf, Slimer, Woody.
+- ~~`Both of you wear no pants.`~~ [G] *(shipped in 6.2)*: Donald Duck · Winnie the Pooh · Porky Pig · Squidward · Paddington · Sonic · Bugs Bunny. Ideas: Kermit, Baloo, Tigger, any clothed-on-top cartoon animal. SpongeBob *SquarePants* is the joke that misleads.
 - ~~`Both of you have pointy ears.`~~ [G]: Yoda · Grogu · Legolas · Dobby · Batman · Catwoman · Tinker Bell · Link *(no Spock: the players don't watch Star Trek)*
 - ~~`Both of you have horns.`~~ [G]: Maleficent · the Minotaur · the Beast · Bowser · Sulley · Mike Wazowski
 

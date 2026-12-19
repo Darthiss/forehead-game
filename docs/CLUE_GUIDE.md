@@ -108,6 +108,7 @@ Sort each member into one of three kinds:
 | **Fair** | The clue fits them well, but they aren't the first one people name. | Lewis (adopted) · Daredevil (mask) · Snail (no bones) | The rest |
 | **Curveball** | A famous character for whom the clue is true but unexpected. Plainly true once you think of it. | Superman, Loki, Leia (adopted) · Woody, Olaf (no bones) · Hannibal Lecter, Tokyo (mask) · Bob the Builder (four fingers) | At least ⅓ |
 
+- **The user confirmed this is the target** (2026-12-18): "no bones → Woody from Toy Story. That's the style I want to see more often." The best curveballs are a different *kind* of thing from the clue's obvious members: a toy, a snowman, a god, a logo, a myth.
 - **Curveballs are the mischief.** When the partner's card is a curveball (you see Woody under "no bones"), the guesser has to throw away their first idea of the clue, and every question counts. The user's gold pairs work this way: Azula and Vanellope are princesses, Bob the Builder has four fingers.
 - **A curveball must still be plainly true** (§6). "Woody has no bones" is a fact nobody would argue with once they think of it; "Buzz can fly" is an argument. If the partner would say "wait, really?" and need to check, leave it out.
 - **Species clues** (`are pigs`, `are monkeys`) are all headliners by nature, because the clue names what you are. Keep one only if its pool is big and holds curveballs (Goofy and Slinky are dogs); otherwise retire it. `Monkeys or apes` was retired for this reason.
