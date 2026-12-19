@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 6, Trickier rounds** (from the first v2.0 playtest, 2026-12-18). Phase 3 is finished, and Phase 4 waits until the user picks it up again. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 6, Trickier rounds** (from the first v2.0 playtest, 2026-12-18). The deck pass (6.1–6.8) is done; 6.9, a game twist, waits for the user to pick one. Phase 4 waits until the user picks it up again. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.7 are on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.8 are on `engine-v2` only (deck **8XV6**).
 
-**Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
+**Start of the next session:** read PLAYTEST.md first: the next real signal is a playtest of the 6.x deck. If the user has picked a twist, do 6.9; otherwise ask whether to start Phase 4. Every batch keeps CLUE_GUIDE §9 (at most ⅓ headliners, at least ⅓ curveballs, no member named after the clue) and skips new tags for characters already in 6+ categories. The weak number is still characters in 2+ categories (65%, target 80%).
 
 ## North star
 
@@ -23,15 +23,15 @@ The two goals, and the lever for each:
 
 Measured by `tools/validate.js` once it exists (Phase 1.4). The baseline was measured from the inline `GROUPS` on 2026-12-18.
 
-| Metric | Baseline | End of Phase 2 | End of Phase 3 | Target |
-|---|---|---|---|---|
-| Clues of 8 words or fewer | 4 / 141 (3%) | 87 / 87 (100%) | 135 / 135 (100%) | 100% |
-| Median clue length | 14 words | 5 words | 5 words | ≤ 6 |
-| Clue categories | 141 groups with fixed pairs | 87 categories | 135 categories | 80+ categories |
-| Distinct pairs the game can deal | 285 | 3,081 | 5,583 | 3,000+ |
-| Unique characters | 429 (most appear in a single pair) | 520, 31% in 2+ categories | 629, 62% in 2+ categories | 400+, ≥ 80% of them in 2+ categories |
-| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0 | 0 (Greek myth and the Bible deal within their world on purpose) | 0, enforced by code |
-| Generic clues (`eat a lot`, `four fingers`) | ~0 | 24 / 87 (28%) | 39 / 135 (29%) | about 1/3 |
+| Metric | Baseline | End of Phase 2 | End of Phase 3 | End of the Phase 6 deck pass | Target |
+|---|---|---|---|---|---|
+| Clues of 8 words or fewer | 4 / 141 (3%) | 87 / 87 (100%) | 135 / 135 (100%) | 134 / 134 (100%) | 100% |
+| Median clue length | 14 words | 5 words | 5 words | 5 words | ≤ 6 |
+| Clue categories | 141 groups with fixed pairs | 87 categories | 135 categories | 134 categories (pigs and monkeys retired, "wear no pants" added) | 80+ categories |
+| Distinct pairs the game can deal | 285 | 3,081 | 5,583 | 5,940 | 3,000+ |
+| Unique characters | 429 (most appear in a single pair) | 520, 31% in 2+ categories | 629, 62% in 2+ categories | 643, 65% in 2+ categories | 400+, ≥ 80% of them in 2+ categories |
+| Same-world pairs (Zeus/Poseidon, Loki/Thor, Mario/Link...) | many | 0 | 0 (Greek myth and the Bible deal within their world on purpose) | 0 (same) | 0, enforced by code |
+| Generic clues (`eat a lot`, `four fingers`) | ~0 | 24 / 87 (28%) | 39 / 135 (29%) | 40 / 134 (30%) | about 1/3 |
 
 ## The session loop (do this every time)
 
@@ -439,7 +439,24 @@ For every batch:
   - **Kept as they were:** the other 14 already lean on curveballs (Randall turns invisible, Yoda and Darth Vader move things with their minds, Doctor Strange sees the future, Davy Jones and Legolas never grow old, Annabelle is cursed, Pinocchio came back from the dead, Jack Torrance and the woolly mammoth were frozen, Phoebe and Sheldon have a twin, Mary Poppins lives in London, Splinter and the Statue of Liberty in New York, Dumbledore in a castle, Noah and the WALL-E cockroach survive the apocalypse, Loki has been to prison).
   - **A dealing test failed once and was fixed by trimming overloaded characters.** The "every pair can be dealt" check samples 3,012 sessions, and Frank Abagnale · Pope Francis (real people) never came up: both are in several categories, so the no-repeat rule rarely has them both fresh when that clue comes round. Frank Abagnale came out of real people (he's still in 4 categories) and Sonic out of mascots (still in 6). The rarest pairs now come up once or twice in 3,012 sessions (Solid Snake · Sonic, Kratos · Yoshi in video games), so a later batch can trip this check by chance. That's the reason for the "6 or more categories" rule above; making the check itself sturdier would be a tools change for its own session.
   - Scoreboard: 134 categories (40 generic = 30%), 643 characters (416 in 2+ = 65%, up from 414), 5,953 pairs, 134/134 clues ≤ 8 words. Deck code **HWQE**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds.
-- [ ] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues (studios, "played by", Argentine, Christmas, Greek myth, Bible, "man" in your name), whose members are curveballs by nature.
+- [x] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | eat a lot | Homer, Garfield | Obelix, Slimer |
+    | grumpy | Grumpy (named after the clue; moves to beard) | — |
+    | greedy | Scrooge McDuck, Mr. Burns (four of six were the famous misers) | Abu, Augustus Gloop |
+    | really fast | Sonic, Lightning McQueen; Speedy Gonzales (named after the clue) | — |
+    | clumsy | Po (in 6 categories) | Olaf, Phil Dunphy |
+    | scared easily | the Cowardly Lion (named after the clue), Scooby-Doo | — |
+    | from DreamWorks | Shrek (the studio's flagship) | — |
+    | from video games | Mario (the flagship) | — |
+
+  - **Second homes:** Grumpy has a beard, Chewbacca has been to space, Veruca Salt is rich, Jinx is blue (her hair, as with Coraline), and Rudolph flies.
+  - **Kept as they were:** disguises (the gold clue), never talk, lazy, clean a lot, talk to animals, and the other meta clues (Pixar, Ghibli, stop-motion, Greek myth, Bible, Argentine, Christmas, "man" in your name, the four "played by"), whose members are mismatched by nature. **Really fast** still leans on headliners (Road Runner, Dash, Usain Bolt, the cheetah) against Forrest Gump, Vanellope, Hammy, Shadowfax and the ostrich; watch it in playtests.
+  - Scoreboard: 134 categories (40 generic = 30%), 643 characters (419 in 2+ = 65%, up from 416), 5,940 pairs, 134/134 clues ≤ 8 words. Deck code **8XV6**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. Pictures 643/643.
+  - **The deck pass is done.** Across 6.1–6.8, 84 memberships came out of existing clues (headliners and names that give the clue away) and 120 went in (curveballs and second homes). Two species clues were retired, and one generic clue was added. There are 18 new characters; Rafiki, Ice Bear and the Mad Hatter are out, and the Dread Pirate Roberts is now Westley. Characters in 2+ categories went from 62% to 65%. What's left in Phase 6 is 6.9, which needs the user's pick, and a playtest of the new deck.
 - [ ] **6.9 A game twist for mischief** (needs the user's pick; UI or engine work, so its own session). Ideas:
   - **Mystery round:** about one round in five shows no clue ("Mystery round: no clue this time"), picked from word + round so both phones agree. You work from the partner's card and your questions alone. A small change in game.js (and the deck code).
   - **One lie each:** once per game, each player may answer one question with a lie, and must own up when the round ends. A rule in "How it works" plus an "I used my lie" tap; dealing doesn't change.
