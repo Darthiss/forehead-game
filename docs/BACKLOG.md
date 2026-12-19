@@ -4,7 +4,7 @@
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.5 are on `engine-v2` only.
+**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.6 are on `engine-v2` only.
 
 **Start of the next session:** take the next unchecked item in Phase 6 and read CLUE_GUIDE §9 first. Each batch sorts every member into headliner, fair or curveball and swaps headliners for curveballs, so it also lifts the weak number (characters in 2+ categories, 62%, target 80%) by tagging existing characters into new categories. Read PLAYTEST.md first in case the players have sent feedback.
 
@@ -405,7 +405,21 @@ For every batch:
   - **Kept as they were:** healers (the gold clue: Jesus, Katara, Rapunzel, Doctor Strange), lawyers (She-Hulk, Daredevil, Marshall), cops (Rick Grimes, Chief Hopper), spies (Perry, Skipper), thieves (Gru, Abu, Meowth, Tokyo), writers, TV hosts (Kermit, Caesar Flickerman), rappers (Alexander Hamilton), guitar (Phoebe, Marty McFly) and piano (Schroeder, Joe Gardner, Sebastian). Detective Somerset keeps his title: nobody guesses him first, so it isn't a giveaway.
   - **Still headliner-heavy:** painters (Bob Ross, van Gogh and Picasso against three curveballs) and pilots (Han Solo, Amelia Earhart and the Wright brothers against Snoopy, Cooper and Captain Marvel). Both are narrow jobs, and the players don't know other famous members for sure. If playtests mark them "too easy", retire them.
   - Scoreboard: 134 categories (40 generic = 30%), 643 characters (412 in 2+ = 64%, up from 410), 5,998 pairs, 134/134 clues ≤ 8 words. Deck code **J8VV**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. Pictures 643/643.
-- [ ] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns. Generic clues already lean towards curveballs (four fingers is the model), so this batch is mostly a check.
+- [x] **6.6 Body and look** (22 generic): four fingers, green, blue, bald, glasses, hat, gloves, stripes, spikes, round, one eye, red hair, mustache, beard, cape, scar, missing a body part, more than two arms, tail, antennae, pointy ears, horns.
+  - *Done 2026-12-18:*
+
+    | Clue | Out | In |
+    |---|---|---|
+    | green | Shrek (the first green character anyone names), the Green M&M (named after the clue) | the Statue of Liberty, Frankenstein's Monster |
+    | blue | Bluey (named after the clue) | — |
+    | wear glasses | Harry Potter | — |
+    | wear a hat | the Mad Hatter (named after the clue; he fitted nothing else, so he's out of the deck), Indiana Jones, Woody | — |
+    | wear stripes | Wally | Maradona (the Argentina shirt) |
+    | have spikes | — | the Statue of Liberty (her crown) |
+    | live in New York (6.7's clue, tagged early) | — | the Statue of Liberty |
+
+  - **Kept as they were:** the other 16 already lean on curveballs, as the backlog expected (Bob the Builder and SpongeBob have four fingers, Eleven and Tommy Pickles are bald, Colonel Sanders wears glasses, Freddy Krueger wears a hat, the Minions wear gloves, BB-8 and the Man in the Moon are round, Prince Harry and Chucky have red hair, Iron Man and Mr. Potato Head have a mustache, Little Red Riding Hood wears a cape, Dr. Evil has a scar, van Gogh and Toothless are missing a body part, Ariel has a tail, the Teletubbies have antennae, Batman has pointy ears, Mike Wazowski has horns).
+  - Scoreboard: 134 categories (40 generic = 30%), 643 characters (414 in 2+ = 64%, up from 412), 5,958 pairs, 134/134 clues ≤ 8 words. Deck code **U92V**. Dealing tests pass with 0/1004 sessions repeating someone in the first 10 rounds. Pictures 643/643.
 - [ ] **6.7 Powers and story events** (21): magic, super strong, fly, invisible, move things with your mind, see the future, never grow old, changed name, cursed, turned into an animal, back from the dead, frozen, been to space, twin, London, New York, castle, live underground, survive the apocalypse, rescue a princess, been to prison.
 - [ ] **6.8 Habits and meta** (25): eat a lot, disguises, never talk, lazy, grumpy, greedy, really fast, clumsy, clean a lot, talk to animals, scared easily; then a quick read of the meta clues (studios, "played by", Argentine, Christmas, Greek myth, Bible, "man" in your name), whose members are curveballs by nature.
 - [ ] **6.9 A game twist for mischief** (needs the user's pick; UI or engine work, so its own session). Ideas:
