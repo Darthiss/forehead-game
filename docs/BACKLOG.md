@@ -1,12 +1,12 @@
 # Backlog and roadmap
 
-**Current phase: 6, Trickier rounds** (from the first v2.0 playtest, 2026-12-18). The deck pass (6.1–6.8) is done; 6.9, a game twist, waits for the user to pick one. Phase 4 waits until the user picks it up again. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-18
+**Current phase: 6, Trickier rounds** (from the first v2.0 playtest, 2026-12-18). The deck pass (6.1–6.8) is done; 6.9, a game twist, waits for the user to pick one. Phase 4 waits until the user picks it up again. Work on branch `engine-v2`; merges to `main` need the user's OK. · last updated 2026-12-19
 
 **Order from here (set 2026-12-18, after the first v2.0 playtest):** 6.1 → 6.2 → … → 6.8, then 6.9 (a game twist) once the user picks one, then Phase 4. Phase 6 goes first because it acts on what the players said, and Phase 4 would add more members before the deck knows how to pick them.
 
-**Live on `main`:** release **v2.0** (2026-12-18) plus **6.1** (the playtest fixes): deck **CZ52** (134 categories, 631 characters, 5,629 pairs), merged with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). 6.2–6.8 are on `engine-v2` only (deck **8XV6**).
+**Live on `main`:** release **v2.0** (2026-12-18) plus the whole Phase 6 deck pass (6.1–6.8): deck **8XV6** (134 categories, 643 characters, 5,940 pairs), merged 2026-12-19 with the user's OK and checked on the live site (deck code, dice, a rolled word dealing the same as `deal.js`, picture, no errors). `main` and `engine-v2` are at the same commit.
 
-**Start of the next session:** read PLAYTEST.md first: the next real signal is a playtest of the 6.x deck. If the user has picked a twist, do 6.9; otherwise ask whether to start Phase 4. Every batch keeps CLUE_GUIDE §9 (at most ⅓ headliners, at least ⅓ curveballs, no member named after the clue) and skips new tags for characters already in 6+ categories. The weak number is still characters in 2+ categories (65%, target 80%).
+**Start of the next session:** read PLAYTEST.md first: the next real signal is a playtest of the 6.x deck (live since 2026-12-19). Ask the open questions below (Sallie Gardner, the "played by" roles) if they are still open. If the user has picked a twist, do 6.9; otherwise ask whether to start Phase 4. Every batch keeps CLUE_GUIDE §9 (at most ⅓ headliners, at least ⅓ curveballs, no member named after the clue) and skips new tags for characters already in 6+ categories. The weak number is still characters in 2+ categories (65%, target 80%).
 
 ## North star
 
@@ -475,6 +475,7 @@ Add "does the player know X?" doubts here as they come up.
 
 ## Decision log
 
+- **2026-12-19:** The user OK'd putting 6.2–6.8 live: `main` fast-forwarded to `engine-v2` (deck **8XV6**, checked on the live site). The rest of the backlog (6.9, Phase 4) continues in the next session.
 - **2026-12-18:** The user loved the 6.1 curveballs ("no bones → Woody from Toy Story. That's the style I want to see more often") and OK'd putting 6.1 live (deck CZ52, checked on the live site). Phase 6 goes on with 6.2.
 - **2026-12-18:** First playtest of v2.0 (4 rounds): "way better than before, more diversity", but some rounds were "a little obvious" and lacked "mischief or trickiness". The cause: the too-easy characters are famous *for* the clue. New **Phase 6, Trickier rounds**, goes ahead of Phase 4: CLUE_GUIDE §9 (headliners, fair, curveballs), 6.1 fixes the four rated clues and retires monkeys or apes, and 6.2–6.8 walk the rest of the deck. A game twist (6.9) waits for the user to pick one.
 - **2026-12-18:** The user OK'd putting 3.5 and 3.6 live and asked for a release: `main` is tagged **v2.0** (deck HTJX). Phase 4 waits until the user picks it up again.
